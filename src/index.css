@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'Aktifo-A';
+  src: url('./fonts/Aktifo-A-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aktifo-A';
+  src: url('./fonts/Aktifo-A-Book.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aktifo-A';
+  src: url('./fonts/Aktifo-A-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aktifo-A';
+  src: url('./fonts/Aktifo-A-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aktifo-A';
+  src: url('./fonts/Aktifo-A-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aktifo-A';
+  src: url('./fonts/Aktifo-A-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aktifo-A';
+  src: url('./fonts/Aktifo-A-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@theme {
+  --color-accent: #009090;
+
+  /* Custom Aktifo-A font family */
+  --font-aktifo: "Aktifo-A", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+/* Base styles and Theme Variables */
+:root {
+  --color-bg-primary: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+}
+
+.dark {
+  --color-accent: #00aaaa;
+
+  --color-bg-primary: #121212;
+  --color-text-primary: #E5E5E5;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-aktifo);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
