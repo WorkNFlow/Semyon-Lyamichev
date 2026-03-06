@@ -235,10 +235,10 @@ const Header: React.FC = () => {
                             </div>
 
                             <div className="mt-auto pb-10">
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <button
                                         onClick={toggleLanguage}
-                                        className="flex items-center justify-between px-6 py-4 rounded-2xl bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-zinc-800 group hover:border-accent transition-all duration-300 text-left"
+                                        className="flex items-center justify-between px-4 py-3 rounded-2xl bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-zinc-800 group hover:border-accent transition-all duration-300 text-left"
                                     >
                                         <div className="flex items-center gap-3">
                                             <Globe size={18} className="text-gray-400 group-hover:text-accent" />
@@ -249,7 +249,7 @@ const Header: React.FC = () => {
 
                                     <button
                                         onClick={toggleTheme}
-                                        className="flex items-center justify-between px-6 py-4 rounded-2xl bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-zinc-800 group hover:border-accent transition-all duration-300 text-left"
+                                        className="flex items-center justify-between px-4 py-3 rounded-2xl bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-zinc-800 group hover:border-accent transition-all duration-300 text-left"
                                     >
                                         <div className="flex items-center gap-3">
                                             {theme === 'light' ? (
@@ -257,10 +257,10 @@ const Header: React.FC = () => {
                                             ) : (
                                                 <Sun size={18} className="text-gray-400 group-hover:text-accent" />
                                             )}
-                                            <span className="text-gray-600 dark:text-gray-300 font-medium">Theme</span>
+                                            <span className="text-gray-600 dark:text-gray-300 font-medium">{t.nav.themeLabel || 'Theme'}</span>
                                         </div>
                                         <span className="font-bold text-accent">
-                                            {theme === 'light' ? 'Dark' : 'Light'}
+                                            {theme === 'light' ? t.nav.themeDark : t.nav.themeLight}
                                         </span>
                                     </button>
                                 </div>

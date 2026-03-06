@@ -13,7 +13,7 @@ export const FlipLink = ({ children, href, className }: FlipLinkProps) => {
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-                "group relative block overflow-hidden whitespace-nowrap text-4xl font-black uppercase sm:text-7xl md:text-8xl lg:text-9xl",
+                "group relative block overflow-hidden whitespace-nowrap text-5xl font-black uppercase sm:text-8xl lg:text-9xl",
                 className
             )}
             style={{

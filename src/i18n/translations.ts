@@ -4,7 +4,10 @@ export interface TranslationStructure {
         skills: string;
         contact: string;
         languageLabel: string;
-        services: string; // New
+        services: string;
+        themeLabel: string;
+        themeLight: string;
+        themeDark: string;
     };
     hero: {
         greeting: string;
@@ -69,7 +72,10 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             skills: "Навыки",
             contact: "Контакты",
             languageLabel: "Язык",
-            services: "Услуги" // New
+            services: "Услуги",
+            themeLabel: "Тема",
+            themeLight: "Светлая",
+            themeDark: "Тёмная"
         },
         hero: {
             greeting: "Привет, меня зовут",
@@ -143,7 +149,10 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             skills: "Skills",
             contact: "Contact",
             languageLabel: "Language",
-            services: "Services" // New
+            services: "Services",
+            themeLabel: "Theme",
+            themeLight: "Light",
+            themeDark: "Dark"
         },
         hero: {
             greeting: "Hi, I am",
