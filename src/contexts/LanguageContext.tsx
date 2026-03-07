@@ -12,10 +12,17 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [language, setLanguage] = useState<Language>(() => {
-        if (typeof window !== 'undefined' && localStorage.getItem('language')) {
-            return localStorage.getItem('language') as Language;
+        if (typeof window !== 'undefined') {
+            const savedLanguage = localStorage.getItem('language');
+            if (savedLanguage) {
+                return savedLanguage as Language;
+            }
+
+            // Auto detect browser language
+            const browserLang = navigator.language.toLowerCase();
+            return browserLang.startsWith('ru') ? 'ru' : 'en';
         }
-        return 'ru'; // Default to Russian
+        return 'ru';
     });
 
     useEffect(() => {
