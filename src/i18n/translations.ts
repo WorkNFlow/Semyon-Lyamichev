@@ -62,6 +62,14 @@ export interface TranslationStructure {
     };
     footer: {
         builtWith: string;
+        legalName: string;
+        inn: string;
+        city: string;
+        documents: string;
+        userAgreement: string;
+        deliveryAndReturns: string;
+        privacyPolicy: string;
+        copyright: string;
     };
 }
 
@@ -141,6 +149,14 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
         },
         footer: {
             builtWith: "Сделано с использованием React, Tailwind CSS и AI",
+            legalName: "Самозанятый Лямичев Семён Яковлевич",
+            inn: "ИНН: 421719475841",
+            city: "г. Калининград",
+            documents: "Документы",
+            userAgreement: "Пользовательское соглашение",
+            deliveryAndReturns: "Доставка и возврат",
+            privacyPolicy: "Политика обработки персональных данных",
+            copyright: `© ${new Date().getFullYear()} Лямичев С.Я. Все права защищены.`,
         },
     },
     en: {
@@ -218,6 +234,14 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
         },
         footer: {
             builtWith: "Built with React, Tailwind CSS, and AI",
+            legalName: "Self-employed Lyamichev Semyon Yakovlevich",
+            inn: "TIN: 421719475841",
+            city: "Kaliningrad, Russia",
+            documents: "Documents",
+            userAgreement: "User Agreement",
+            deliveryAndReturns: "Delivery & Returns",
+            privacyPolicy: "Privacy Policy",
+            copyright: `© ${new Date().getFullYear()} Lyamichev S.Y. All rights reserved.`,
         },
     },
 };
