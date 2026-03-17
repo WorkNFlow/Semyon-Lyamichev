@@ -5,6 +5,8 @@ export interface TranslationStructure {
         contact: string;
         languageLabel: string;
         services: string;
+        websiteCreation: string;
+        aiPrompts: string;
         themeLabel: string;
         themeLight: string;
         themeDark: string;
@@ -50,6 +52,17 @@ export interface TranslationStructure {
         limitationsSubtitle: string;
         limitationsItems: string[];
     };
+    aiPrompts: { // New
+        heroTitleStart: string;
+        heroTitleHighlight: string;
+        heroSubtitle: string;
+        problemTitle: string;
+        problemDescription: string;
+        productTitle: string;
+        productDescription: string;
+        pricing: string;
+        ctaText: string;
+    };
     contact: {
         title: string;
         subtitle: string;
@@ -81,6 +94,8 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             contact: "Контакты",
             languageLabel: "Язык",
             services: "Услуги",
+            websiteCreation: "Создание сайтов",
+            aiPrompts: "AI Промпты",
             themeLabel: "Тема",
             themeLight: "Светлая",
             themeDark: "Тёмная"
@@ -137,6 +152,17 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
                 "Без API-интеграций сторонних сервисов"
             ]
         },
+        aiPrompts: {
+            heroTitleStart: "Готовые шаблоны ",
+            heroTitleHighlight: "AI Промптов",
+            heroSubtitle: "Ускорьте свою работу с помощью проверенных и оптимизированных промптов для нейросетей.",
+            problemTitle: "Проблема ❌",
+            problemDescription: "Пишешь промпт — получаешь не то. Переформулируешь — снова мимо. Половина работы уходит не на задачу, а на то, чтобы объяснить AI что ты хочешь",
+            productTitle: "Решение ✅",
+            productDescription: "Готовые, протестированные шаблоны для быстрого старта и качественных результатов. Точные промпты, которые конкретно объясняют AI что ты хочешь получить",
+            pricing: "Стоимость: 149 ₽",
+            ctaText: "Получить шаблоны"
+        },
         contact: {
             title: "Связаться со мной",
             subtitle: "Открыт для интересных проектов и сотрудничества",
@@ -166,6 +192,8 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             contact: "Contact",
             languageLabel: "Language",
             services: "Services",
+            websiteCreation: "Website Creation",
+            aiPrompts: "AI Prompt Templates",
             themeLabel: "Theme",
             themeLight: "Light",
             themeDark: "Dark"
@@ -221,6 +249,17 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
                 "No online payments or cart (showcase only)",
                 "No third-party API integrations"
             ]
+        },
+        aiPrompts: {
+            heroTitleStart: "Ready-to-use ",
+            heroTitleHighlight: "AI Prompts",
+            heroSubtitle: "Accelerate your workflow with proven and optimized prompts for neural networks.",
+            problemTitle: "The Problem ❌",
+            problemDescription: "You write a prompt — you get the wrong result. You rephrase — still not right. Half of the work goes not into the task, but into explaining to AI what you want.",
+            productTitle: "The Solution ✅",
+            productDescription: "Ready-tested templates for a quick start and high-quality results. Precise prompts that clearly explain to AI what you want to get.",
+            pricing: "Price: 5 $",
+            ctaText: "Get Templates"
         },
         contact: {
             title: "Get in Touch",

@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
-import Contact from '../components/Contact';
+import Contact from '../../components/Contact';
 import { motion } from 'framer-motion';
-import { useLanguage } from '../contexts/LanguageContext';
-import MinimalHero from '../components/ui/hero-minimalism';
+import { useLanguage } from '../../contexts/LanguageContext';
+import MinimalHero from '../../components/ui/hero-minimalism';
 
-const ServicesPage: React.FC = () => {
+const WebsiteCreation: React.FC = () => {
     const { t } = useLanguage();
     const servicesT = t.services;
 
@@ -80,4 +80,4 @@ const ServicesPage: React.FC = () => {
     );
 };
 
-export default ServicesPage;
+export default WebsiteCreation;

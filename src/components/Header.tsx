@@ -1,11 +1,67 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../contexts/ThemeContext';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Menu, X, Sun, Moon, Globe } from 'lucide-react';
+import { Menu, X, Sun, Moon, Globe, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MenuVertical } from './ui/menu-vertical';
 import clsx from 'clsx';
 import { Link, useLocation, useNavigate } from 'react-router';
+import { useRef } from 'react';
+
+const ServicesDropdown = ({ t, closeMenu }: { t: any, closeMenu?: () => void }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const handleMouseEnter = () => {
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        setIsOpen(true);
+    };
+
+    const handleMouseLeave = () => {
+        timeoutRef.current = setTimeout(() => setIsOpen(false), 200);
+    };
+
+    return (
+        <div 
+            className="relative"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+        >
+            <button className="flex items-center gap-1 bg-accent text-white px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity">
+                {t.nav.services || "Услуги"}
+                <ChevronDown size={16} className={clsx("transition-transform duration-200", isOpen && "rotate-180")} />
+            </button>
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 10 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute top-full right-0 mt-2 w-56 bg-white dark:bg-[#1c1c1c] border border-gray-100 dark:border-zinc-800 rounded-2xl shadow-xl overflow-hidden"
+                    >
+                        <div className="p-2 flex flex-col gap-1">
+                            <Link 
+                                to="/website-creation" 
+                                onClick={() => { setIsOpen(false); closeMenu?.(); }}
+                                className="block px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-zinc-800 rounded-xl transition-colors"
+                            >
+                                {t.nav.websiteCreation}
+                            </Link>
+                            <Link 
+                                to="/ai-prompts" 
+                                onClick={() => { setIsOpen(false); closeMenu?.(); }}
+                                className="block px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-zinc-800 rounded-xl transition-colors"
+                            >
+                                {t.nav.aiPrompts}
+                            </Link>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+};
 
 const Header: React.FC = () => {
     const { theme, toggleTheme } = useTheme();
@@ -141,12 +197,7 @@ const Header: React.FC = () => {
                                 {link.label}
                             </button>
                         ))}
-                        <Link
-                            to="/services"
-                            className="bg-accent text-white px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity"
-                        >
-                            {t.nav.services || "Услуги"}
-                        </Link>
+                        <ServicesDropdown t={t} />
                     </nav>
 
                     {/* Desktop Controls */}
@@ -224,13 +275,23 @@ const Header: React.FC = () => {
                                 className="mb-8"
                             />
 
-                            <div className="flex justify-center mb-12">
-                                <Link
-                                    to="/services"
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="w-full text-center bg-accent text-white px-6 py-3 rounded-xl text-lg font-semibold hover:opacity-90 transition-opacity"
-                                >
+                            <div className="flex flex-col gap-3 mb-12">
+                                <div className="text-center text-sm font-bold text-gray-400 uppercase tracking-widest mb-2">
                                     {t.nav.services || "Услуги"}
+                                </div>
+                                <Link
+                                    to="/website-creation"
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="w-full text-center bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-zinc-800 text-gray-900 dark:text-white px-6 py-4 rounded-xl text-lg font-semibold hover:border-accent transition-all"
+                                >
+                                    {t.nav.websiteCreation}
+                                </Link>
+                                <Link
+                                    to="/ai-prompts"
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="w-full text-center bg-accent text-white px-6 py-4 rounded-xl text-lg font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-accent/20"
+                                >
+                                    {t.nav.aiPrompts}
                                 </Link>
                             </div>
 
