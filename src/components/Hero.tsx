@@ -32,9 +32,15 @@ const Hero: React.FC = () => {
     return (
         <section
             id="hero"
-            className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
+            className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden z-0"
         >
-            <BGPattern variant="grid" mask="fade-edges" size={80} className="opacity-100" />
+            <BGPattern 
+                variant="grid" 
+                mask="fade-edges" 
+                size={80} 
+                fill="var(--color-border)"
+                className="opacity-50" 
+            />
 
             <SectionReveal triggerOnInit>
                 <motion.div
@@ -47,7 +53,7 @@ const Hero: React.FC = () => {
                     <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-4">
                         <motion.p
                             variants={itemVariants}
-                            className="text-lg text-gray-600 dark:text-gray-400 font-medium"
+                            className="text-lg text-muted-foreground font-medium"
                         >
                             {t.hero.greeting} <span className="wave inline-block origin-[70%_70%] animate-pulse">👋</span>
                         </motion.p>
@@ -61,14 +67,14 @@ const Hero: React.FC = () => {
 
                         <motion.h2
                             variants={itemVariants}
-                            className="text-2xl md:text-3xl text-gray-700 dark:text-gray-300 font-semibold"
+                            className="text-2xl md:text-3xl text-foreground font-semibold"
                         >
                             {t.hero.title}
                         </motion.h2>
 
                         <motion.p
                             variants={itemVariants}
-                            className="text-lg text-gray-600 dark:text-gray-400 max-w-lg"
+                            className="text-lg text-muted-foreground max-w-lg"
                         >
                             {t.hero.subtitle}
                         </motion.p>
@@ -78,7 +84,7 @@ const Hero: React.FC = () => {
                                 href="https://t.me/WorkNFlow" // Updated telegram link
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-accent dark:bg-[#008080] text-white px-6 py-3 rounded-lg font-medium hover:bg-accent/90 transition-colors shadow-md hover:shadow-lg"
+                                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-md hover:shadow-lg"
                             >
                                 <Send size={20} />
                                 {t.contact.telegram}

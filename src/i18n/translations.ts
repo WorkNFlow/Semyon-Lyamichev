@@ -162,9 +162,9 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             contactForDetailedQuoteNote: "Свяжитесь со мной для получения точного расчёта под ваши требования.",
             tiers: [
                 {
-                    name: "Старт",
+                    name: "Сайт-визитка",
                     priceRange: "15 000 ₽ — 25 000 ₽",
-                    description: "Сайт-визитка для быстрого старта",
+                    description: "Идеально для представления себя или своей компании в интернете",
                     deliveryTime: "Срок: 5-10 рабочих дней",
                     buttonText: "Заказать сайт",
                     features: [
@@ -175,9 +175,9 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
                     ]
                 },
                 {
-                    name: "Популярный",
+                    name: "Лендинг",
                     priceRange: "25 000 ₽ — 45 000 ₽",
-                    description: "Конверсионный Landing page с фокусом на результат",
+                    description: "Эффективный инструмент для привлечения клиентов и продаж",
                     deliveryTime: "Срок: 7-14 рабочих дней",
                     isPopular: true,
                     mostPopular: "Популярный",
@@ -191,9 +191,9 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
                     ]
                 },
                 {
-                    name: "Продвинутый",
+                    name: "Корпоративный сайт",
                     priceRange: "45 000 ₽ — 80 000 ₽",
-                    description: "Корпоративный сайт для вашего бизнеса",
+                    description: "Многостраничный сайт для представления вашей компании",
                     deliveryTime: "Срок: 14-25 рабочих дней",
                     buttonText: "Заказать проект",
                     features: [
@@ -321,9 +321,9 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             contactForDetailedQuoteNote: "Contact me for an exact quote tailored to your requirements.",
             tiers: [
                 {
-                    name: "Starter",
+                    name: "Business Card",
                     priceRange: "$250 — $450",
-                    description: "Business card site for a quick start",
+                    description: "Ideal for presenting yourself or your company on the internet",
                     deliveryTime: "Delivery: 5-10 business days",
                     buttonText: "Order Website",
                     features: [
@@ -334,9 +334,9 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
                     ]
                 },
                 {
-                    name: "Popular",
+                    name: "Landing Page",
                     priceRange: "$450 — $900",
-                    description: "High-conversion Landing page focused on results",
+                    description: "Effective tool for attracting customers and sales",
                     deliveryTime: "Delivery: 7-14 business days",
                     isPopular: true,
                     mostPopular: "Most Popular",
@@ -350,9 +350,9 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
                     ]
                 },
                 {
-                    name: "Advanced",
+                    name: "Corporate Website",
                     priceRange: "$900 — $1800",
-                    description: "Corporate website for your business",
+                    description: "Multipage website for presenting your company",
                     deliveryTime: "Delivery: 14-25 business days",
                     buttonText: "Order Project",
                     features: [

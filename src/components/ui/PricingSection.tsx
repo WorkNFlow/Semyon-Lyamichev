@@ -34,8 +34,9 @@ const BGPattern: React.FC<{ className?: string }> = ({ className }) => (
       className
     )}
     style={{
-      backgroundImage: "linear-gradient(to right, #252525 1px, transparent 1px), linear-gradient(to bottom, #252525 1px, transparent 1px)",
+      backgroundImage: "linear-gradient(to right, var(--color-border) 0.5px, transparent 0.5px), linear-gradient(to bottom, var(--color-border) 0.5px, transparent 0.5px)",
       backgroundSize: "24px 24px",
+      opacity: 0.2
     }}
   />
 );
@@ -99,7 +100,7 @@ export function PricingSection({
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-8"
         >
           {tiers.map((tier) => (
             <motion.div
@@ -107,7 +108,7 @@ export function PricingSection({
               variants={itemVariants}
               whileHover={{ y: -8, transition: { duration: 0.3 } }}
               className={cn(
-                "relative rounded-2xl border bg-gray-50/50 dark:bg-gray-800/30 p-8 shadow-lg will-change-transform",
+                "relative rounded-2xl border bg-muted/30 p-8 shadow-lg will-change-transform",
                 tier.isPopular
                   ? "border-primary shadow-primary/20 z-10 scale-105"
                   : "border-border hover:border-primary/50 transition-colors duration-300"
@@ -115,7 +116,7 @@ export function PricingSection({
             >
               {tier.isPopular && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
-                  <span className="bg-gray-50 dark:bg-gray-800 text-foreground px-4 pt-2 pb-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-xl border-2 border-primary whitespace-nowrap">
+                  <span className="bg-primary text-primary-foreground px-4 pt-2 pb-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-xl border-2 border-primary whitespace-nowrap">
                     {tier.mostPopular || "Most Popular"}
                   </span>
                 </div>
@@ -169,7 +170,7 @@ export function PricingSection({
                   className={cn(
                     "w-full py-3 px-6 rounded-lg font-semibold transition-all",
                     tier.isPopular
-                      ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/30 dark:shadow-primary/40 dark:ring-1 dark:ring-white"
+                      ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/30 dark:shadow-primary/40 dark:ring-1 dark:ring-primary-foreground"
                       : "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border"
                   )}
                 >

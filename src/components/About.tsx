@@ -57,7 +57,7 @@ const About: React.FC = () => {
                             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-accent">
                                 {t.about.title}
                             </h2>
-                            <div className="space-y-4 text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                            <div className="space-y-4 text-lg text-foreground leading-relaxed">
                                 <p>{t.about.intro}</p>
                             </div>
                         </motion.div>
@@ -93,13 +93,13 @@ const About: React.FC = () => {
                         <motion.div
                             variants={itemVariants}
                             whileHover={cardHover}
-                            className="p-8 rounded-3xl bg-gray-50 dark:bg-gray-800/30 border border-gray-100 dark:border-gray-700/50 flex flex-col justify-between h-full"
+                            className="p-8 rounded-3xl bg-card border border-border flex flex-col justify-between h-full"
                         >
                             <div className="mb-6">
                                 <Briefcase className="w-8 h-8 text-accent mb-4" />
                                 <h3 className="text-xl font-bold mb-2">{t.about.experience}</h3>
                             </div>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                            <p className="text-sm text-muted-foreground">
                                 Frontend → Full-stack
                             </p>
                         </motion.div>
@@ -108,13 +108,13 @@ const About: React.FC = () => {
                         <motion.div
                             variants={itemVariants}
                             whileHover={cardHover}
-                            className="p-8 rounded-3xl bg-gray-50 dark:bg-gray-800/30 border border-gray-100 dark:border-gray-700/50 flex flex-col justify-between h-full"
+                            className="p-8 rounded-3xl bg-card border border-border flex flex-col justify-between h-full"
                         >
                             <div className="mb-6">
                                 <Cpu className="w-8 h-8 text-accent mb-4" />
                                 <h3 className="text-xl font-bold mb-2">{t.about.aiAssisted}</h3>
                             </div>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                            <p className="text-sm text-muted-foreground">
                                 {t.about.approach}
                             </p>
                         </motion.div>
@@ -123,7 +123,7 @@ const About: React.FC = () => {
                         <motion.div
                             variants={itemVariants}
                             whileHover={cardHover}
-                            className="p-8 rounded-3xl bg-gray-50 dark:bg-gray-800/30 border border-gray-100 dark:border-gray-700/50 flex flex-col justify-between h-full"
+                            className="p-8 rounded-3xl bg-card border border-border flex flex-col justify-between h-full"
                         >
                             <div className="mb-6">
                                 <Zap className="w-8 h-8 text-accent mb-4" />
@@ -132,7 +132,7 @@ const About: React.FC = () => {
                             <div className="flex items-center gap-2">
                                 <Clock className="w-4 h-4 text-accent" />
                                 <span className="text-sm font-medium">{t.about.age}</span>
-                                <span className="text-xs text-gray-400">• {t.about.professionalApproach}</span>
+                                <span className="text-xs text-muted-foreground">• {t.about.professionalApproach}</span>
                             </div>
                         </motion.div>
                     </motion.div>

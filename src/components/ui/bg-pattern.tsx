@@ -22,13 +22,13 @@ type BGPatternProps = React.ComponentProps<'div'> & {
 
 const maskClasses: Record<BGMaskType, string> = {
     'fade-edges': '[mask-image:radial-gradient(ellipse_at_center,black_0%,transparent_75%)]',
-    'fade-center': '[mask-image:radial-gradient(ellipse_at_center,transparent,var(--color-bg-primary))]',
-    'fade-top': '[mask-image:linear-gradient(to_bottom,transparent,var(--color-bg-primary))]',
-    'fade-bottom': '[mask-image:linear-gradient(to_bottom,var(--color-bg-primary),transparent)]',
-    'fade-left': '[mask-image:linear-gradient(to_right,transparent,var(--color-bg-primary))]',
-    'fade-right': '[mask-image:linear-gradient(to_right,var(--color-bg-primary),transparent)]',
-    'fade-x': '[mask-image:linear-gradient(to_right,transparent,var(--color-bg-primary),transparent)]',
-    'fade-y': '[mask-image:linear-gradient(to_bottom,transparent,var(--color-bg-primary),transparent)]',
+    'fade-center': '[mask-image:radial-gradient(ellipse_at_center,transparent,var(--color-background))]',
+    'fade-top': '[mask-image:linear-gradient(to_bottom,transparent,var(--color-background))]',
+    'fade-bottom': '[mask-image:linear-gradient(to_bottom,var(--color-background),transparent)]',
+    'fade-left': '[mask-image:linear-gradient(to_right,transparent,var(--color-background))]',
+    'fade-right': '[mask-image:linear-gradient(to_right,var(--color-background),transparent)]',
+    'fade-x': '[mask-image:linear-gradient(to_right,transparent,var(--color-background),transparent)]',
+    'fade-y': '[mask-image:linear-gradient(to_bottom,transparent,var(--color-background),transparent)]',
     none: '',
 };
 
@@ -55,7 +55,7 @@ const BGPattern = ({
     variant = 'grid',
     mask = 'none',
     size = 24,
-    fill = '#88888833',
+    fill = 'var(--color-border)',
     className,
     style,
     ...props

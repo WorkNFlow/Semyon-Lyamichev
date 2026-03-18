@@ -23,7 +23,7 @@ const Contact: React.FC = () => {
     ];
 
     return (
-        <section id="contact" className="py-24 bg-gray-50 dark:bg-gray-800/20 transition-colors duration-300">
+        <section id="contact" className="py-24 bg-muted/20 transition-colors duration-300">
             <div className="max-w-6xl mx-auto px-6 text-center">
                 <SectionReveal>
                     <motion.div
@@ -35,7 +35,7 @@ const Contact: React.FC = () => {
                         <h2 className="text-4xl md:text-5xl font-bold text-accent mb-6">
                             {contactT.title}
                         </h2>
-                        <p className="text-xl text-gray-600 dark:text-gray-400 mb-20 max-w-2xl mx-auto">
+                        <p className="text-xl text-muted-foreground mb-20 max-w-2xl mx-auto">
                             {contactT.subtitle}
                         </p>
                     </motion.div>
@@ -52,7 +52,7 @@ const Contact: React.FC = () => {
                             >
                                 <FlipLink
                                     href={link.href}
-                                    className="text-gray-900 dark:text-white hover:text-primary dark:hover:text-primary transition-colors duration-300"
+                                    className="text-foreground hover:text-primary transition-colors duration-300"
                                 >
                                     {link.label}
                                 </FlipLink>
@@ -71,12 +71,12 @@ const Contact: React.FC = () => {
                             {/* Subtle pulse background for the status indicator */}
                             <div className="absolute -inset-4 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/10 transition-all duration-500 animate-pulse" />
 
-                            <div className="flex flex-col md:flex-row gap-4 md:gap-8 text-sm text-gray-500 dark:text-gray-400 font-medium relative z-10">
+                            <div className="flex flex-col md:flex-row gap-4 md:gap-8 text-sm text-muted-foreground font-medium relative z-10">
                                 <div className="flex items-center justify-center gap-2">
                                     <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
                                     {contactT.responseTime}
                                 </div>
-                                <div className="hidden md:block w-px h-4 bg-gray-300 dark:bg-gray-700 self-center" />
+                                <div className="hidden md:block w-px h-4 bg-border self-center" />
                                 <div>
                                     {contactT.timezone}
                                 </div>

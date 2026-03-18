@@ -15,7 +15,7 @@ const AIPrompts: React.FC = () => {
     }, []);
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#141414]">
+        <div className="min-h-screen bg-background">
             {/* Hero Section */}
             <MinimalHero
                 titleStart={promptsT.heroTitleStart}
@@ -33,12 +33,12 @@ const AIPrompts: React.FC = () => {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5 }}
-                            className="p-8 bg-red-50 dark:bg-red-950/20 rounded-3xl border border-red-100 dark:border-red-900/30 shadow-sm"
+                            className="p-8 bg-destructive/10 rounded-3xl border border-destructive/20 shadow-sm"
                         >
-                            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                            <h3 className="text-2xl font-bold text-foreground mb-4">
                                 {promptsT.problemTitle}
                             </h3>
-                            <p className="text-gray-600 dark:text-gray-300 font-medium leading-relaxed">
+                            <p className="text-muted-foreground font-medium leading-relaxed">
                                 {promptsT.problemDescription}
                             </p>
                         </motion.div>
@@ -49,12 +49,12 @@ const AIPrompts: React.FC = () => {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: 0.2 }}
-                            className="p-8 bg-green-50 dark:bg-green-950/20 rounded-3xl border border-green-100 dark:border-green-900/30 shadow-sm"
+                            className="p-8 bg-success/10 rounded-3xl border border-success/20 shadow-sm"
                         >
-                            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                            <h3 className="text-2xl font-bold text-foreground mb-4">
                                 {promptsT.productTitle}
                             </h3>
-                            <p className="text-gray-600 dark:text-gray-300 font-medium leading-relaxed">
+                            <p className="text-muted-foreground font-medium leading-relaxed">
                                 {promptsT.productDescription}
                             </p>
                         </motion.div>
@@ -66,9 +66,9 @@ const AIPrompts: React.FC = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.4 }}
-                        className="flex flex-col items-center justify-center p-12 bg-gray-50 dark:bg-zinc-900/50 rounded-3xl border border-gray-100 dark:border-zinc-800 shadow-sm text-center"
+                        className="flex flex-col items-center justify-center p-12 bg-card rounded-3xl border border-border shadow-sm text-center"
                     >
-                        <h4 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-8">
+                        <h4 className="text-4xl font-extrabold text-foreground mb-8">
                             {promptsT.pricing}
                         </h4>
                         <a

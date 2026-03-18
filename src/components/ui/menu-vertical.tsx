@@ -22,7 +22,7 @@ export const MenuVertical = ({
     menuItems = [],
     onItemClick,
     activeId,
-    color = "#009090", // Project accent color
+    color = "var(--accent)", // Project accent color
     skew = 0,
     className,
 }: MenuVerticalProps) => {
@@ -58,7 +58,7 @@ export const MenuVertical = ({
                             transition={{ duration: 0.3, ease: "easeOut" }}
                             className={cn(
                                 "font-bold text-4xl no-underline text-left transition-colors",
-                                isActive ? "text-accent" : "text-gray-900 dark:text-zinc-50"
+                                isActive ? "text-accent" : "text-foreground"
                             )}
                         >
                             {item.label}

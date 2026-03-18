@@ -38,20 +38,20 @@ const ServicesDropdown = ({ t, closeMenu }: { t: any, closeMenu?: () => void }) 
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute top-full right-0 mt-2 w-56 bg-white dark:bg-[#1c1c1c] border border-gray-100 dark:border-zinc-800 rounded-2xl shadow-xl overflow-hidden"
+                        className="absolute top-full right-0 mt-2 w-56 bg-card border border-border rounded-2xl shadow-xl overflow-hidden"
                     >
                         <div className="p-2 flex flex-col gap-1">
                             <Link 
                                 to="/website-creation" 
                                 onClick={() => { setIsOpen(false); closeMenu?.(); }}
-                                className="block px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-zinc-800 rounded-xl transition-colors"
+                                className="block px-4 py-3 text-sm font-medium text-foreground hover:bg-muted rounded-xl transition-colors"
                             >
                                 {t.nav.websiteCreation}
                             </Link>
                             <Link 
                                 to="/ai-prompts" 
                                 onClick={() => { setIsOpen(false); closeMenu?.(); }}
-                                className="block px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-zinc-800 rounded-xl transition-colors"
+                                className="block px-4 py-3 text-sm font-medium text-foreground hover:bg-muted rounded-xl transition-colors"
                             >
                                 {t.nav.aiPrompts}
                             </Link>
@@ -167,7 +167,7 @@ const Header: React.FC = () => {
                 className={clsx(
                     'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
                     isScrolled
-                        ? 'bg-white/90 dark:bg-[#141414] backdrop-blur-sm shadow-md dark:shadow-white/5 dark:shadow-sm h-16 md:h-20'
+                        ? 'bg-background/90 backdrop-blur-sm shadow-md h-16 md:h-20'
                         : 'bg-transparent h-20 md:h-24',
                     isMenuOpen && 'opacity-0 pointer-events-none'
                 )}
@@ -191,7 +191,7 @@ const Header: React.FC = () => {
                                     'text-sm font-medium transition-colors hover:text-accent',
                                     activeSection === link.id && isHomePage
                                         ? 'text-accent font-semibold'
-                                        : 'text-gray-600 dark:text-gray-300'
+                                        : 'text-muted-foreground'
                                 )}
                             >
                                 {link.label}
@@ -204,14 +204,14 @@ const Header: React.FC = () => {
                     <div className="hidden md:flex items-center gap-4">
                         <button
                             onClick={toggleLanguage}
-                            className="px-3 py-1.5 rounded-lg font-medium text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition focus:outline-none focus:ring-2 focus:ring-accent"
+                            className="px-3 py-1.5 rounded-lg font-medium text-sm text-muted-foreground hover:bg-muted transition focus:outline-none focus:ring-2 focus:ring-accent"
                             aria-label="Toggle language"
                         >
                             {language.toUpperCase()}
                         </button>
                         <button
                             onClick={toggleTheme}
-                            className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition focus:outline-none focus:ring-2 focus:ring-accent"
+                            className="p-2 rounded-lg text-muted-foreground hover:bg-muted transition focus:outline-none focus:ring-2 focus:ring-accent"
                             aria-label="Toggle theme"
                         >
                             {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
@@ -220,7 +220,7 @@ const Header: React.FC = () => {
 
                     {/* Mobile Menu Button */}
                     <button
-                        className="md:hidden p-2 text-gray-600 dark:text-gray-300 focus:outline-none"
+                        className="md:hidden p-2 text-muted-foreground focus:outline-none"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         aria-label="Toggle menu"
                     >
@@ -237,10 +237,10 @@ const Header: React.FC = () => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="md:hidden fixed inset-0 z-[9999] flex flex-col h-screen w-screen bg-white dark:bg-[#141414] overflow-hidden"
+                        className="md:hidden fixed inset-0 z-[9999] flex flex-col h-screen w-screen bg-background overflow-hidden"
                     >
                         {/* Redundant Solid Background */}
-                        <div className="absolute inset-0 bg-white dark:bg-[#141414] -z-10" />
+                        <div className="absolute inset-0 bg-background -z-10" />
                         {/* Mobile Header Inside Menu */}
                         <div className={clsx(
                             "flex justify-between items-center px-4 shrink-0 transition-all duration-300",
@@ -256,7 +256,7 @@ const Header: React.FC = () => {
                                 SL
                             </button>
                             <button
-                                className="p-2 text-gray-600 dark:text-gray-300 focus:outline-none"
+                                className="p-2 text-muted-foreground focus:outline-none"
                                 onClick={() => setIsMenuOpen(false)}
                                 aria-label="Close menu"
                             >
@@ -276,13 +276,13 @@ const Header: React.FC = () => {
                             />
 
                             <div className="flex flex-col gap-3 mb-12">
-                                <div className="text-center text-sm font-bold text-gray-400 uppercase tracking-widest mb-2">
+                                <div className="text-center text-sm font-bold text-muted-foreground uppercase tracking-widest mb-2">
                                     {t.nav.services || "Услуги"}
                                 </div>
                                 <Link
                                     to="/website-creation"
                                     onClick={() => setIsMenuOpen(false)}
-                                    className="w-full text-center bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-zinc-800 text-gray-900 dark:text-white px-6 py-4 rounded-xl text-lg font-semibold hover:border-accent transition-all"
+                                    className="w-full text-center bg-muted border border-border text-foreground px-6 py-4 rounded-xl text-lg font-semibold hover:border-accent transition-all"
                                 >
                                     {t.nav.websiteCreation}
                                 </Link>
@@ -299,26 +299,26 @@ const Header: React.FC = () => {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <button
                                         onClick={toggleLanguage}
-                                        className="flex items-center justify-between px-4 py-3 rounded-2xl bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-zinc-800 group hover:border-accent transition-all duration-300 text-left"
+                                        className="flex items-center justify-between px-4 py-3 rounded-2xl bg-muted border border-border group hover:border-accent transition-all duration-300 text-left"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <Globe size={18} className="text-gray-400 group-hover:text-accent" />
-                                            <span className="text-gray-600 dark:text-gray-300 font-medium">{t.nav.languageLabel || 'Language'}</span>
+                                            <Globe size={18} className="text-muted-foreground group-hover:text-accent" />
+                                            <span className="text-muted-foreground font-medium">{t.nav.languageLabel || 'Language'}</span>
                                         </div>
                                         <span className="font-bold text-accent">{language.toUpperCase()}</span>
                                     </button>
 
                                     <button
                                         onClick={toggleTheme}
-                                        className="flex items-center justify-between px-4 py-3 rounded-2xl bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-zinc-800 group hover:border-accent transition-all duration-300 text-left"
+                                        className="flex items-center justify-between px-4 py-3 rounded-2xl bg-muted border border-border group hover:border-accent transition-all duration-300 text-left"
                                     >
                                         <div className="flex items-center gap-3">
                                             {theme === 'light' ? (
-                                                <Moon size={18} className="text-gray-400 group-hover:text-accent" />
+                                                <Moon size={18} className="text-muted-foreground group-hover:text-accent" />
                                             ) : (
-                                                <Sun size={18} className="text-gray-400 group-hover:text-accent" />
+                                                <Sun size={18} className="text-muted-foreground group-hover:text-accent" />
                                             )}
-                                            <span className="text-gray-600 dark:text-gray-300 font-medium">{t.nav.themeLabel || 'Theme'}</span>
+                                            <span className="text-muted-foreground font-medium">{t.nav.themeLabel || 'Theme'}</span>
                                         </div>
                                         <span className="font-bold text-accent">
                                             {theme === 'light' ? t.nav.themeDark : t.nav.themeLight}

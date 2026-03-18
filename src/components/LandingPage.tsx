@@ -5,7 +5,7 @@ import Contact from './Contact';
 
 const LandingPage: React.FC = () => {
     return (
-        <div className="min-h-screen bg-bg-primary text-text-primary transition-colors duration-300 pt-20">
+        <div className="min-h-screen bg-background text-foreground transition-colors duration-300 pt-20">
             <Hero />
             <About />
             <Skills />

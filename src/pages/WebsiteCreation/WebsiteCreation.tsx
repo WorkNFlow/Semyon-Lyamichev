@@ -15,7 +15,7 @@ const WebsiteCreation: React.FC = () => {
     }, []);
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#141414]">
+        <div className="min-h-screen bg-background">
             {/* Hero Section */}
             <MinimalHero
                 titleStart={servicesT.heroTitleStart}

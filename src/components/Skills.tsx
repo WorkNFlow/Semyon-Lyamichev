@@ -80,7 +80,7 @@ const Skills: React.FC = () => {
                             <motion.div key={category.id} variants={itemVariants}>
                                 <Card
                                     variant="corners"
-                                    className="h-full bg-gray-50/50 dark:bg-gray-800/30 border-gray-100 dark:border-gray-700/50 hover:border-accent/40 dark:hover:border-accent/40 transition-all duration-300 group shadow-sm hover:shadow-md"
+                                    className="h-full bg-card border border-border hover:border-accent/40 transition-all duration-300 group shadow-sm hover:shadow-md"
                                 >
                                     <div className="p-8">
                                         <div className="flex items-center gap-4 mb-8">
@@ -93,7 +93,7 @@ const Skills: React.FC = () => {
                                             {category.skills.map((skill) => (
                                                 <span
                                                     key={skill}
-                                                    className="px-4 py-2 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-800 text-sm font-medium hover:text-accent hover:border-accent/30 transition-colors duration-200"
+                                                    className="px-4 py-2 rounded-xl bg-background border border-border text-sm font-medium hover:text-accent hover:border-accent/30 transition-colors duration-200"
                                                 >
                                                     {skill}
                                                 </span>
