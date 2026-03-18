@@ -42,15 +42,34 @@ export interface TranslationStructure {
             skills: string[];
         };
     };
-    services: { // New
+    services: {
         heroTitleStart: string;
         heroTitleHighlight: string;
         heroSubtitle: string;
-        whatIDoTitle: string;
-        whatIDoItems: string[];
-        limitationsTitle: string;
-        limitationsSubtitle: string;
-        limitationsItems: string[];
+    };
+    pricing: {
+        title: string;
+        subtitle: string;
+        allPricesEstimateNote: string;
+        contactForDetailedQuoteNote: string;
+        tiers: {
+            name: string;
+            priceRange: string;
+            description: string;
+            deliveryTime: string;
+            buttonText: string;
+            features: string[];
+            mostPopular?: string;
+            isPopular?: boolean;
+        }[];
+    };
+    faq: {
+        title: string;
+        subtitle: string;
+        items: {
+            question: string;
+            answer: string;
+        }[];
     };
     aiPrompts: { // New
         heroTitleStart: string;
@@ -131,25 +150,86 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
                 skills: ["Git / GitHub", "AI-assisted Development", "Vite"],
             },
         },
-        services: { // New
+        services: {
             heroTitleStart: "Создание сайтов ",
             heroTitleHighlight: "на заказ",
             heroSubtitle: "Быстрые, красивые и современные сайты для вашего бизнеса. От лендингов до простых магазинов-витрин с премиальным дизайном.",
-            whatIDoTitle: "Что я делаю ✨",
-            whatIDoItems: [
-                "Современные Landing-страницы для конверсий",
-                "Корпоративные сайты и визитки",
-                "Простые магазины (витрины товаров без лк)",
-                "Адаптивная верстка (Mobile First)",
-                "Сложные и красивые UI/UX анимации"
-            ],
-            limitationsTitle: "Ограничения ⚠️",
-            limitationsSubtitle: "На данный момент я сфокусирован на разработке исключительно локальных (Frontend) решений без обмена данными с бэкендом:",
-            limitationsItems: [
-                "Без систем авторизации (личные кабинеты)",
-                "Без интеграции с базами данных",
-                "Без онлайн-оплаты и корзины (только витрина)",
-                "Без API-интеграций сторонних сервисов"
+        },
+        pricing: {
+            title: "Варианты реализации",
+            subtitle: "Выберите подходящий формат проекта под ваши задачи и бюджет",
+            allPricesEstimateNote: "Все цены являются ориентировочными и могут меняться в зависимости от сложности проекта.",
+            contactForDetailedQuoteNote: "Свяжитесь со мной для получения точного расчёта под ваши требования.",
+            tiers: [
+                {
+                    name: "Старт",
+                    priceRange: "15 000 ₽ — 25 000 ₽",
+                    description: "Сайт-визитка для быстрого старта",
+                    deliveryTime: "Срок: 5-10 рабочих дней",
+                    buttonText: "Заказать сайт",
+                    features: [
+                        "1-3 страницы",
+                        "Адаптивная верстка",
+                        "Контакты, услуги, о компании",
+                        "Базовые анимации"
+                    ]
+                },
+                {
+                    name: "Популярный",
+                    priceRange: "25 000 ₽ — 45 000 ₽",
+                    description: "Конверсионный Landing page с фокусом на результат",
+                    deliveryTime: "Срок: 7-14 рабочих дней",
+                    isPopular: true,
+                    mostPopular: "Популярный",
+                    buttonText: "Выбрать этот тариф",
+                    features: [
+                        "1 продающая страница",
+                        "Сложные UI/UX анимации",
+                        "Адаптив Mobile First",
+                        "Форма обратной связи",
+                        "Базовая SEO-разметка"
+                    ]
+                },
+                {
+                    name: "Продвинутый",
+                    priceRange: "45 000 ₽ — 80 000 ₽",
+                    description: "Корпоративный сайт для вашего бизнеса",
+                    deliveryTime: "Срок: 14-25 рабочих дней",
+                    buttonText: "Заказать проект",
+                    features: [
+                        "5-10 страниц",
+                        "Индивидуальный дизайн",
+                        "Полный адаптив",
+                        "Сложные анимации и UI",
+                        "Витрина товаров (без корзины)"
+                    ]
+                }
+            ]
+        },
+        faq: {
+            title: "Часто задаваемые вопросы",
+            subtitle: "Ответы на популярные вопросы о процессе работы, стоимости и гарантиях",
+            items: [
+                {
+                    question: "Как определяется итоговая стоимость?",
+                    answer: "Итоговая стоимость определяется индивидуально по итогам обсуждения проекта и зависит от количества страниц, сложности дизайна и анимаций. После согласования техзадания выставляется фиксированный счёт."
+                },
+                {
+                    question: "Как оформить заказ и как проходит оплата?",
+                    answer: "Для оформления заказа напишите мне в Telegram или на Email. После обсуждения я составляю краткое ТЗ и выставляю счёт. Работа начинается после оплаты 50% предоплаты."
+                },
+                {
+                    question: "Можно ли вернуть предоплату?",
+                    answer: "Возврат предоплаты возможен до начала работ. После старта разработки предоплата не возвращается. При неудовлетворённости результатом — бесплатные правки в рамках согласованного ТЗ."
+                },
+                {
+                    question: "Как я узнаю о прогрессе работы?",
+                    answer: "На протяжении всего проекта я регулярно отправляю обновления о статусе работы. По договорённости можно организовать доступ к задаче в трекере, где видно что сделано и что в работе. Вы всегда можете написать мне напрямую — отвечаю в течение дня."
+                },
+                {
+                    question: "Что я получу на выходе?",
+                    answer: "По завершении проекта вы получаете: исходный код сайта (через репозиторий или архивом), готовый задеплоенный сайт по вашему домену, и помощь с подключением домена если нужно. Домен приобретается отдельно на ваше имя — я помогу с настройкой."
+                }
             ]
         },
         aiPrompts: {
@@ -229,25 +309,86 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
                 skills: ["Git / GitHub", "AI-assisted Development", "Vite"],
             },
         },
-        services: { // New
+        services: {
             heroTitleStart: "Custom website ",
             heroTitleHighlight: "development",
             heroSubtitle: "Fast, beautiful, and modern websites for your business. From landing pages to simple storefronts with premium design.",
-            whatIDoTitle: "What I do ✨",
-            whatIDoItems: [
-                "Modern Landing pages for conversions",
-                "Corporate websites and portfolios",
-                "Simple stores (product showcases without user accounts)",
-                "Responsive design (Mobile First)",
-                "Complex and beautiful UI/UX animations"
-            ],
-            limitationsTitle: "Limitations ⚠️",
-            limitationsSubtitle: "At the moment, I am focused on developing exclusively local (Frontend) solutions without data exchange with a backend:",
-            limitationsItems: [
-                "No authorization systems (user accounts)",
-                "No database integration",
-                "No online payments or cart (showcase only)",
-                "No third-party API integrations"
+        },
+        pricing: {
+            title: "Implementation Options",
+            subtitle: "Choose the perfect project format for your goals and budget",
+            allPricesEstimateNote: "All prices are estimates and may vary based on project complexity.",
+            contactForDetailedQuoteNote: "Contact me for an exact quote tailored to your requirements.",
+            tiers: [
+                {
+                    name: "Starter",
+                    priceRange: "$250 — $450",
+                    description: "Business card site for a quick start",
+                    deliveryTime: "Delivery: 5-10 business days",
+                    buttonText: "Order Website",
+                    features: [
+                        "1-3 pages",
+                        "Responsive design",
+                        "Contact, about, services",
+                        "Basic animations"
+                    ]
+                },
+                {
+                    name: "Popular",
+                    priceRange: "$450 — $900",
+                    description: "High-conversion Landing page focused on results",
+                    deliveryTime: "Delivery: 7-14 business days",
+                    isPopular: true,
+                    mostPopular: "Most Popular",
+                    buttonText: "Choose this plan",
+                    features: [
+                        "Single conversion page",
+                        "Advanced UI/UX animations",
+                        "Mobile First responsive",
+                        "Contact form",
+                        "Basic SEO markup"
+                    ]
+                },
+                {
+                    name: "Advanced",
+                    priceRange: "$900 — $1800",
+                    description: "Corporate website for your business",
+                    deliveryTime: "Delivery: 14-25 business days",
+                    buttonText: "Order Project",
+                    features: [
+                        "5-10 pages",
+                        "Custom design",
+                        "Full responsive",
+                        "Complex animations & UI",
+                        "Product showcase (no cart)"
+                    ]
+                }
+            ]
+        },
+        faq: {
+            title: "Frequently Asked Questions",
+            subtitle: "Answers to common questions about process, cost, and guarantees",
+            items: [
+                {
+                    question: "How is the final cost determined?",
+                    answer: "The final cost is determined individually based on project discussion and depends on the number of pages, design complexity, and animations. A fixed invoice is issued after agreeing on the technical assignment."
+                },
+                {
+                    question: "How to order and how does payment work?",
+                    answer: "To order, please message me in Telegram or via Email. After discussion, I will create a brief TA and issue an invoice. Work begins after a 50% deposit."
+                },
+                {
+                    question: "Is the deposit refundable?",
+                    answer: "A deposit refund is possible before work starts. Once development begins, the deposit is non-refundable. If unsatisfied with the result — free revisions within the agreed TA."
+                },
+                {
+                    question: "How do I know about the work progress?",
+                    answer: "Throughout the project, I regularly send updates on the work status. By agreement, we can organize access to the task in a tracker where you can see what's done and what's in progress. You can always message me directly — I reply within the day."
+                },
+                {
+                    question: "What will I receive at the end?",
+                    answer: "Upon project completion, you receive: the source code of the site (via repository or archive), the ready deployed site on your domain, and help with domain connection if needed. The domain is purchased separately in your name — I will help with the setup."
+                }
             ]
         },
         aiPrompts: {
