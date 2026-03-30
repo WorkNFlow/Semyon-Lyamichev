@@ -240,7 +240,7 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             problemDescription: "Пишешь промпт — получаешь не то. Переформулируешь — снова мимо. Половина работы уходит не на задачу, а на то, чтобы объяснить AI что ты хочешь",
             productTitle: "Решение ✅",
             productDescription: "Готовые, протестированные шаблоны для быстрого старта и качественных результатов. Точные промпты, которые конкретно объясняют AI что ты хочешь получить",
-            pricing: "Стоимость: 149 ₽",
+            pricing: "Стоимость: 149 ₽",
             ctaText: "Получить шаблоны"
         },
         contact: {
@@ -399,7 +399,7 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             problemDescription: "You write a prompt — you get the wrong result. You rephrase — still not right. Half of the work goes not into the task, but into explaining to AI what you want.",
             productTitle: "The Solution ✅",
             productDescription: "Ready-tested templates for a quick start and high-quality results. Precise prompts that clearly explain to AI what you want to get.",
-            pricing: "Price: 4.99 $",
+            pricing: "Price: 4.99 $",
             ctaText: "Get Templates"
         },
         contact: {
