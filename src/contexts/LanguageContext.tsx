@@ -13,12 +13,26 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [language, setLanguage] = useState<Language>(() => {
         if (typeof window !== 'undefined') {
+            // Highest priority: ?lang= URL param (for sharing links with forced language)
+            const params = new URLSearchParams(window.location.search);
+            const urlLang = params.get('lang');
+            if (urlLang === 'ru' || urlLang === 'en') {
+                localStorage.setItem('language', urlLang);
+                // Clean the param from URL without reloading the page
+                params.delete('lang');
+                const newSearch = params.toString();
+                const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '') + window.location.hash;
+                history.replaceState(null, '', newUrl);
+                return urlLang;
+            }
+
+            // Fallback: previously saved language
             const savedLanguage = localStorage.getItem('language');
             if (savedLanguage) {
                 return savedLanguage as Language;
             }
 
-            // Auto detect browser language
+            // Last resort: auto detect browser language
             const browserLang = navigator.language.toLowerCase();
             return browserLang.startsWith('ru') ? 'ru' : 'en';
         }
