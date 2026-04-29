@@ -18,7 +18,7 @@ const CoursePayment: React.FC = () => {
     // We redirect the user to Whop to login/register, and Whop redirects back to our API callback
     const clientId = import.meta.env.VITE_WHOP_CLIENT_ID || '';
     const appUrl = import.meta.env.VITE_APP_URL || (window.location.origin);
-    const redirectUri = `${appUrl}/api/auth/whop/callback`;
+    const redirectUri = `${appUrl}/api/auth/whop-callback`;
     const whopOauthUrl = `https://whop.com/oauth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}`;
 
     return (

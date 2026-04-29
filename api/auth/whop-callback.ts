@@ -12,7 +12,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const clientId = process.env.VITE_WHOP_CLIENT_ID || process.env.WHOP_CLIENT_ID;
     const clientSecret = process.env.WHOP_CLIENT_SECRET;
     const appUrl = process.env.VITE_APP_URL || `https://${req.headers.host}`;
-    const redirectUri = `${appUrl}/api/auth/whop/callback`;
+    const redirectUri = `${appUrl}/api/auth/whop-callback`;
 
     try {
         // 2. Exchange code for access token
