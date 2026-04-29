@@ -2,39 +2,42 @@ import { VercelRequest, VercelResponse } from '@vercel/node';
 import crypto from 'crypto';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-    if (req.method !== 'POST') {
-        return res.status(405).json({ error: 'Method not allowed' });
-    }
+    // Robokassa can send ResultURL as POST (default) or GET depending on settings
+    const body = req.method === 'POST' ? req.body : req.query;
+    
+    console.log('[Robokassa Webhook] Received webhook:', {
+        method: req.method,
+        url: req.url,
+        body: body
+    });
 
     try {
-        const { shp_source } = req.body;
+        const { shp_source } = body;
 
         if (shp_source === 'bot') {
-            // Forward to the bot
+            console.log('[Robokassa Webhook] Routing to bot...');
             const botWebhookUrl = process.env.BOT_WEBHOOK_URL;
             if (!botWebhookUrl) {
                 console.error('BOT_WEBHOOK_URL is not set');
                 return res.status(500).send('Bot routing error');
             }
 
-            // We forward the exact same body we received
             await fetch(botWebhookUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(req.body),
+                body: JSON.stringify(body),
             });
             
-            // Always respond to Robokassa with OK<InvId> to acknowledge
-            return res.status(200).send(`OK${req.body.InvId}`);
+            return res.status(200).send(`OK${body.InvId}`);
             
         } else {
             // Handle site payment
-            await handleSitePayment(req.body, res);
+            await handleSitePayment(body, res);
             return;
         }
         
     } catch (error) {
-        console.error('Webhook Error:', error);
+        console.error('[Robokassa Webhook] Critical Error:', error);
         return res.status(500).send('Internal Server Error');
     }
 }
@@ -51,7 +54,21 @@ async function handleSitePayment(body: any, res: VercelResponse) {
     const isTestMode = process.env.ROBOKASSA_TEST_MODE === 'true';
     const pass2 = isTestMode ? process.env.ROBOKASSA_PASS2_TEST : process.env.ROBOKASSA_PASS2;
 
+    console.log('[Robokassa Webhook] Processing site payment:', {
+        OutSum,
+        InvId,
+        shp_whop_user_id,
+        isTestMode
+    });
+
     if (!OutSum || !InvId || !SignatureValue || !shp_whop_user_id || !pass2) {
+        console.error('[Robokassa Webhook] Missing required parameters', { 
+            hasOutSum: !!OutSum, 
+            hasInvId: !!InvId, 
+            hasSig: !!SignatureValue, 
+            hasUserId: !!shp_whop_user_id,
+            hasPass2: !!pass2
+        });
         return res.status(400).send('Bad Request');
     }
 
@@ -59,20 +76,22 @@ async function handleSitePayment(body: any, res: VercelResponse) {
     const signatureString = `${OutSum}:${InvId}:${pass2}:shp_source=${shp_source}:shp_whop_user_id=${shp_whop_user_id}`;
     const expectedSignature = crypto.createHash('md5').update(signatureString).digest('hex');
 
-    // Note: Robokassa SignatureValue might be uppercase, so we compare case-insensitively
     if (expectedSignature.toUpperCase() !== SignatureValue.toUpperCase()) {
-        console.error('Robokassa Invalid Signature', { received: SignatureValue, expected: expectedSignature });
+        console.error('[Robokassa Webhook] Invalid Signature', { 
+            received: SignatureValue, 
+            expected: expectedSignature,
+            signatureString: signatureString.replace(pass2, '***') // Log string without password
+        });
         return res.status(400).send('Invalid Signature');
     }
 
-    // --- Signature is valid, Payment is confirmed ---
+    console.log('[Robokassa Webhook] Signature valid. Calling Whop API...');
 
     const whopApiKey = process.env.WHOP_API_KEY;
     const whopProductId = process.env.WHOP_PRODUCT_ID;
 
     if (!whopApiKey || !whopProductId) {
-        console.error('Missing WHOP_API_KEY or WHOP_PRODUCT_ID environment variables');
-        // Still return OK to Robokassa so it doesn't retry
+        console.error('[Robokassa Webhook] Missing WHOP_API_KEY or WHOP_PRODUCT_ID');
         return res.status(200).send(`OK${InvId}`);
     }
 
@@ -93,14 +112,14 @@ async function handleSitePayment(body: any, res: VercelResponse) {
         const data = await response.json();
 
         if (!response.ok) {
-            console.error('Whop Membership Creation Error:', data);
+            console.error('[Whop API] Membership Creation Failed:', data);
         } else {
-            console.log(`Site Payment confirmed for InvId: ${InvId}, created Whop membership for user: ${shp_whop_user_id}`, data);
+            console.log(`[Whop API] Success! Created membership for user: ${shp_whop_user_id}`, data);
         }
     } catch (error) {
-        console.error('Error calling Whop API:', error);
+        console.error('[Whop API] Connection Error:', error);
     }
 
-    // Return OK to Robokassa to acknowledge receipt
     return res.status(200).send(`OK${InvId}`);
 }
+
