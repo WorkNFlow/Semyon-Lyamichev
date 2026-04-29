@@ -82,6 +82,17 @@ export interface TranslationStructure {
         pricing: string;
         ctaText: string;
     };
+    coursePayment: {
+        heroTitleStart: string;
+        heroTitleHighlight: string;
+        heroSubtitle: string;
+        aboutTitle: string;
+        aboutDescription: string;
+        priceLabel: string;
+        buyButton: string;
+        successTitle: string;
+        successMessage: string;
+    };
     contact: {
         title: string;
         subtitle: string;
@@ -243,6 +254,17 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             pricing: "Стоимость: 149 ₽",
             ctaText: "Получить шаблоны"
         },
+        coursePayment: {
+            heroTitleStart: "Курс ",
+            heroTitleHighlight: "Web AI",
+            heroSubtitle: "Научитесь создавать современные веб-приложения с помощью AI-инструментов. Ускорьте свою разработку в разы.",
+            aboutTitle: "О курсе",
+            aboutDescription: "В этом курсе мы разберем весь процесс разработки: от идеи и дизайна до деплоя готового приложения, используя передовые нейросети и AI-ассистенты для написания кода.",
+            priceLabel: "Стоимость: 1000 ₽ (Единоразово)",
+            buyButton: "Оплатить и получить доступ",
+            successTitle: "Оплата прошла успешно!",
+            successMessage: "Доступ к курсу открыт. Пожалуйста, проверьте ваш профиль на платформе Whop."
+        },
         contact: {
             title: "Связаться со мной",
             subtitle: "Открыт для интересных проектов и сотрудничества",
@@ -401,6 +423,17 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             productDescription: "Ready-tested templates for a quick start and high-quality results. Precise prompts that clearly explain to AI what you want to get.",
             pricing: "Price: 4.99 $",
             ctaText: "Get Templates"
+        },
+        coursePayment: {
+            heroTitleStart: "Course ",
+            heroTitleHighlight: "Web AI",
+            heroSubtitle: "Learn how to build modern web applications using AI tools. Accelerate your development significantly.",
+            aboutTitle: "About the Course",
+            aboutDescription: "In this course, we will cover the entire development process: from idea and design to deploying a finished application, using advanced neural networks and AI assistants for coding.",
+            priceLabel: "Price: 1000 RUB (One-time payment)",
+            buyButton: "Pay and Get Access",
+            successTitle: "Payment Successful!",
+            successMessage: "Access to the course has been granted. Please check your profile on the Whop platform."
         },
         contact: {
             title: "Get in Touch",
