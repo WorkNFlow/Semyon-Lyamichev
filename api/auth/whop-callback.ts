@@ -14,6 +14,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const appUrl = process.env.VITE_APP_URL || `https://${req.headers.host}`;
     const redirectUri = `${appUrl}/api/auth/whop-callback`;
 
+    // Retrieve the code_verifier from cookies
+    const cookies = req.headers.cookie;
+    let codeVerifier = '';
+    if (cookies) {
+        const match = cookies.match(/whop_code_verifier=([^;]+)/);
+        if (match) codeVerifier = match[1];
+    }
+
+    if (!codeVerifier) {
+        return res.status(400).json({ error: 'Missing PKCE code_verifier cookie' });
+    }
+
     try {
         // 2. Exchange code for access token
         const tokenResponse = await fetch('https://api.whop.com/oauth/token', {
@@ -27,6 +39,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 client_id: clientId,
                 client_secret: clientSecret,
                 redirect_uri: redirectUri,
+                code_verifier: codeVerifier,
             }),
         });
 
