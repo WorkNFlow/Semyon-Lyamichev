@@ -5,6 +5,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // 1. Get the authorization code from the query parameters
     const code = req.query.code as string;
     const returnedState = req.query.state as string;
+    const error = req.query.error as string;
+    const errorDescription = req.query.error_description as string;
+
+    // Check for errors returned by Whop
+    if (error) {
+        console.error('[Whop OAuth] Error from provider:', { error, errorDescription });
+        return res.status(400).json({ 
+            error: 'OAuth Error from Whop', 
+            details: error, 
+            description: errorDescription 
+        });
+    }
 
     if (!code) {
         return res.status(400).json({ error: 'Missing code parameter' });
