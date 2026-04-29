@@ -108,14 +108,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const invId = Math.floor(Date.now() / 1000).toString();
         const description = 'Курс Web AI';
         
-        // We need to pass the whop user id to Robokassa so it returns it in the webhook
+        // We need to pass the whop user id and email to Robokassa so it returns it in the webhook
         // shp_ parameters must be included in the signature calculation IN ALPHABETICAL ORDER
         const shp_whop_user_id = whopUserId;
         const shp_source = 'site';
+        const shp_email = userEmail || '';
 
         // Signature format: MerchantLogin:OutSum:InvId:Pass1:shp_param1=value1:shp_param2=value2
-        // Alphabetical: shp_source comes before shp_whop_user_id
-        const signatureString = `${merchant}:${outSum}:${invId}:${pass1}:shp_source=${shp_source}:shp_whop_user_id=${shp_whop_user_id}`;
+        // Alphabetical: shp_email, shp_source, shp_whop_user_id
+        const signatureString = `${merchant}:${outSum}:${invId}:${pass1}:shp_email=${shp_email}:shp_source=${shp_source}:shp_whop_user_id=${shp_whop_user_id}`;
         const signature = crypto.createHash('md5').update(signatureString).digest('hex');
 
         const urlParams: Record<string, string> = {
@@ -126,7 +127,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             SignatureValue: signature,
             shp_source: shp_source,
             shp_whop_user_id: shp_whop_user_id,
-            Email: userEmail || '', // Pass user email for receipt and identification
+            shp_email: shp_email,
+            Email: shp_email, // Pass user email for receipt and identification
             Culture: 'ru', // Force Russian interface as the course is in Russian
         };
 

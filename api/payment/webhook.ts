@@ -48,7 +48,8 @@ async function handleSitePayment(body: any, res: VercelResponse) {
         InvId,
         SignatureValue,
         shp_source,
-        shp_whop_user_id
+        shp_whop_user_id,
+        shp_email
     } = body;
 
     const isTestMode = process.env.ROBOKASSA_TEST_MODE === 'true';
@@ -58,22 +59,24 @@ async function handleSitePayment(body: any, res: VercelResponse) {
         OutSum,
         InvId,
         shp_whop_user_id,
+        shp_email,
         isTestMode
     });
 
-    if (!OutSum || !InvId || !SignatureValue || !shp_whop_user_id || !pass2) {
+    if (!OutSum || !InvId || !SignatureValue || !shp_whop_user_id || !shp_email || !pass2) {
         console.error('[Robokassa Webhook] Missing required parameters', { 
             hasOutSum: !!OutSum, 
             hasInvId: !!InvId, 
             hasSig: !!SignatureValue, 
             hasUserId: !!shp_whop_user_id,
+            hasEmail: !!shp_email,
             hasPass2: !!pass2
         });
         return res.status(400).send('Bad Request');
     }
 
-    // Calculate signature: OutSum:InvId:Pass2:shp_source=site:shp_whop_user_id=... (Alphabetical order of shp_*)
-    const signatureString = `${OutSum}:${InvId}:${pass2}:shp_source=${shp_source}:shp_whop_user_id=${shp_whop_user_id}`;
+    // Calculate signature: OutSum:InvId:Pass2:shp_email=...:shp_source=site:shp_whop_user_id=...
+    const signatureString = `${OutSum}:${InvId}:${pass2}:shp_email=${shp_email}:shp_source=${shp_source}:shp_whop_user_id=${shp_whop_user_id}`;
     const expectedSignature = crypto.createHash('md5').update(signatureString).digest('hex');
 
     if (expectedSignature.toUpperCase() !== SignatureValue.toUpperCase()) {
@@ -88,33 +91,54 @@ async function handleSitePayment(body: any, res: VercelResponse) {
     console.log('[Robokassa Webhook] Signature valid. Calling Whop API...');
 
     const whopApiKey = process.env.WHOP_API_KEY;
-    const whopProductId = process.env.WHOP_PRODUCT_ID;
+    const whopPlanId = process.env.WHOP_PLAN_ID; // We use Plan ID for Waitlist API
 
-    if (!whopApiKey || !whopProductId) {
-        console.error('[Robokassa Webhook] Missing WHOP_API_KEY or WHOP_PRODUCT_ID');
+    if (!whopApiKey || !whopPlanId) {
+        console.error('[Robokassa Webhook] Missing WHOP_API_KEY or WHOP_PLAN_ID');
         return res.status(200).send(`OK${InvId}`);
     }
 
     try {
-        const response = await fetch('https://api.whop.com/api/v2/memberships', {
+        // Step 1: Add user to waitlist
+        console.log(`[Whop API] Adding user ${shp_email} to waitlist for plan ${whopPlanId}...`);
+        const waitlistResponse = await fetch(`https://api.whop.com/api/v1/plans/${whopPlanId}/waitlist`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${whopApiKey}`,
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({
-                product_id: whopProductId,
-                user_id: shp_whop_user_id,
-                send_email: true
-            })
+            body: JSON.stringify({ email: shp_email })
         });
 
-        const data = await response.json();
+        const waitlistData = await waitlistResponse.json();
 
-        if (!response.ok) {
-            console.error('[Whop API] Membership Creation Failed:', data);
+        if (!waitlistResponse.ok) {
+            console.error('[Whop API] Add to Waitlist Failed:', waitlistData);
+            return res.status(200).send(`OK${InvId}`);
+        }
+
+        const entryId = waitlistData.id;
+        if (!entryId) {
+            console.error('[Whop API] No entry ID returned from waitlist', waitlistData);
+            return res.status(200).send(`OK${InvId}`);
+        }
+
+        // Step 2: Approve the entry
+        console.log(`[Whop API] Approving waitlist entry ${entryId}...`);
+        const approveResponse = await fetch(`https://api.whop.com/api/v1/entries/${entryId}/approve`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${whopApiKey}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const approveData = await approveResponse.json();
+
+        if (!approveResponse.ok) {
+            console.error('[Whop API] Approval Failed:', approveData);
         } else {
-            console.log(`[Whop API] Success! Created membership for user: ${shp_whop_user_id}`, data);
+            console.log(`[Whop API] Success! User ${shp_email} approved for plan ${whopPlanId}`);
         }
     } catch (error) {
         console.error('[Whop API] Connection Error:', error);
