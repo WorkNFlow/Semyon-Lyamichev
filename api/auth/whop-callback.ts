@@ -10,7 +10,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const clientId = process.env.VITE_WHOP_CLIENT_ID || process.env.WHOP_CLIENT_ID;
-    const clientSecret = process.env.WHOP_CLIENT_SECRET;
     const appUrl = process.env.VITE_APP_URL || `https://${req.headers.host}`;
     const redirectUri = `${appUrl}/api/auth/whop-callback`;
 
@@ -27,7 +26,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     try {
-        // 2. Exchange code for access token
+        // 2. Exchange code for access token (Public OAuth mode — no client_secret needed, PKCE only)
         const tokenResponse = await fetch('https://api.whop.com/oauth/token', {
             method: 'POST',
             headers: {
@@ -37,7 +36,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 grant_type: 'authorization_code',
                 code,
                 client_id: clientId,
-                client_secret: clientSecret,
                 redirect_uri: redirectUri,
                 code_verifier: codeVerifier,
             }),
