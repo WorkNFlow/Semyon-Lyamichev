@@ -10,8 +10,9 @@ function base64URLEncode(buffer: Buffer) {
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
     const clientId = process.env.VITE_WHOP_CLIENT_ID || process.env.WHOP_CLIENT_ID;
-    const appUrl = process.env.VITE_APP_URL || `https://${req.headers.host}`;
-    const redirectUri = `${appUrl}/api/auth/whop-callback`;
+    const redirectUri = process.env.WHOP_REDIRECT_URI || `https://${req.headers.host}/api/auth/whop-callback`;
+
+    console.log('[Whop Login] Initiating OAuth with redirect_uri:', redirectUri);
 
     // 1. Generate code_verifier
     const codeVerifier = base64URLEncode(crypto.randomBytes(32));

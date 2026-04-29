@@ -10,8 +10,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const clientId = process.env.VITE_WHOP_CLIENT_ID || process.env.WHOP_CLIENT_ID;
-    const appUrl = process.env.VITE_APP_URL || `https://${req.headers.host}`;
-    const redirectUri = `${appUrl}/api/auth/whop-callback`;
+    const redirectUri = process.env.WHOP_REDIRECT_URI || `https://${req.headers.host}/api/auth/whop-callback`;
 
     // Retrieve the code_verifier from cookies
     const cookies = req.headers.cookie;
@@ -27,24 +26,36 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     try {
         // 2. Exchange code for access token (Public OAuth mode — no client_secret needed, PKCE only)
+        const tokenBody = {
+            grant_type: 'authorization_code',
+            code,
+            client_id: clientId,
+            redirect_uri: redirectUri,
+            code_verifier: codeVerifier,
+        };
+
+        console.log('[Whop OAuth] Token exchange request:', {
+            redirect_uri: redirectUri,
+            client_id: clientId,
+            code_length: code?.length,
+            code_verifier_length: codeVerifier?.length,
+            host: req.headers.host,
+            full_url: req.url,
+        });
+
         const tokenResponse = await fetch('https://api.whop.com/oauth/token', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({
-                grant_type: 'authorization_code',
-                code,
-                client_id: clientId,
-                redirect_uri: redirectUri,
-                code_verifier: codeVerifier,
-            }),
+            body: JSON.stringify(tokenBody),
         });
 
         const tokenData = await tokenResponse.json();
 
         if (!tokenResponse.ok) {
             console.error('Whop OAuth Token Error:', tokenData);
+            console.error('Token request body was:', { ...tokenBody, code: code?.substring(0, 10) + '...', code_verifier: codeVerifier?.substring(0, 10) + '...' });
             return res.status(500).json({ error: 'Failed to exchange token', details: tokenData });
         }
 

@@ -14,12 +14,12 @@
 ## Следующие шаги: первые 3 задачи которые нужно выполнить по порядку
 1. **Настроить переменные окружения на Vercel:** Вам нужно добавить в настройки проекта на Vercel следующие переменные:
    - `ROBOKASSA_TEST_MODE` = `true` (на период тестирования)
-   - `ROBOKASSA_PASS1_TEST` = `a2C9pFWSqOVi8sw6g0gs`
-   - `ROBOKASSA_PASS2_TEST` = `f1sb2hok28mKYvqPCcq7`
-   - `WHOP_API_KEY` = `apik_YKmzV4Z9U0oQ4_A2043340_C_ef15d07b8c8f3d5cd9a514e1180673645b374e8857c481dc75400e4c46d9c6`
-   - `WHOP_CLIENT_ID` = `app_FupPWLlUHWumY5`
-   - `WHOP_CLIENT_SECRET` = `apik_YKmzV4Z9U0oQ4_A2043340_C_ef15d07b8c8f3d5cd9a514e1180673645b374e8857c481dc75400e4c46d9c6`
-   - `WHOP_PRODUCT_ID` = `prod_1buEGd7cpkd0z`
-   - `BOT_WEBHOOK_URL` = `https://semyon-web-dev-bot.vercel.app/api/webhook` (или другой точный адрес вашего хука для бота).
+   - `ROBOKASSA_PASS1_TEST` = `<PASS1_TEST>`
+   - `ROBOKASSA_PASS2_TEST` = `<PASS2_TEST>`
+   - `WHOP_API_KEY` = `<YOUR_WHOP_API_KEY>`
+   - `WHOP_CLIENT_ID` = `<YOUR_WHOP_CLIENT_ID>`
+   - `WHOP_CLIENT_SECRET` = *(не требуется в режиме Public, можно удалить)*
+   - `WHOP_REDIRECT_URI` = `https://semyon-lyamichev.vercel.app/api/auth/whop-callback` (Public OAuth, PKCE используется, без client_secret)
+   - **Новый эндпоинт** `api/auth/whop-login.ts` генерирует `code_verifier`, сохраняет его в cookie `whop_code_verifier` и редиректит пользователя на Whop с `code_challenge` (PKCE).
 2. **Задеплоить проект:** Отправить текущие изменения в репозиторий и дождаться автоматического деплоя на Vercel.
 3. **Провести тестовый платеж:** Пройти весь цикл от сайта до Whop (авторизация) и Robokassa (тестовая оплата курса), чтобы убедиться, что Membership успешно выдается и бот продолжает корректно получать свои вебхуки.
