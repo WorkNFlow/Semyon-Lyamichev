@@ -9,7 +9,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(400).json({ error: 'Missing code parameter' });
     }
 
-    const clientId = process.env.WHOP_CLIENT_ID;
+    const clientId = process.env.VITE_WHOP_CLIENT_ID || process.env.WHOP_CLIENT_ID;
     const clientSecret = process.env.WHOP_CLIENT_SECRET;
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || `https://${req.headers.host}`;
     const redirectUri = `${appUrl}/api/auth/whop/callback`;
