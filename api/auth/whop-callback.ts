@@ -25,6 +25,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const clientId = process.env.VITE_WHOP_CLIENT_ID || process.env.WHOP_CLIENT_ID;
     const redirectUri = process.env.WHOP_REDIRECT_URI || `https://${req.headers.host}/api/auth/whop-callback`;
 
+    // 0. Validate critical environment variables early
+    const merchant = process.env.ROBOKASSA_MERCHANT;
+    const isTestMode = process.env.ROBOKASSA_TEST_MODE === 'true';
+    const pass1 = isTestMode ? process.env.ROBOKASSA_PASS1_TEST : process.env.ROBOKASSA_PASS1;
+
+    if (!merchant || !pass1) {
+        console.error('[Whop OAuth] Missing Robokassa configuration:', { merchant: !!merchant, hasPass: !!pass1, isTestMode });
+        return res.status(500).json({ error: 'Payment gateway configuration error' });
+    }
+
     // Retrieve the code_verifier and state from cookies
     const cookies = req.headers.cookie;
     let codeVerifier = '';
@@ -56,15 +66,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             code_verifier: codeVerifier,
         };
 
-        console.log('[Whop OAuth] Token exchange request:', {
-            redirect_uri: redirectUri,
-            client_id: clientId,
-            code_length: code?.length,
-            code_verifier_length: codeVerifier?.length,
-            host: req.headers.host,
-            full_url: req.url,
-        });
-
         const tokenResponse = await fetch('https://api.whop.com/oauth/token', {
             method: 'POST',
             headers: {
@@ -77,13 +78,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
         if (!tokenResponse.ok) {
             console.error('Whop OAuth Token Error:', tokenData);
-            console.error('Token request body was:', { ...tokenBody, code: code?.substring(0, 10) + '...', code_verifier: codeVerifier?.substring(0, 10) + '...' });
             return res.status(500).json({ error: 'Failed to exchange token', details: tokenData });
         }
 
         const accessToken = tokenData.access_token;
 
-        // 3. Fetch user info via OIDC userinfo endpoint (per official Whop OAuth docs)
+        // 3. Fetch user info via OIDC userinfo endpoint
         const userResponse = await fetch('https://api.whop.com/oauth/userinfo', {
             method: 'GET',
             headers: {
@@ -100,13 +100,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
         // OIDC userinfo returns: sub (user id), name, preferred_username, picture, email
         const whopUserId = userData.sub;
+        const userEmail = userData.email;
 
         // 4. Generate Robokassa Payment URL
-        const isTestMode = process.env.ROBOKASSA_TEST_MODE === 'true';
-        const merchant = process.env.ROBOKASSA_MERCHANT;
-        const pass1 = isTestMode ? process.env.ROBOKASSA_PASS1_TEST : process.env.ROBOKASSA_PASS1;
-        const outSum = '1000.00'; // Ensure decimal format if required or string
-        const invId = '0'; // Let Robokassa generate the InvId or provide your own
+        const outSum = '1000.00'; 
+        // Use a unique InvId (e.g., based on timestamp) instead of '0' for better tracking and to avoid conflicts
+        const invId = Math.floor(Date.now() / 1000).toString();
         const description = 'Курс Web AI';
         
         // We need to pass the whop user id to Robokassa so it returns it in the webhook
@@ -120,13 +119,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const signature = crypto.createHash('md5').update(signatureString).digest('hex');
 
         const urlParams: Record<string, string> = {
-            MerchantLogin: merchant || '',
+            MerchantLogin: merchant,
             OutSum: outSum,
             InvId: invId,
             Description: description,
             SignatureValue: signature,
             shp_source: shp_source,
             shp_whop_user_id: shp_whop_user_id,
+            Email: userEmail || '', // Pass user email for receipt and identification
+            Culture: 'ru', // Force Russian interface as the course is in Russian
         };
 
         if (isTestMode) {
@@ -134,8 +135,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         }
 
         const params = new URLSearchParams(urlParams);
-
         const robokassaUrl = `https://auth.robokassa.ru/Merchant/Index.aspx?${params.toString()}`;
+
+        console.log('[Whop OAuth] Redirecting to Robokassa:', { 
+            merchant, 
+            outSum, 
+            invId, 
+            isTestMode,
+            hasEmail: !!userEmail 
+        });
 
         // 5. Redirect user to Robokassa
         res.redirect(302, robokassaUrl);
@@ -145,3 +153,4 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         res.status(500).json({ error: 'Internal server error' });
     }
 }
+
