@@ -4,6 +4,7 @@ import crypto from 'crypto';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
     // 1. Get the authorization code from the query parameters
     const code = req.query.code as string;
+    const returnedState = req.query.state as string;
 
     if (!code) {
         return res.status(400).json({ error: 'Missing code parameter' });
@@ -12,20 +13,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const clientId = process.env.VITE_WHOP_CLIENT_ID || process.env.WHOP_CLIENT_ID;
     const redirectUri = process.env.WHOP_REDIRECT_URI || `https://${req.headers.host}/api/auth/whop-callback`;
 
-    // Retrieve the code_verifier from cookies
+    // Retrieve the code_verifier and state from cookies
     const cookies = req.headers.cookie;
     let codeVerifier = '';
+    let storedState = '';
     if (cookies) {
-        const match = cookies.match(/whop_code_verifier=([^;]+)/);
-        if (match) codeVerifier = match[1];
+        const verifierMatch = cookies.match(/whop_code_verifier=([^;]+)/);
+        if (verifierMatch) codeVerifier = verifierMatch[1];
+        const stateMatch = cookies.match(/whop_oauth_state=([^;]+)/);
+        if (stateMatch) storedState = stateMatch[1];
     }
 
     if (!codeVerifier) {
         return res.status(400).json({ error: 'Missing PKCE code_verifier cookie' });
     }
 
+    // Validate state to prevent CSRF
+    if (!storedState || storedState !== returnedState) {
+        console.error('[Whop OAuth] State mismatch:', { storedState, returnedState });
+        return res.status(400).json({ error: 'Invalid state parameter (CSRF check failed)' });
+    }
+
     try {
-        // 2. Exchange code for access token (Public OAuth mode — no client_secret needed, PKCE only)
+        // 2. Exchange code for access token
         const tokenBody = {
             grant_type: 'authorization_code',
             code,
@@ -61,8 +71,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
         const accessToken = tokenData.access_token;
 
-        // 3. Fetch user information using the access token
-        const userResponse = await fetch('https://api.whop.com/api/v2/me', {
+        // 3. Fetch user info via OIDC userinfo endpoint (per official Whop OAuth docs)
+        const userResponse = await fetch('https://api.whop.com/oauth/userinfo', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${accessToken}`,
@@ -76,7 +86,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             return res.status(500).json({ error: 'Failed to fetch user info', details: userData });
         }
 
-        const whopUserId = userData.id;
+        // OIDC userinfo returns: sub (user id), name, preferred_username, picture, email
+        const whopUserId = userData.sub;
 
         // 4. Generate Robokassa Payment URL
         const isTestMode = process.env.ROBOKASSA_TEST_MODE === 'true';

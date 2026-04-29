@@ -20,12 +20,28 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     // 2. Generate code_challenge
     const codeChallenge = base64URLEncode(crypto.createHash('sha256').update(codeVerifier).digest());
 
-    // 3. Set cookie so we can retrieve it in the callback
-    const isProduction = process.env.NODE_ENV === 'production';
-    res.setHeader('Set-Cookie', `whop_code_verifier=${codeVerifier}; Path=/; HttpOnly; SameSite=Lax; Max-Age=3600${isProduction ? '; Secure' : ''}`);
+    // 3. Generate state for CSRF protection
+    const state = base64URLEncode(crypto.randomBytes(16));
 
-    // 4. Redirect to Whop with PKCE parameters
-    const whopOauthUrl = `https://whop.com/oauth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&code_challenge=${codeChallenge}&code_challenge_method=S256`;
-    
-    res.redirect(302, whopOauthUrl);
+    // 4. Set cookies so we can retrieve them in the callback
+    const isProduction = process.env.NODE_ENV === 'production';
+    const cookieOpts = `Path=/; HttpOnly; SameSite=Lax; Max-Age=3600${isProduction ? '; Secure' : ''}`;
+    res.setHeader('Set-Cookie', [
+        `whop_code_verifier=${codeVerifier}; ${cookieOpts}`,
+        `whop_oauth_state=${state}; ${cookieOpts}`,
+    ]);
+
+    // 5. Redirect to Whop — CORRECT endpoint per official docs: https://api.whop.com/oauth/authorize
+    // Previously was using https://whop.com/oauth which is a different (legacy) endpoint
+    const params = new URLSearchParams({
+        response_type: 'code',
+        client_id: clientId || '',
+        redirect_uri: redirectUri,
+        scope: 'openid profile email',
+        state,
+        code_challenge: codeChallenge,
+        code_challenge_method: 'S256',
+    });
+
+    res.redirect(302, `https://api.whop.com/oauth/authorize?${params}`);
 }
