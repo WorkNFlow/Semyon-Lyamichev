@@ -16,7 +16,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     try {
         // 2. Exchange code for access token
-        const tokenResponse = await fetch('https://whop.com/oauth/token', {
+        const tokenResponse = await fetch('https://api.whop.com/oauth/token', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
