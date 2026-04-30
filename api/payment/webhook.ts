@@ -120,16 +120,41 @@ async function handleSitePayment(body: any, res: VercelResponse) {
             body: JSON.stringify({ email: shp_email })
         });
 
+        const waitlistStatus = waitlistResponse.status;
         const waitlistData = await waitlistResponse.json();
 
+        console.log(`[Whop API] Waitlist response (${waitlistStatus}):`, JSON.stringify(waitlistData));
+
+        let entryId = waitlistData.id;
+
         if (!waitlistResponse.ok) {
-            console.error('[Whop API] Add to Waitlist Failed:', waitlistData);
-            return res.status(200).send(`OK${InvId}`);
+            // If user is already on waitlist, Whop might return an error but we still want to approve them
+            // Check if error suggests user already exists or if we can find them
+            console.log(`[Whop API] Waitlist addition failed, checking if user already has an entry...`);
+            
+            // Try to fetch entries for this plan to find the user
+            const entriesResponse = await fetch(`https://api.whop.com/api/v1/entries?plan_ids[]=${whopPlanId}`, {
+                headers: { 'Authorization': `Bearer ${whopApiKey}` }
+            });
+            const entriesData = await entriesResponse.json();
+            
+            if (entriesResponse.ok && entriesData.data) {
+                const existingEntry = entriesData.data.find((e: any) => e.user && e.user.email?.toLowerCase() === shp_email.toLowerCase());
+                if (existingEntry) {
+                    console.log(`[Whop API] Found existing entry: ${existingEntry.id} with status ${existingEntry.status}`);
+                    
+                    if (existingEntry.status === 'approved') {
+                        console.log(`[Whop API] Entry is already approved. Skipping approval step.`);
+                        return res.status(200).send(`OK${InvId}`);
+                    }
+                    
+                    entryId = existingEntry.id;
+                }
+            }
         }
 
-        const entryId = waitlistData.id;
         if (!entryId) {
-            console.error('[Whop API] No entry ID returned from waitlist', waitlistData);
+            console.error('[Whop API] Could not obtain entry ID for approval');
             return res.status(200).send(`OK${InvId}`);
         }
 
@@ -143,12 +168,15 @@ async function handleSitePayment(body: any, res: VercelResponse) {
             }
         });
 
+        const approveStatus = approveResponse.status;
         const approveData = await approveResponse.json();
+
+        console.log(`[Whop API] Approve response (${approveStatus}):`, JSON.stringify(approveData));
 
         if (!approveResponse.ok) {
             console.error('[Whop API] Approval Failed:', approveData);
         } else {
-            console.log(`[Whop API] Success! User ${shp_email} approved for plan ${whopPlanId}`);
+            console.log(`[Whop API] Success! User ${shp_email} approval job initiated: ${approveData.job_id}`);
         }
     } catch (error) {
         console.error('[Whop API] Connection Error:', error);
