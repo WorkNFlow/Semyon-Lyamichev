@@ -5,39 +5,49 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Robokassa can send ResultURL as POST (default) or GET depending on settings
     const body = req.method === 'POST' ? req.body : req.query;
     
-    console.log('[Robokassa Webhook] Received webhook:', {
+    console.log('[Robokassa Router] Received webhook:', {
         method: req.method,
-        url: req.url,
-        body: body
+        invId: body.InvId,
+        shp_source: body.shp_source
     });
 
     try {
-        const { shp_source } = body;
+        // Detect if this is a bot payment
+        const isBotPayment = body.shp_source === 'bot' || body.shp_telegram_user_id || body.Shp_telegram_user_id;
 
-        if (shp_source === 'bot') {
-            console.log('[Robokassa Webhook] Routing to bot...');
+        if (isBotPayment) {
+            console.log('[Router] Routing to bot...');
             const botWebhookUrl = process.env.BOT_WEBHOOK_URL;
             if (!botWebhookUrl) {
-                console.error('BOT_WEBHOOK_URL is not set');
+                console.error('[Router] BOT_WEBHOOK_URL is not set');
                 return res.status(500).send('Bot routing error');
             }
 
-            await fetch(botWebhookUrl, {
+            // Forward the request to the bot's own Vercel deployment
+            const botResponse = await fetch(botWebhookUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body),
             });
             
-            return res.status(200).send(`OK${body.InvId}`);
+            const botResult = await botResponse.text();
+            console.log('[Router] Bot response:', botResult);
+
+            // Propagate the bot's response (usually OK...) back to Robokassa
+            if (botResponse.ok && botResult.includes('OK')) {
+                return res.status(200).send(botResult);
+            } else {
+                return res.status(500).send(`Bot error: ${botResult}`);
+            }
             
         } else {
-            // Handle site payment
+            // Handle site payment (Whop integration)
             await handleSitePayment(body, res);
             return;
         }
         
     } catch (error) {
-        console.error('[Robokassa Webhook] Critical Error:', error);
+        console.error('[Router] Critical Error:', error);
         return res.status(500).send('Internal Server Error');
     }
 }
