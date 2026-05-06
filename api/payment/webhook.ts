@@ -130,14 +130,15 @@ async function generateWhopPromoCode(invId: string): Promise<string> {
         body: JSON.stringify({
             company_id: companyId,
             code: code,
-            name: code, // Using code as name as well for clarity in Whop dashboard
             promo_type: 'percentage',
-            discount_percentage: 100, // Use this for v2 percentage discounts
+            amount_off: 100, // 100% discount
+            base_currency: 'usd', // Required field in v2
             duration: 'once',
-            plans: [planId], // v2 uses 'plans' instead of 'plan_ids'
+            plan_ids: [planId], // v2 uses plan_ids (plural)
             stock: 1,
             unlimited_stock: false,
-            one_per_customer: true
+            one_per_customer: true,
+            new_users_only: false // Allow existing users to use it too
         })
     });
 
