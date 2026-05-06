@@ -121,31 +121,40 @@ async function generateWhopPromoCode(invId: string): Promise<string> {
     const code = `AI-COURSE-${invId}-${uniqueSuffix}`;
 
     // Note: Switching to v2 API which is more modern and well-documented for promo codes
+    const appId = process.env.NEXT_PUBLIC_WHOP_APP_ID;
+
     const response = await fetch(`https://api.whop.com/api/v2/promo_codes`, {
         method: 'POST',
         headers: {
             'Authorization': `Bearer ${whopApiKey}`,
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            // Adding these headers can help when using App Tokens or specifically scoped keys
+            ...(appId ? { 'X-App-Id': appId } : {}),
+            'X-Company-Id': companyId
         },
         body: JSON.stringify({
             company_id: companyId,
             code: code,
             promo_type: 'percentage',
             amount_off: 100, // 100% discount
-            base_currency: 'usd', // Required field in v2
+            base_currency: 'usd', 
             duration: 'once',
-            plan_ids: [planId], // v2 uses plan_ids (plural)
+            plan_ids: [planId], 
             stock: 1,
             unlimited_stock: false,
             one_per_customer: true,
-            new_users_only: false // Allow existing users to use it too
+            new_users_only: false 
         })
     });
 
     if (!response.ok) {
         const error = await response.json();
-        console.error('[Whop API Error Payload]', JSON.stringify(error, null, 2));
-        throw new Error(`Whop Promo Code Error: ${JSON.stringify(error)}`);
+        console.error('[Whop API Error Payload]', {
+            status: response.status,
+            statusText: response.statusText,
+            data: error
+        });
+        throw new Error(`Whop Promo Code Error (${response.status}): ${JSON.stringify(error)}`);
     }
 
     return code;
