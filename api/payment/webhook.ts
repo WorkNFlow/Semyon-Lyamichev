@@ -120,7 +120,8 @@ async function generateWhopPromoCode(invId: string): Promise<string> {
     const uniqueSuffix = crypto.randomBytes(3).toString('hex').toUpperCase();
     const code = `AI-COURSE-${invId}-${uniqueSuffix}`;
 
-    const response = await fetch(`https://api.whop.com/api/v1/promo_codes`, {
+    // Note: Switching to v2 API which is more modern and well-documented for promo codes
+    const response = await fetch(`https://api.whop.com/api/v2/promo_codes`, {
         method: 'POST',
         headers: {
             'Authorization': `Bearer ${whopApiKey}`,
@@ -129,20 +130,20 @@ async function generateWhopPromoCode(invId: string): Promise<string> {
         body: JSON.stringify({
             company_id: companyId,
             code: code,
+            name: code, // Using code as name as well for clarity in Whop dashboard
             promo_type: 'percentage',
-            amount_off: 100,
-            base_currency: 'rub', 
+            discount_percentage: 100, // Use this for v2 percentage discounts
+            duration: 'once',
+            plans: [planId], // v2 uses 'plans' instead of 'plan_ids'
             stock: 1,
             unlimited_stock: false,
-            one_per_customer: true,
-            new_users_only: false,
-            duration: 'once',
-            plan_ids: [planId]
+            one_per_customer: true
         })
     });
 
     if (!response.ok) {
         const error = await response.json();
+        console.error('[Whop API Error Payload]', JSON.stringify(error, null, 2));
         throw new Error(`Whop Promo Code Error: ${JSON.stringify(error)}`);
     }
 
