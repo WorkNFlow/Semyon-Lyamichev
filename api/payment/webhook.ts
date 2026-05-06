@@ -74,114 +74,149 @@ async function handleSitePayment(body: any, res: VercelResponse) {
     });
 
     if (!OutSum || !InvId || !SignatureValue || !shp_whop_user_id || !shp_email || !pass2) {
-        console.error('[Robokassa Webhook] Missing required parameters', { 
-            hasOutSum: !!OutSum, 
-            hasInvId: !!InvId, 
-            hasSig: !!SignatureValue, 
-            hasUserId: !!shp_whop_user_id,
-            hasEmail: !!shp_email,
-            hasPass2: !!pass2
-        });
+        console.error('[Robokassa Webhook] Missing required parameters');
         return res.status(400).send('Bad Request');
     }
 
-    // Calculate signature: OutSum:InvId:Pass2:shp_email=...:shp_source=site:shp_whop_user_id=...
+    // Calculate signature
     const signatureString = `${OutSum}:${InvId}:${pass2}:shp_email=${shp_email}:shp_source=${shp_source}:shp_whop_user_id=${shp_whop_user_id}`;
     const expectedSignature = crypto.createHash('md5').update(signatureString).digest('hex');
 
     if (expectedSignature.toUpperCase() !== SignatureValue.toUpperCase()) {
-        console.error('[Robokassa Webhook] Invalid Signature', { 
-            received: SignatureValue, 
-            expected: expectedSignature,
-            signatureString: signatureString.replace(pass2, '***') // Log string without password
-        });
+        console.error('[Robokassa Webhook] Invalid Signature');
         return res.status(400).send('Invalid Signature');
     }
 
-    console.log('[Robokassa Webhook] Signature valid. Calling Whop API...');
-
-    const whopApiKey = process.env.WHOP_API_KEY;
-    const whopPlanId = process.env.WHOP_PLAN_ID; // We use Plan ID for Waitlist API
-
-    if (!whopApiKey || !whopPlanId) {
-        console.error('[Robokassa Webhook] Missing WHOP_API_KEY or WHOP_PLAN_ID');
-        return res.status(200).send(`OK${InvId}`);
-    }
-
     try {
-        // Step 1: Add user to waitlist
-        console.log(`[Whop API] Adding user ${shp_email} to waitlist for plan ${whopPlanId}...`);
-        const waitlistResponse = await fetch(`https://api.whop.com/api/v1/plans/${whopPlanId}/waitlist`, {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${whopApiKey}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ email: shp_email })
-        });
+        // Step 1: Generate a unique promo code on Whop
+        console.log(`[Whop] Generating promo code for ${shp_email}...`);
+        const promoCode = await generateWhopPromoCode(InvId);
+        console.log(`[Whop] Generated code: ${promoCode}`);
 
-        const waitlistStatus = waitlistResponse.status;
-        const waitlistData = await waitlistResponse.json();
+        // Step 2: Send the promo code via Brevo
+        console.log(`[Brevo] Sending email to ${shp_email}...`);
+        await sendPromoEmail(shp_email, promoCode);
+        console.log(`[Brevo] Email sent successfully.`);
 
-        console.log(`[Whop API] Waitlist response (${waitlistStatus}):`, JSON.stringify(waitlistData));
-
-        let entryId = waitlistData.id;
-
-        if (!waitlistResponse.ok) {
-            // If user is already on waitlist, Whop might return an error but we still want to approve them
-            // Check if error suggests user already exists or if we can find them
-            console.log(`[Whop API] Waitlist addition failed, checking if user already has an entry...`);
-            
-            // Try to fetch entries for this plan to find the user
-            const entriesResponse = await fetch(`https://api.whop.com/api/v1/entries?plan_ids[]=${whopPlanId}`, {
-                headers: { 'Authorization': `Bearer ${whopApiKey}` }
-            });
-            const entriesData = await entriesResponse.json();
-            
-            if (entriesResponse.ok && entriesData.data) {
-                const existingEntry = entriesData.data.find((e: any) => e.user && e.user.email?.toLowerCase() === shp_email.toLowerCase());
-                if (existingEntry) {
-                    console.log(`[Whop API] Found existing entry: ${existingEntry.id} with status ${existingEntry.status}`);
-                    
-                    if (existingEntry.status === 'approved') {
-                        console.log(`[Whop API] Entry is already approved. Skipping approval step.`);
-                        return res.status(200).send(`OK${InvId}`);
-                    }
-                    
-                    entryId = existingEntry.id;
-                }
-            }
-        }
-
-        if (!entryId) {
-            console.error('[Whop API] Could not obtain entry ID for approval');
-            return res.status(200).send(`OK${InvId}`);
-        }
-
-        // Step 2: Approve the entry
-        console.log(`[Whop API] Approving waitlist entry ${entryId}...`);
-        const approveResponse = await fetch(`https://api.whop.com/api/v1/entries/${entryId}/approve`, {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${whopApiKey}`,
-                'Content-Type': 'application/json'
-            }
-        });
-
-        const approveStatus = approveResponse.status;
-        const approveData = await approveResponse.json();
-
-        console.log(`[Whop API] Approve response (${approveStatus}):`, JSON.stringify(approveData));
-
-        if (!approveResponse.ok) {
-            console.error('[Whop API] Approval Failed:', approveData);
-        } else {
-            console.log(`[Whop API] Success! User ${shp_email} approval job initiated: ${approveData.job_id}`);
-        }
     } catch (error) {
-        console.error('[Whop API] Connection Error:', error);
+        console.error('[Workflow Error] Failed to complete post-payment logic:', error);
+        // We still return OK to Robokassa so it doesn't retry infinitely, 
+        // but we should log this heavily.
     }
 
     return res.status(200).send(`OK${InvId}`);
 }
+
+async function generateWhopPromoCode(invId: string): Promise<string> {
+    const whopApiKey = process.env.WHOP_API_KEY;
+    const companyId = process.env.WHOP_COMPANY_ID;
+    const planId = process.env.WHOP_PLAN_ID;
+
+    if (!whopApiKey || !companyId || !planId) {
+        throw new Error('Missing Whop configuration (API_KEY, COMPANY_ID, or PLAN_ID)');
+    }
+
+    // Generate a unique code string
+    const uniqueSuffix = crypto.randomBytes(3).toString('hex').toUpperCase();
+    const code = `AI-COURSE-${invId}-${uniqueSuffix}`;
+
+    const response = await fetch(`https://api.whop.com/api/v1/promo_codes`, {
+        method: 'POST',
+        headers: {
+            'Authorization': `Bearer ${whopApiKey}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            company_id: companyId,
+            code: code,
+            promo_type: 'percentage',
+            amount_off: 100,
+            base_currency: 'rub', // Default currency for the course
+            stock: 1,
+            unlimited_stock: false,
+            one_per_customer: true,
+            plan_ids: [planId]
+        })
+    });
+
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(`Whop Promo Code Error: ${JSON.stringify(error)}`);
+    }
+
+    return code;
+}
+
+async function sendPromoEmail(toEmail: string, promoCode: string) {
+    const brevoKey = process.env.BREVO_API_KEY;
+    const senderEmail = process.env.BREVO_SENDER_EMAIL || 'semyonlyam.business@gmail.com';
+    const senderName = process.env.BREVO_SENDER_NAME || 'Семён Лямичев';
+
+    if (!brevoKey) {
+        throw new Error('Missing BREVO_API_KEY');
+    }
+
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+            'api-key': brevoKey,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            sender: {
+                email: senderEmail,
+                name: senderName,
+            },
+            to: [{ email: toEmail }],
+            subject: 'Твой доступ к курсу Web AI',
+            htmlContent: `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1a1a1a; margin: 0; padding: 0; }
+                        .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+                        .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 24px; padding: 40px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+                        .logo { color: #009090; font-size: 24px; font-weight: bold; margin-bottom: 30px; }
+                        h1 { font-size: 24px; font-weight: 800; margin-bottom: 16px; color: #1a1a1a; }
+                        p { font-size: 16px; color: #4b5563; margin-bottom: 32px; }
+                        .promo-box { background: #f0fdfa; border: 2px dashed #009090; border-radius: 16px; padding: 24px; margin-bottom: 32px; }
+                        .promo-code { font-family: "Courier New", Courier, monospace; font-size: 32px; font-weight: bold; color: #009090; letter-spacing: 4px; margin: 0; }
+                        .btn { display: inline-block; background: #009090; color: #ffffff !important; text-decoration: none; padding: 16px 32px; border-radius: 12px; font-weight: 600; font-size: 16px; transition: opacity 0.2s; }
+                        .footer { margin-top: 32px; font-size: 14px; color: #9ca3af; }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <div class="card">
+                            <div class="logo">SL</div>
+                            <h1>Оплата прошла успешно!</h1>
+                            <p>Поздравляем! Ты получил доступ к курсу <b>Web AI</b>. Используй этот промокод при оформлении доступа на Whop, чтобы получить 100% скидку.</p>
+                            
+                            <div class="promo-box">
+                                <div class="promo-code">${promoCode}</div>
+                            </div>
+                            
+                            <a href="https://whop.com/web-ai-673e/web-ai-course/" class="btn">Активировать курс →</a>
+                            
+                            <div class="footer">
+                                Промокод одноразовый и привязан к твоему аккаунту.<br>
+                                Если возникли вопросы, просто ответь на это письмо.
+                            </div>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `,
+        }),
+    });
+
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(`Brevo error: ${JSON.stringify(error)}`);
+    }
+
+    return response.json();
+}
+
 
