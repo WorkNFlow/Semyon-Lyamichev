@@ -92,13 +92,22 @@ export interface TranslationStructure {
         buyButton: string;
         successTitle: string;
         successMessage: string;
+        failTitle: string;
+        failMessage: string;
+        tryAgain: string;
+        contactSupport: string;
+        goToWhop: string;
+        goToHome: string;
     };
     telegramPayment: {
         successTitle: string;
         successMessage: string;
         failTitle: string;
         failMessage: string;
+        tryAgain: string;
+        contactSupport: string;
         backToBot: string;
+        goToHome: string;
     };
     contact: {
         title: string;
@@ -270,14 +279,23 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             priceLabel: "Стоимость: 1000 ₽ (Единоразово)",
             buyButton: "Оплатить и получить доступ",
             successTitle: "Оплата прошла успешно!",
-            successMessage: "Доступ к курсу открыт. Пожалуйста, проверьте ваш профиль на платформе Whop."
+            successMessage: "Благодарю за покупку! Код для получения доступа отправлен на Вашу почту",
+            failTitle: "Ошибка оплаты курса",
+            failMessage: "Не удалось завершить оплату курса. Пожалуйста, попробуйте еще раз или свяжитесь с поддержкой.",
+            tryAgain: "Попробовать еще раз",
+            contactSupport: "Написать в поддержку",
+            goToWhop: "Перейти к курсу",
+            goToHome: "Вернуться на главную"
         },
         telegramPayment: {
             successTitle: "Покупка завершена!",
-            successMessage: "Ваша оплата прошла успешно. Пожалуйста, вернитесь в Telegram-бот, чтобы получить ваш файл.",
+            successMessage: "Ваша оплата прошла успешно. Файл отправлен Вам чат ботом",
             failTitle: "Ошибка оплаты",
             failMessage: "К сожалению, платеж не был завершен. Попробуйте еще раз или свяжитесь с поддержкой.",
-            backToBot: "Вернуться в Telegram"
+            tryAgain: "Попробовать еще раз",
+            contactSupport: "Написать в поддержку",
+            backToBot: "Вернуться в Telegram",
+            goToHome: "Вернуться на главную"
         },
         contact: {
             title: "Связаться со мной",
@@ -447,14 +465,23 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             priceLabel: "Price: 1000 RUB (One-time payment)",
             buyButton: "Pay and Get Access",
             successTitle: "Payment Successful!",
-            successMessage: "Access to the course has been granted. Please check your profile on the Whop platform."
+            successMessage: "Thank you for your purchase! The code to get access has been sent to your email.",
+            failTitle: "Course Payment Failed",
+            failMessage: "We couldn't complete your course payment. Please try again or contact support.",
+            tryAgain: "Try Again",
+            contactSupport: "Contact Support",
+            goToWhop: "Go to Course",
+            goToHome: "Back to Home"
         },
         telegramPayment: {
             successTitle: "Purchase Complete!",
-            successMessage: "Your payment was successful. Please return to the Telegram bot to receive your file.",
+            successMessage: "Your payment was successful. The file has been sent to your Telegram chat bot.",
             failTitle: "Payment Failed",
             failMessage: "Unfortunately, the payment was not completed. Please try again or contact support.",
-            backToBot: "Back to Telegram"
+            tryAgain: "Try Again",
+            contactSupport: "Contact Support",
+            backToBot: "Back to Telegram",
+            goToHome: "Back to Home"
         },
         contact: {
             title: "Get in Touch",

@@ -14,13 +14,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (shp_source === 'site') {
         // User failed to buy the course
-        targetUrl = '/course'; // Redirect back to course page (maybe with error param)
+        targetUrl = '/course/fail';
     } else if (shp_source === 'bot' || query.shp_telegram_user_id || query.Shp_telegram_user_id) {
         // User failed to buy a file via Telegram bot
         targetUrl = '/telegram/fail';
     } else {
         // Default fallback
-        targetUrl = '/course';
+        targetUrl = '/course/fail';
     }
 
     console.log(`[Robokassa Fail Router] Redirecting ${shp_source} user to: ${targetUrl}`);

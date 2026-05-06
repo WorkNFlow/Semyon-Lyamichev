@@ -4,7 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import WebsiteCreation from './pages/WebsiteCreation';
 import AIPrompts from './pages/AIPrompts';
-import CoursePayment, { SuccessPayment } from './pages/CoursePayment';
+import CoursePayment, { SuccessPayment, FailPayment } from './pages/CoursePayment';
 import { TelegramSuccess, TelegramFail } from './pages/TelegramPayment';
 import LegalPage from './routes/legal';
 import { ThemeProvider } from './contexts/ThemeContext';
@@ -22,6 +22,7 @@ function App() {
             <Route path="/ai-prompts" element={<AIPrompts />} />
             <Route path="/course" element={<CoursePayment />} />
             <Route path="/course/success" element={<SuccessPayment />} />
+            <Route path="/course/fail" element={<FailPayment />} />
             <Route path="/telegram/success" element={<TelegramSuccess />} />
             <Route path="/telegram/fail" element={<TelegramFail />} />
             <Route path="/legal/:slug" element={<LegalPage />} />

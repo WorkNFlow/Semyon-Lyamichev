@@ -162,8 +162,8 @@ async function generateWhopPromoCode(invId: string): Promise<string> {
 
 async function sendPromoEmail(toEmail: string, promoCode: string) {
     const brevoKey = process.env.BREVO_API_KEY;
-    const senderEmail = process.env.BREVO_SENDER_EMAIL || 'semyonlyam.business@gmail.com';
-    const senderName = process.env.BREVO_SENDER_NAME || 'Семён Лямичев';
+    const senderEmail = process.env.SUPPORT_EMAIL || 'semyonlyam.business@gmail.com';
+    const senderName = process.env.SENDER_NAME || 'Семён Лямичев';
 
     if (!brevoKey) {
         throw new Error('Missing BREVO_API_KEY');

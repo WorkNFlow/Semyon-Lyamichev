@@ -19,7 +19,7 @@ const Contact: React.FC = () => {
                 : "https://www.instagram.com/semyon_webdev?igsh=dDYxb3NoZGN4bnYw&utm_source=qr"
         },
         { label: contactT.linkedin, href: "https://www.linkedin.com/in/semyon-lyamichev" },
-        { label: contactT.email, href: "mailto:semyon.lyam@gmail.com" },
+        { label: contactT.email, href: `mailto:${import.meta.env.VITE_SUPPORT_EMAIL || 'semyonlyam.business@gmail.com'}` },
     ];
 
     return (

@@ -1,12 +1,14 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { XCircle, RefreshCcw } from 'lucide-react';
+import { XCircle, RefreshCcw, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const TelegramFail: React.FC = () => {
     const { t } = useLanguage();
     const telegramT = t.telegramPayment;
+    
+    const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL || 'semyonlyam.business@gmail.com';
 
     // Scroll to top on mount
     useEffect(() => {
@@ -48,14 +50,22 @@ const TelegramFail: React.FC = () => {
                         className="flex items-center justify-center gap-2 w-full py-5 bg-secondary hover:bg-secondary/80 text-secondary-foreground rounded-2xl font-bold text-xl transition-all hover:scale-[1.02] active:scale-[0.98]"
                     >
                         <RefreshCcw className="w-6 h-6" />
-                        Попробовать еще раз
+                        {telegramT.tryAgain}
+                    </a>
+
+                    <a
+                        href={`mailto:${supportEmail}`}
+                        className="flex items-center justify-center gap-2 w-full py-5 bg-secondary hover:bg-secondary/80 text-secondary-foreground rounded-2xl font-bold text-xl transition-all hover:scale-[1.02] active:scale-[0.98]"
+                    >
+                        <Mail className="w-6 h-6" />
+                        {telegramT.contactSupport}
                     </a>
                     
                     <Link
                         to="/"
                         className="block w-full py-4 text-muted-foreground hover:text-foreground font-medium transition-colors"
                     >
-                        Вернуться на главную
+                        {telegramT.goToHome}
                     </Link>
                 </div>
             </motion.div>

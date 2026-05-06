@@ -26,15 +26,15 @@ const SuccessPayment: React.FC = () => {
                         <CheckCircle className="w-16 h-16" />
                     </div>
                 </div>
-                
+
                 <h2 className="text-3xl font-bold mb-4">
                     {courseT.successTitle}
                 </h2>
-                
+
                 <p className="text-muted-foreground text-lg mb-8">
                     {courseT.successMessage}
                 </p>
-                
+
                 <div className="space-y-4">
                     <a
                         href="https://whop.com"
@@ -42,14 +42,14 @@ const SuccessPayment: React.FC = () => {
                         rel="noopener noreferrer"
                         className="block w-full py-4 bg-accent hover:bg-accent/90 text-white rounded-full font-bold text-lg transition-transform hover:scale-105"
                     >
-                        Перейти в Whop
+                        {courseT.goToWhop}
                     </a>
-                    
+
                     <Link
                         to="/"
                         className="block w-full py-4 bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-full font-bold text-lg transition-colors"
                     >
-                        Вернуться на главную
+                        {courseT.goToHome}
                     </Link>
                 </div>
             </motion.div>
