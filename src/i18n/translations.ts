@@ -93,6 +93,13 @@ export interface TranslationStructure {
         successTitle: string;
         successMessage: string;
     };
+    telegramPayment: {
+        successTitle: string;
+        successMessage: string;
+        failTitle: string;
+        failMessage: string;
+        backToBot: string;
+    };
     contact: {
         title: string;
         subtitle: string;
@@ -265,6 +272,13 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             successTitle: "Оплата прошла успешно!",
             successMessage: "Доступ к курсу открыт. Пожалуйста, проверьте ваш профиль на платформе Whop."
         },
+        telegramPayment: {
+            successTitle: "Покупка завершена!",
+            successMessage: "Ваша оплата прошла успешно. Пожалуйста, вернитесь в Telegram-бот, чтобы получить ваш файл.",
+            failTitle: "Ошибка оплаты",
+            failMessage: "К сожалению, платеж не был завершен. Попробуйте еще раз или свяжитесь с поддержкой.",
+            backToBot: "Вернуться в Telegram"
+        },
         contact: {
             title: "Связаться со мной",
             subtitle: "Открыт для интересных проектов и сотрудничества",
@@ -434,6 +448,13 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             buyButton: "Pay and Get Access",
             successTitle: "Payment Successful!",
             successMessage: "Access to the course has been granted. Please check your profile on the Whop platform."
+        },
+        telegramPayment: {
+            successTitle: "Purchase Complete!",
+            successMessage: "Your payment was successful. Please return to the Telegram bot to receive your file.",
+            failTitle: "Payment Failed",
+            failMessage: "Unfortunately, the payment was not completed. Please try again or contact support.",
+            backToBot: "Back to Telegram"
         },
         contact: {
             title: "Get in Touch",
