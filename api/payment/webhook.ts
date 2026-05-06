@@ -131,10 +131,12 @@ async function generateWhopPromoCode(invId: string): Promise<string> {
             code: code,
             promo_type: 'percentage',
             amount_off: 100,
-            base_currency: 'rub', // Default currency for the course
+            base_currency: 'rub', 
             stock: 1,
             unlimited_stock: false,
             one_per_customer: true,
+            new_users_only: false,
+            duration: 'once',
             plan_ids: [planId]
         })
     });
