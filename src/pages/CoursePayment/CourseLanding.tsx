@@ -55,7 +55,7 @@ const CourseLanding: React.FC = () => {
                     />
                 </div>
 
-                <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8">
+                <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6 md:space-y-8">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -70,16 +70,17 @@ const CourseLanding: React.FC = () => {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1]"
+                        className="text-[2rem] sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] break-words"
                     >
                         {courseT.heroTitle.split(' ').map((word, i) => (
-                            <span key={i} className="inline-block mr-[0.25em]">
+                            <React.Fragment key={i}>
                                 {word === "ИИ" || word === "AI" ? (
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-500">
+                                    <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-500">
                                         {word}
                                     </span>
                                 ) : word}
-                            </span>
+                                {i < courseT.heroTitle.split(' ').length - 1 && ' '}
+                            </React.Fragment>
                         ))}
                     </motion.h1>
 
@@ -87,7 +88,7 @@ const CourseLanding: React.FC = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                        className="text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
+                        className="text-base sm:text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed px-2"
                     >
                         {courseT.heroSubtitle}
                     </motion.p>
@@ -100,7 +101,7 @@ const CourseLanding: React.FC = () => {
                     >
                         <a
                             href={whopOauthUrl}
-                            className="group relative inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent/90 text-white rounded-full font-bold text-lg transition-all hover:scale-105 shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] overflow-hidden"
+                            className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-accent hover:bg-accent/90 text-white rounded-full font-bold text-base sm:text-lg transition-all hover:scale-105 shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] overflow-hidden w-full sm:w-auto"
                         >
                             <span className="relative z-10">{courseT.heroCTA}</span>
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform relative z-10" />
