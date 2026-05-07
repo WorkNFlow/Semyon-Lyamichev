@@ -83,13 +83,52 @@ export interface TranslationStructure {
         ctaText: string;
     };
     coursePayment: {
-        heroTitleStart: string;
-        heroTitleHighlight: string;
-        heroSubtitle: string;
-        aboutTitle: string;
-        aboutDescription: string;
-        priceLabel: string;
-        buyButton: string;
+        hero: {
+            title: string;
+            subtitle: string;
+            cta: string;
+        };
+        problem: {
+            title: string;
+            description: string;
+        };
+        targetAudience: {
+            title: string;
+            items: string[];
+            notFor: string;
+        };
+        differences: {
+            title: string;
+            description: string;
+        };
+        program: {
+            title: string;
+            modules: {
+                title: string;
+                description: string;
+            }[];
+        };
+        format: {
+            title: string;
+            items: string[];
+        };
+        pricing: {
+            title: string;
+            analysis: string;
+            priceLabel: string;
+            launchNote: string;
+        };
+        howToAccess: {
+            title: string;
+            steps: string[];
+        };
+        faq: {
+            title: string;
+            items: {
+                question: string;
+                answer: string;
+            }[];
+        };
         successTitle: string;
         successMessage: string;
         failTitle: string;
@@ -129,6 +168,61 @@ export interface TranslationStructure {
         deliveryAndReturns: string;
         privacyPolicy: string;
         copyright: string;
+    };
+    landing: {
+        heroBadge: string;
+        heroTitle: string;
+        heroSubtitle: string;
+        heroCTA: string;
+        heroSubtext: string;
+        problemTitle: string;
+        problemSubtitle: string;
+        problemList: {
+            title: string;
+            description: string;
+        }[];
+        audienceTitle: string;
+        audienceList: {
+            title: string;
+            description: string;
+        }[];
+        diffTitle: string;
+        diffList: {
+            usual: string;
+            onCourse: string;
+        }[];
+        programTitle: string;
+        programList: {
+            title: string;
+            description: string;
+        }[];
+        formatTitle: string;
+        formatPlatform: {
+            title: string;
+            description: string;
+        };
+        formatSupport: {
+            title: string;
+            description: string;
+        };
+        formatAccess: {
+            title: string;
+            description: string;
+        };
+        priceTitle: string;
+        priceAmount: string;
+        priceOld: string;
+        priceFeatures: string[];
+        priceCTA: string;
+        priceSubtext: string;
+        howTitle: string;
+        howList: string[];
+        faqTitle: string;
+        faqSubtitle: string;
+        faqList: {
+            q: string;
+            a: string;
+        }[];
     };
 }
 
@@ -271,13 +365,115 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             ctaText: "Получить шаблоны"
         },
         coursePayment: {
-            heroTitleStart: "Курс ",
-            heroTitleHighlight: "Web AI",
-            heroSubtitle: "Научитесь создавать современные веб-приложения с помощью AI-инструментов. Ускорьте свою разработку в разы.",
-            aboutTitle: "О курсе",
-            aboutDescription: "В этом курсе мы разберем весь процесс разработки: от идеи и дизайна до деплоя готового приложения, используя передовые нейросети и AI-ассистенты для написания кода.",
-            priceLabel: "Стоимость: 1000 ₽ (Единоразово)",
-            buyButton: "Оплатить и получить доступ",
+            hero: {
+                title: "Запусти свой первый сайт с помощью ИИ — без опыта в программировании",
+                subtitle: "Практический курс, который даёт систему: как думать, как ставить задачи ИИ и как довести проект до результата — даже если ты никогда не писал код",
+                cta: "Получить доступ к курсу"
+            },
+            problem: {
+                title: "Большинство людей застревают не потому что они «не технари»",
+                description: "Они застревают потому что не понимают, как устроена система. Ты даёшь ИИ задачу — он делает что-то непонятное. Ты правишь — ломается другое. Ты смотришь туториалы — они устаревают быстрее, чем ты их досматриваешь. Проблема не в инструменте. Проблема в том, что никто не объяснил базу: как устроен сайт, как с ним работает ИИ, и как выстроить рабочий процесс, который даёт результат. Этот курс закрывает именно этот пробел."
+            },
+            targetAudience: {
+                title: "Этот курс для тебя, если:",
+                items: [
+                    "Ты хочешь запустить сайт, приложение или цифровой продукт, но не знаешь с чего начать",
+                    "Ты уже пробовал работать с ИИ, но результат был случайным — иногда работает, чаще нет",
+                    "Ты понимаешь, что будущее за теми, кто умеет строить продукты с ИИ, и хочешь войти в это число прямо сейчас",
+                    "Тебе от 18 до 30, у тебя есть идея или желание — но нет 2 лет на изучение разработки с нуля"
+                ],
+                notFor: "Не подойдёт, если: Ты ищешь курс по конкретному фреймворку или хочешь стать профессиональным разработчиком в классическом смысле. Здесь мы строим продукты, а не карьеру джуна."
+            },
+            differences: {
+                title: "Чем этот курс отличается",
+                description: "Большинство AI-курсов учат инструментам. Через 3 месяца эти инструменты меняются — и курс устаревает. Этот курс учит системе мышления, которая работает независимо от того, какой ИИ-редактор ты используешь сейчас или будешь использовать завтра. Ты поймёшь, как устроен сайт изнутри — не чтобы писать код самому, а чтобы говорить с ИИ на одном языке и получать именно то, что задумал."
+            },
+            program: {
+                title: "Программа курса",
+                modules: [
+                    {
+                        title: "Модуль 0 — Среда и инструменты",
+                        description: "Настройка рабочего пространства. Что понадобится, где могут быть сложности и как их обойти сразу — без головной боли в процессе."
+                    },
+                    {
+                        title: "Модуль 1 — Как устроен сайт",
+                        description: "Что такое HTML, CSS, JavaScript, компоненты, роутинг, база данных — объяснение на уровне, достаточном для уверенной работы с ИИ. Не теория ради теории, а словарь для диалога."
+                    },
+                    {
+                        title: "Модуль 2 — Архитектура до кода",
+                        description: "Как думать о проекте перед тем, как начать. Структура данных, пользовательские состояния, экраны и переходы. Почему без этого этапа ИИ генерирует хаос."
+                    },
+                    {
+                        title: "Модуль 3 — Техники промптинга для разработки",
+                        description: "Как формулировать задачи, которые ИИ выполняет правильно. Системные промпты, контекст, итеративная правка, работа с ошибками. Практические шаблоны."
+                    },
+                    {
+                        title: "Модуль 4 — Воркфлоу: от идеи до готового сайта",
+                        description: "Полный процесс создания проекта шаг за шагом. Как не потеряться, не сломать всё на середине и довести до результата, который реально работает."
+                    },
+                    {
+                        title: "Модуль 5 — Проверка и запуск",
+                        description: "Как убедиться, что всё работает так, как задумано. Деплой, базовые проверки, что делать дальше."
+                    }
+                ]
+            },
+            format: {
+                title: "Формат",
+                items: [
+                    "Видеоуроки — смотришь в своём темпе, возвращаешься к нужным моментам",
+                    "Весь курс размещён на платформе Whop — удобный доступ с любого устройства",
+                    "Пожизненный доступ ко всем материалам и будущим обновлениям курса"
+                ]
+            },
+            pricing: {
+                title: "Цена",
+                analysis: "Анализ рынка: Русскоязычные IT/AI курсы для начинающих — от 5 000 до 25 000 ₽. Зарубежные аналоги на Whop/Gumroad в этой нише — $49–$149. Курсы с фокусом на AI-разработку без опыта — редкость, средний чек $79–$97.",
+                priceLabel: "2 490 ₽ / $27",
+                launchNote: "Это осознанно низкая цена для первого запуска. Цена первого потока — 2 490 ₽. После старта — повышение до 4 990 ₽. Покупатели по стартовой цене получают доступ навсегда, включая все обновления."
+            },
+            howToAccess: {
+                title: "Как получить доступ",
+                steps: [
+                    "Нажми кнопку «Получить доступ»",
+                    "Зарегистрируйся или войди в аккаунт на Whop",
+                    "Оплати — принимаются карты РФ",
+                    "На твою почту придёт письмо с кодом доступа к курсу",
+                    "Активируй код на Whop и начинай"
+                ]
+            },
+            faq: {
+                title: "FAQ",
+                items: [
+                    {
+                        question: "Нужен ли опыт в программировании?",
+                        answer: "Нет. Курс построен для людей, которые никогда не писали код. Базовые понятия объясняются с нуля — ровно в том объёме, который нужен для работы с ИИ."
+                    },
+                    {
+                        question: "Какой инструмент используется в курсе?",
+                        answer: "Воркфлоу показан на конкретных AI-редакторах, но курс намеренно построен так, чтобы подход работал с любым инструментом — сегодняшним и завтрашним."
+                    },
+                    {
+                        question: "Как долго у меня будет доступ?",
+                        answer: "Пожизненно. Включая все будущие обновления курса."
+                    },
+                    {
+                        question: "Где проходит обучение?",
+                        answer: "Весь курс размещён на платформе Whop. После оплаты ты получишь код активации на почту и сможешь войти в любое удобное время."
+                    },
+                    {
+                        question: "Я оплатил, но не получил письмо с кодом. Что делать?",
+                        answer: "Проверь папку «Спам». Если письма нет — напиши на semyon.lyam@gmail.com, разберёмся быстро."
+                    },
+                    {
+                        question: "Можно ли вернуть деньги?",
+                        answer: "Если ты оплатил, но ещё не активировал доступ — напиши на почту, рассмотрим индивидуально. После активации возврат не предусмотрен: это цифровой продукт с немедленным доступом к материалам."
+                    },
+                    {
+                        question: "Подойдёт ли курс, если я хочу сделать сайт для своего бизнеса, а не стартап?",
+                        answer: "Да. Принципы одинаковые — неважно, лендинг это, портфолио или внутренний инструмент компании."
+                    }
+                ]
+            },
             successTitle: "Оплата прошла успешно!",
             successMessage: "Благодарю за покупку! Код для получения доступа отправлен на Вашу почту",
             failTitle: "Ошибка оплаты курса",
@@ -317,6 +513,125 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             deliveryAndReturns: "Доставка и возврат",
             privacyPolicy: "Политика обработки персональных данных",
             copyright: `© ${new Date().getFullYear()} Лямичев С.Я. Все права защищены.`,
+        },
+        landing: {
+            heroBadge: "AI-Workflow Course",
+            heroTitle: "Запусти свой первый сайт с помощью ИИ — без опыта в программировании",
+            heroSubtitle: "Практический курс, который даёт систему: как думать, как ставить задачи ИИ и как довести проект до результата — даже если ты никогда не писал код",
+            heroCTA: "Получить доступ к курсу",
+            heroSubtext: "Старт обучения сразу после оплаты. Доступ навсегда.",
+            problemTitle: "Почему у большинства не получается?",
+            problemSubtitle: "ИИ — это не волшебная палочка, а инструмент. Без правильного подхода он выдаёт ошибки, мусорный код и бесконечные галлюцинации.",
+            problemList: [
+                {
+                    title: "Застревают на старте",
+                    description: "Не знают, с чего начать, какой стек выбрать и как вообще подступиться к созданию сайта."
+                },
+                {
+                    title: "Копируют чужие промпты",
+                    description: "Пытаются использовать готовые шаблоны, которые не работают в их конкретном случае."
+                },
+                {
+                    title: "Бросают на полпути",
+                    description: "Когда ИИ выдаёт ошибку, которую они не могут исправить, проект отправляется в корзину."
+                }
+            ],
+            audienceTitle: "Кому подойдёт этот курс?",
+            audienceList: [
+                {
+                    title: "Новичкам",
+                    description: "Кто хочет создать свой проект, но боится кода и сложных терминов."
+                },
+                {
+                    title: "Предпринимателям",
+                    description: "Кому нужно быстро и дешево собрать MVP или лендинг для теста гипотезы."
+                },
+                {
+                    title: "Дизайнерам",
+                    description: "Кто хочет перестать зависеть от разработчиков и собирать свои макеты в коде."
+                }
+            ],
+            diffTitle: "Как мы будем учиться?",
+            diffList: [
+                {
+                    usual: "Теория без практики",
+                    onCourse: "Сразу создаем реальный проект"
+                },
+                {
+                    usual: "Сложные лекции по JS",
+                    onCourse: "Только то, что нужно для работы с ИИ"
+                },
+                {
+                    usual: "Бесполезные промпты",
+                    onCourse: "Системное мышление и логика ИИ"
+                }
+            ],
+            programTitle: "Программа курса",
+            programList: [
+                {
+                    title: "Фундамент",
+                    description: "Как устроены сайты, как работает связка React + Tailwind и почему это важно знать."
+                },
+                {
+                    title: "Мышление разработчика",
+                    description: "Как декомпозировать задачи и объяснять ИИ, что именно вы хотите получить."
+                },
+                {
+                    title: "Практика: Landing Page",
+                    description: "Пошаговое создание современного адаптивного сайта с анимациями."
+                },
+                {
+                    title: "Деплой и запуск",
+                    description: "Как выложить сайт в сеть за 5 минут и привязать свой домен."
+                }
+            ],
+            formatTitle: "Формат обучения",
+            formatPlatform: {
+                title: "Платформа Whop",
+                description: "Удобный личный кабинет со всеми материалами и обновлениями."
+            },
+            formatSupport: {
+                title: "Поддержка",
+                description: "Возможность задавать вопросы и получать помощь в процессе обучения."
+            },
+            formatAccess: {
+                title: "Навсегда",
+                description: "Доступ к материалам не ограничен по времени."
+            },
+            priceTitle: "Стоимость курса",
+            priceAmount: "2 900 ₽",
+            priceOld: "5 900 ₽",
+            priceFeatures: [
+                "Доступ ко всем 6 модулям курса",
+                "Библиотека промптов и шаблонов",
+                "Доступ в закрытый чат (Whop)",
+                "Пожизненный доступ и обновления"
+            ],
+            priceCTA: "Получить доступ",
+            priceSubtext: "Безопасная оплата через Robokassa",
+            howTitle: "Как получить доступ?",
+            howList: [
+                "Нажимаешь кнопку оплаты",
+                "Проходишь регистрацию в Whop",
+                "Оплачиваешь любым удобным способом",
+                "Получаешь код доступа на почту"
+            ],
+            faqTitle: "FAQ",
+            faqSubtitle: "Ответы на часто задаваемые вопросы",
+            faqList: [
+                {
+                    q: "Нужен ли опыт в программировании?",
+                    a: "Нет, курс рассчитан на обучение с нуля."
+                },
+                {
+                    q: "Какие инструменты понадобятся?",
+                    a: "Мы будем использовать современные AI-редакторы кода (Cursor/Windsurf)."
+                },
+                {
+                    q: "Сколько времени займет обучение?",
+                    a: "Вы можете пройти курс за пару вечеров или растянуть на неделю."
+                }
+            ]
         },
     },
     en: {
@@ -457,15 +772,117 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             ctaText: "Get Templates"
         },
         coursePayment: {
-            heroTitleStart: "Course ",
-            heroTitleHighlight: "Web AI",
-            heroSubtitle: "Learn how to build modern web applications using AI tools. Accelerate your development significantly.",
-            aboutTitle: "About the Course",
-            aboutDescription: "In this course, we will cover the entire development process: from idea and design to deploying a finished application, using advanced neural networks and AI assistants for coding.",
-            priceLabel: "Price: 1000 RUB (One-time payment)",
-            buyButton: "Pay and Get Access",
+            hero: {
+                title: "Launch your first website with AI — no coding experience required",
+                subtitle: "A practical course that gives you a system: how to think, how to prompt AI, and how to bring a project to completion — even if you've never written code",
+                cta: "Get access to the course"
+            },
+            problem: {
+                title: "Most people get stuck not because they aren't 'techies'",
+                description: "They get stuck because they don't understand how the system works. You give AI a task — it does something incomprehensible. You fix it — something else breaks. You watch tutorials — they become obsolete faster than you can finish them. The problem isn't the tool. The problem is that no one explained the basics: how a website is built, how AI works with it, and how to build a workflow that delivers results. This course fills exactly that gap."
+            },
+            targetAudience: {
+                title: "This course is for you if:",
+                items: [
+                    "You want to launch a website, app, or digital product but don't know where to start",
+                    "You've already tried working with AI, but the results were hit-or-miss",
+                    "You understand that the future belongs to those who can build products with AI",
+                    "You're 18-30, have an idea or desire — but don't have 2 years to learn development from scratch"
+                ],
+                notFor: "Not for you if: You're looking for a course on a specific framework or want to become a professional developer in the classical sense. Here we build products, not junior careers."
+            },
+            differences: {
+                title: "How this course is different",
+                description: "Most AI courses teach tools. In 3 months, those tools change — and the course becomes obsolete. This course teaches a system of thinking that works regardless of which AI editor you use today or tomorrow. You'll understand how a website is built from the inside — not to write code yourself, but to speak the same language as AI and get exactly what you intended."
+            },
+            program: {
+                title: "Course Program",
+                modules: [
+                    {
+                        title: "Module 0 — Environment and Tools",
+                        description: "Setting up your workspace. What you'll need, potential hurdles, and how to bypass them immediately."
+                    },
+                    {
+                        title: "Module 1 — How a Website Works",
+                        description: "What are HTML, CSS, JavaScript, components, routing, databases — explanation at a level sufficient for confident work with AI."
+                    },
+                    {
+                        title: "Module 2 — Architecture Before Code",
+                        description: "How to think about a project before starting. Data structure, user states, screens, and transitions."
+                    },
+                    {
+                        title: "Module 3 — Prompting Techniques for Development",
+                        description: "How to formulate tasks that AI executes correctly. System prompts, context, iterative fixing, handling errors."
+                    },
+                    {
+                        title: "Module 4 — Workflow: From Idea to Finished Site",
+                        description: "The complete process of creating a project step-by-step. How to stay on track and deliver a result that actually works."
+                    },
+                    {
+                        title: "Module 5 — Testing and Launch",
+                        description: "How to ensure everything works as intended. Deployment, basic checks, what to do next."
+                    }
+                ]
+            },
+            format: {
+                title: "Format",
+                items: [
+                    "Video lessons — watch at your own pace, return to key moments",
+                    "The entire course is hosted on Whop — easy access from any device",
+                    "Lifetime access to all materials and future course updates"
+                ]
+            },
+            pricing: {
+                title: "Price",
+                analysis: "Market Analysis: Russian-language IT/AI courses for beginners — from 5,000 to 25,000 RUB. International alternatives on Whop/Gumroad — $49–$149. AI-focused development courses for beginners are rare, average check $79–$97.",
+                priceLabel: "$27 / 2,490 RUB",
+                launchNote: "This is a deliberately low price for the first launch. Price for the first cohort — 2,490 RUB. After launch — increase to 4,990 RUB. Early buyers get lifetime access including all updates."
+            },
+            howToAccess: {
+                title: "How to Get Access",
+                steps: [
+                    "Click the 'Get Access' button",
+                    "Register or log in to your Whop account",
+                    "Pay — international and RU cards accepted",
+                    "You'll receive an email with the access code",
+                    "Activate the code on Whop and begin"
+                ]
+            },
+            faq: {
+                title: "FAQ",
+                items: [
+                    {
+                        question: "Do I need programming experience?",
+                        answer: "No. The course is built for people who have never written code. Basic concepts are explained from scratch — exactly in the amount needed for AI-assisted work."
+                    },
+                    {
+                        question: "What tool is used in the course?",
+                        answer: "The workflow is shown on specific AI editors, but the course is intentionally built so the approach works with any tool — today's and tomorrow's."
+                    },
+                    {
+                        question: "How long will I have access?",
+                        answer: "For life. Including all future course updates."
+                    },
+                    {
+                        question: "Where does the training take place?",
+                        answer: "The entire course is hosted on the Whop platform. After payment, you'll receive an activation code by email."
+                    },
+                    {
+                        question: "I paid but didn't receive the email. What should I do?",
+                        answer: "Check your 'Spam' folder. If it's not there — write to semyon.lyam@gmail.com, we'll sort it out quickly."
+                    },
+                    {
+                        question: "Can I get a refund?",
+                        answer: "If you've paid but haven't activated access yet — write to us. After activation, no refunds are provided as it's a digital product with immediate access."
+                    },
+                    {
+                        question: "Will the course work if I want to make a site for my business?",
+                        answer: "Yes. The principles are the same — whether it's a landing page, portfolio, or internal company tool."
+                    }
+                ]
+            },
             successTitle: "Payment Successful!",
-            successMessage: "Thank you for your purchase! The code to get access has been sent to your email.",
+            successMessage: "Thank you for your purchase! The access code has been sent to your email.",
             failTitle: "Course Payment Failed",
             failMessage: "We couldn't complete your course payment. Please try again or contact support.",
             tryAgain: "Try Again",
@@ -503,6 +920,133 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             deliveryAndReturns: "Delivery & Returns",
             privacyPolicy: "Privacy Policy",
             copyright: `© ${new Date().getFullYear()} Lyamichev S.Y. All rights reserved.`,
+        },
+        landing: {
+            heroBadge: "New intake open",
+            heroTitle: "Launch your first website with AI — no coding experience required",
+            heroSubtitle: "A practical course that gives you a system: how to think, how to prompt AI, and how to bring a project to completion",
+            heroCTA: "Get access to the course",
+            heroSubtext: "Payment via Robokassa • Instant access",
+            problemTitle: "Most people get stuck not because they aren't 'techies'",
+            problemSubtitle: "They get stuck because they don't understand how the system works",
+            problemList: [
+                {
+                    title: "Incomprehensible results",
+                    description: "You give AI a task — it does something weird. You fix it — something else breaks."
+                },
+                {
+                    title: "Outdated knowledge",
+                    description: "Tutorials become obsolete faster than you can finish watching them."
+                },
+                {
+                    title: "No foundation",
+                    description: "The problem is not the tool. It's that no one explained the basics of how a site is built."
+                }
+            ],
+            audienceTitle: "This course is for you if:",
+            audienceList: [
+                {
+                    title: "Want to launch a product",
+                    description: "You have an idea for a site or app but don't know where to start."
+                },
+                {
+                    title: "Tired of chaos",
+                    description: "You've tried AI, but the results were random and unreliable."
+                },
+                {
+                    title: "Value your time",
+                    description: "You're 18-30 and don't want to spend 2 years on traditional learning."
+                },
+                {
+                    title: "Looking for a system",
+                    description: "You understand that the future belongs to those who can build with AI."
+                }
+            ],
+            diffTitle: "How this course is different",
+            diffList: [
+                {
+                    usual: "They teach specific tools that become obsolete in 3 months.",
+                    onCourse: "We teach a system of thinking and architecture that always works."
+                },
+                {
+                    usual: "They give code snippets that are hard to adapt.",
+                    onCourse: "We teach you to speak the same language as AI and understand site logic."
+                }
+            ],
+            programTitle: "Course Program",
+            programList: [
+                {
+                    title: "Module 0 — Environment",
+                    description: "Setting up your workspace and bypassing common hurdles immediately."
+                },
+                {
+                    title: "Module 1 — How a Site Works",
+                    description: "HTML, CSS, JS, components — a dictionary for confident dialogue with AI."
+                },
+                {
+                    title: "Module 2 — Architecture",
+                    description: "Data structure and user states. Why AI generates chaos without this."
+                },
+                {
+                    title: "Module 3 — Prompting Techniques",
+                    description: "How to formulate tasks that AI executes correctly. Practical templates."
+                },
+                {
+                    title: "Module 4 — Workflow",
+                    description: "The complete process of creating a project step-by-step from idea to launch."
+                },
+                {
+                    title: "Module 5 — Launch & Beyond",
+                    description: "Deployment, basic checks, and a plan for project development after the course."
+                }
+            ],
+            formatTitle: "Learning Format",
+            formatPlatform: {
+                title: "Whop Platform",
+                description: "Convenient access to video lessons and materials from any device."
+            },
+            formatSupport: {
+                title: "Support",
+                description: "Answers to questions and help in a private student community."
+            },
+            formatAccess: {
+                title: "Lifetime",
+                description: "Lifetime access to all materials and future course updates."
+            },
+            priceTitle: "Course Price",
+            priceAmount: "$27",
+            priceOld: "$49",
+            priceFeatures: [
+                "Access to all 6 course modules",
+                "Prompt & template library",
+                "Private community access (Whop)",
+                "Lifetime access & updates"
+            ],
+            priceCTA: "Get access to the course",
+            priceSubtext: "Secure payment • Instant access after purchase",
+            howTitle: "How to get access",
+            howList: [
+                "Click the payment button",
+                "Register on the Whop platform",
+                "Pay using any convenient method",
+                "Get your access code via email"
+            ],
+            faqTitle: "FAQ",
+            faqSubtitle: "Frequently Asked Questions",
+            faqList: [
+                {
+                    q: "Do I need coding experience?",
+                    a: "No. The course is built for people who have never written code. Basics are explained from scratch."
+                },
+                {
+                    q: "Which tools are used?",
+                    a: "We teach an approach that works with any modern AI editor (Cursor, Bolt, etc.)."
+                },
+                {
+                    q: "How long is access?",
+                    a: "Access is lifetime, including all future updates."
+                }
+            ]
         },
     },
 };
