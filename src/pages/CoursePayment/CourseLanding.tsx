@@ -4,16 +4,12 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import {
     ArrowRight,
     CheckCircle2,
-    Code,
-    Rocket,
     Target,
     AlertCircle,
-    Smartphone,
     Layout,
     Zap,
     Users,
     MessageSquare,
-    Globe,
     HelpCircle
 } from 'lucide-react';
 import Contact from '../../components/Contact';
@@ -29,24 +25,7 @@ const CourseLanding: React.FC = () => {
 
     const whopOauthUrl = `/api/auth/whop-login`;
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1
-            }
-        }
-    };
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.6, ease: "easeOut" }
-        }
-    };
 
     return (
         <div className="min-h-screen bg-background text-foreground transition-colors duration-300 overflow-x-hidden">
