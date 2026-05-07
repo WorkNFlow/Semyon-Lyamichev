@@ -41,7 +41,8 @@ const CourseLanding: React.FC = () => {
                             y: [0, -30, 0]
                         }}
                         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-accent/20 rounded-full blur-[120px]"
+                        className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-accent/20 rounded-full blur-[64px]"
+                        style={{ willChange: "transform, opacity, filter", transform: "translateZ(0)" }}
                     />
                     <motion.div
                         animate={{
@@ -51,7 +52,8 @@ const CourseLanding: React.FC = () => {
                             y: [0, 40, 0]
                         }}
                         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                        className="absolute top-[30%] -right-[10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-[100px]"
+                        className="absolute top-[30%] -right-[10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-[64px]"
+                        style={{ willChange: "transform, opacity, filter", transform: "translateZ(0)" }}
                     />
                 </div>
 
@@ -286,8 +288,8 @@ const CourseLanding: React.FC = () => {
                         }}
                     >
                         {/* Glow effect */}
-                        <div className="absolute -top-24 -left-24 w-64 h-64 bg-accent/20 rounded-full blur-[80px]" />
-                        <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-blue-500/10 rounded-full blur-[80px]" />
+                        <div className="absolute -top-24 -left-24 w-64 h-64 bg-accent/20 rounded-full blur-[64px]" style={{ transform: "translateZ(0)" }} />
+                        <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-blue-500/10 rounded-full blur-[64px]" style={{ transform: "translateZ(0)" }} />
 
                         <div className="relative z-10 space-y-8">
                             <h2 className="text-3xl md:text-5xl font-black">{courseT.priceTitle}</h2>
