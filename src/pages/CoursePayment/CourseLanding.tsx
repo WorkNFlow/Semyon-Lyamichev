@@ -1,22 +1,27 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useTheme } from '../../contexts/ThemeContext';
 import {
     ArrowRight,
     CheckCircle2,
     Target,
     AlertCircle,
     Layout,
-    Zap,
     Users,
     MessageSquare,
     HelpCircle
 } from 'lucide-react';
 import Contact from '../../components/Contact';
 import { FAQAccordion } from '../../components/ui/FAQAccordion';
+import { Card } from '../../components/ui/card';
+import DotGrid from '../../components/ui/dot-grid';
+import { Typewriter } from '../../components/ui/typewriter';
+import { ButtonColorful } from '../../components/ui/button-colorful';
 
 const CourseLanding: React.FC = () => {
     const { t } = useLanguage();
+    const { theme } = useTheme();
     const courseT = t.landing; // Using the new landing translation structure
 
     useEffect(() => {
@@ -25,54 +30,50 @@ const CourseLanding: React.FC = () => {
 
     const whopOauthUrl = `/api/auth/whop-login`;
 
-
+    const dotBaseColor = theme === 'dark' ? '#27272a' : '#e4e4e7';
+    const dotActiveColor = theme === 'dark' ? '#00aaaa' : '#009090';
 
     return (
         <div className="min-h-screen bg-background text-foreground transition-colors duration-300 overflow-x-hidden">
             {/* --- HERO SECTION --- */}
-            <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 pb-16 px-4">
-                {/* Background Animation (Simulated Aurora/Glow) */}
-                <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-                    <motion.div
-                        animate={{
-                            scale: [1, 1.2, 1],
-                            opacity: [0.3, 0.5, 0.3],
-                            x: [0, 50, 0],
-                            y: [0, -30, 0]
-                        }}
-                        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-accent/20 rounded-full blur-[64px]"
-                        style={{ willChange: "transform, opacity, filter", transform: "translateZ(0)" }}
-                    />
-                    <motion.div
-                        animate={{
-                            scale: [1, 1.1, 1],
-                            opacity: [0.2, 0.4, 0.2],
-                            x: [0, -40, 0],
-                            y: [0, 40, 0]
-                        }}
-                        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                        className="absolute top-[30%] -right-[10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-[64px]"
-                        style={{ willChange: "transform, opacity, filter", transform: "translateZ(0)" }}
+            <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 pb-16 px-4 overflow-hidden">
+                {/* Background DotGrid */}
+                <div className="absolute inset-0 z-0 pointer-events-none opacity-60">
+                    <DotGrid
+                        dotSize={6}
+                        gap={24}
+                        baseColor={dotBaseColor}
+                        activeColor={dotActiveColor}
+                        proximity={100}
+                        shockRadius={100}
+                        shockStrength={50}
+                        returnDuration={1}
                     />
                 </div>
 
                 <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6 md:space-y-8">
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
-                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent font-medium text-sm mb-4"
+                        className="text-base sm:text-lg md:text-xl font-semibold tracking-wide uppercase text-muted-foreground mb-4"
                     >
-                        <Zap className="w-4 h-4 fill-accent" />
-                        <span>{courseT.heroBadge || "Новый поток открыт"}</span>
+                        <span>{courseT.heroTypewriterPrefix}</span>
+                        <Typewriter
+                            text={courseT.heroTypewriterList}
+                            speed={70}
+                            className="text-accent font-bold"
+                            waitTime={1500}
+                            deleteSpeed={40}
+                            cursorChar={"|"}
+                        />
                     </motion.div>
 
                     <motion.h1
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="text-[2rem] sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] break-words"
+                        className="text-[2rem] sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] break-words animate-fade-in"
                     >
                         {courseT.heroTitle.split(' ').map((word, i) => (
                             <React.Fragment key={i}>
@@ -86,15 +87,6 @@ const CourseLanding: React.FC = () => {
                         ))}
                     </motion.h1>
 
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                        className="text-base sm:text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed px-2"
-                    >
-                        {courseT.heroSubtitle}
-                    </motion.p>
-
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -103,28 +95,26 @@ const CourseLanding: React.FC = () => {
                     >
                         <a
                             href={whopOauthUrl}
-                            className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-accent hover:bg-accent/90 text-white rounded-full font-bold text-base sm:text-lg transition-all hover:scale-105 shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] overflow-hidden w-full sm:w-auto"
+                            className="w-full sm:w-auto block"
                         >
-                            <span className="relative z-10">{courseT.heroCTA}</span>
-                            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform relative z-10" />
-                            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                            <ButtonColorful
+                                label={courseT.heroCTA}
+                                className="w-full sm:w-auto cursor-pointer"
+                            />
                         </a>
-                        <p className="text-sm text-muted-foreground">
-                            {courseT.heroSubtext || "Оплата через Robokassa • Доступ сразу"}
-                        </p>
                     </motion.div>
                 </div>
             </section>
 
             {/* --- PROBLEM SECTION --- */}
-            <section className="py-24 px-4 bg-secondary/10">
-                <div className="max-w-6xl mx-auto">
+            <section className="py-24 px-4 bg-secondary/10 relative overflow-hidden">
+                <div className="max-w-6xl mx-auto relative z-10">
                     <div className="text-center mb-16 space-y-4">
                         <h2 className="text-3xl md:text-5xl font-bold">{courseT.problemTitle}</h2>
-                        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">{courseT.problemSubtitle}</p>
+                        <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-relaxed">{courseT.problemSubtitle}</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {courseT.problemList.map((item, index) => (
                             <motion.div
                                 key={index}
@@ -132,13 +122,22 @@ const CourseLanding: React.FC = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="p-8 rounded-3xl bg-card border border-border/50 hover:border-accent/30 transition-colors group"
+                                className="flex"
                             >
-                                <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                                    <AlertCircle className="w-6 h-6" />
-                                </div>
-                                <h3 className="text-xl font-bold mb-4">{item.title}</h3>
-                                <p className="text-muted-foreground leading-relaxed">{item.description}</p>
+                                <Card
+                                    variant="plus"
+                                    className="bg-card/50 hover:bg-card border-border hover:border-accent/40 transition-all duration-300 group flex flex-col justify-between h-full"
+                                >
+                                    <div className="flex flex-col h-full justify-between">
+                                        <div>
+                                            <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                                                <AlertCircle className="w-6 h-6" />
+                                            </div>
+                                            <h3 className="text-xl font-bold mb-4 text-foreground">{item.title}</h3>
+                                            <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{item.description}</p>
+                                        </div>
+                                    </div>
+                                </Card>
                             </motion.div>
                         ))}
                     </div>
@@ -280,9 +279,9 @@ const CourseLanding: React.FC = () => {
             {/* --- PRICING SECTION --- */}
             <section className="py-24 px-4">
                 <div className="max-w-4xl mx-auto">
-                    <div 
+                    <div
                         className="relative p-10 md:p-16 rounded-[40px] bg-card border border-border shadow-2xl overflow-hidden text-center isolate"
-                        style={{ 
+                        style={{
                             WebkitMaskImage: "-webkit-radial-gradient(white, black)",
                             transform: "translateZ(0)"
                         }}

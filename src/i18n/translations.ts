@@ -175,6 +175,8 @@ export interface TranslationStructure {
         heroSubtitle: string;
         heroCTA: string;
         heroSubtext: string;
+        heroTypewriterPrefix: string;
+        heroTypewriterList: string[];
         problemTitle: string;
         problemSubtitle: string;
         problemList: {
@@ -520,20 +522,27 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             heroSubtitle: "Практический курс, который даёт систему: как думать, как ставить задачи ИИ и как довести проект до результата — даже если ты никогда не писал код",
             heroCTA: "Получить доступ к курсу",
             heroSubtext: "Старт обучения сразу после оплаты. Доступ навсегда.",
-            problemTitle: "Почему у большинства не получается?",
-            problemSubtitle: "ИИ — это не волшебная палочка, а инструмент. Без правильного подхода он выдаёт ошибки, мусорный код и бесконечные галлюцинации.",
+            heroTypewriterPrefix: "Теперь без опыта можно ",
+            heroTypewriterList: [
+                "запустить сайт",
+                "найти первого клиента",
+                "создать продукт",
+                "начать зарабатывать"
+            ],
+            problemTitle: "В чем заключается проблема?",
+            problemSubtitle: "Открываешь ИИ, пишешь запрос - через минуту готовый код. Магия. Но затем сайт тормозит, ломается и не понятно как это все исправить",
             problemList: [
                 {
-                    title: "Застревают на старте",
-                    description: "Не знают, с чего начать, какой стек выбрать и как вообще подступиться к созданию сайта."
+                    title: "Хаос в коде",
+                    description: "ИИ пишет код очень уверенно, даже если неправильно. Все что ты ему не сообщаешь, он додумывает сам. Количество ошибок увеличивается"
                 },
                 {
-                    title: "Копируют чужие промпты",
-                    description: "Пытаются использовать готовые шаблоны, которые не работают в их конкретном случае."
+                    title: "Шаблонный дизайн",
+                    description: "Без точных указаний ИИ создает стандартизированные макеты, которые очень похожи друг на друга. Теряется уникальность продукта"
                 },
                 {
-                    title: "Бросают на полпути",
-                    description: "Когда ИИ выдаёт ошибку, которую они не могут исправить, проект отправляется в корзину."
+                    title: "Уязвимость",
+                    description: "ИИ не подумает о безопасность кода, если ты его об этом не попросишь. Это приводит к риску взлома, а значит большим проблемам после запуска"
                 }
             ],
             audienceTitle: "Кому подойдёт этот курс?",
@@ -927,20 +936,27 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             heroSubtitle: "A practical course that gives you a system: how to think, how to prompt AI, and how to bring a project to completion",
             heroCTA: "Get access to the course",
             heroSubtext: "Payment via Robokassa • Instant access",
-            problemTitle: "Most people get stuck not because they aren't 'techies'",
-            problemSubtitle: "They get stuck because they don't understand how the system works",
+            heroTypewriterPrefix: "Now without experience you can ",
+            heroTypewriterList: [
+                "launch a website",
+                "find your first client",
+                "create a product",
+                "start earning"
+            ],
+            problemTitle: "What is the problem?",
+            problemSubtitle: "You open AI, write a prompt - a minute later the code is ready. Magic. But then the site lags, breaks, and it's unclear how to fix all of this.",
             problemList: [
                 {
-                    title: "Incomprehensible results",
-                    description: "You give AI a task — it does something weird. You fix it — something else breaks."
+                    title: "Code chaos",
+                    description: "AI writes code very confidently, even if it is wrong. Everything you don't tell it, it makes up itself. The number of errors increases."
                 },
                 {
-                    title: "Outdated knowledge",
-                    description: "Tutorials become obsolete faster than you can finish watching them."
+                    title: "Template design",
+                    description: "Without precise instructions, AI creates standardized layouts that look very similar to each other. The uniqueness of the product is lost."
                 },
                 {
-                    title: "No foundation",
-                    description: "The problem is not the tool. It's that no one explained the basics of how a site is built."
+                    title: "Vulnerability",
+                    description: "AI won't think about code security unless you ask it. This leads to security risks, which means big problems after launch."
                 }
             ],
             audienceTitle: "This course is for you if:",

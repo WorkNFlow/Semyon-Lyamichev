@@ -37,7 +37,7 @@ const SuccessPayment: React.FC = () => {
 
                 <div className="space-y-4">
                     <a
-                        href="https://whop.com"
+                        href="https://whop.com/web-ai-673e/web-ai-course/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block w-full py-4 bg-accent hover:bg-accent/90 text-white rounded-full font-bold text-lg transition-transform hover:scale-105"
