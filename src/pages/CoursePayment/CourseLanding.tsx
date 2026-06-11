@@ -5,7 +5,6 @@ import { useTheme } from '../../contexts/ThemeContext';
 import {
     ArrowRight,
     CheckCircle2,
-    Target,
     AlertCircle,
     Layout,
     Users,
@@ -19,6 +18,7 @@ import DotGrid from '../../components/ui/dot-grid';
 import { Typewriter } from '../../components/ui/typewriter';
 import { ButtonColorful } from '../../components/ui/button-colorful';
 import { Features } from '../../components/ui/features-8';
+import { WordHeroPage } from '../../components/ui/scroll-hero-section';
 
 const CourseLanding: React.FC = () => {
     const { t } = useLanguage();
@@ -35,7 +35,7 @@ const CourseLanding: React.FC = () => {
     const dotActiveColor = theme === 'dark' ? '#00aaaa' : '#009090';
 
     return (
-        <div className="min-h-screen bg-background text-foreground transition-colors duration-300 overflow-x-hidden">
+        <div className="min-h-screen bg-background text-foreground transition-colors duration-300 overflow-x-clip">
             {/* --- HERO SECTION --- */}
             <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 pb-16 px-4 overflow-hidden">
                 {/* Background DotGrid */}
@@ -149,32 +149,7 @@ const CourseLanding: React.FC = () => {
             <Features />
 
             {/* --- AUDIENCE SECTION --- */}
-            <section className="py-24 px-4">
-                <div className="max-w-6xl mx-auto">
-                    <div className="text-center mb-16 space-y-4">
-                        <h2 className="text-3xl md:text-5xl font-bold">{courseT.audienceTitle}</h2>
-                    </div>
-
-                    <div className="flex flex-wrap justify-center gap-6">
-                        {courseT.audienceList.map((item, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.1 }}
-                                className="flex-1 min-w-[280px] max-w-[320px] p-6 rounded-3xl bg-accent/5 border border-accent/10 hover:bg-accent/10 transition-all text-center"
-                            >
-                                <div className="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center mb-4 mx-auto">
-                                    <Target className="w-5 h-5" />
-                                </div>
-                                <h3 className="text-lg font-bold mb-2">{item.title}</h3>
-                                <p className="text-sm text-muted-foreground">{item.description}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            <WordHeroPage />
 
             {/* --- DIFFERENCES SECTION --- */}
             <section className="py-24 px-4 bg-accent/5 relative overflow-hidden">
