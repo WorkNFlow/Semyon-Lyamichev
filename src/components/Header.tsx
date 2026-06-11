@@ -8,6 +8,37 @@ import clsx from 'clsx';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useRef } from 'react';
 
+const CourseLogo: React.FC<{ className?: string }> = ({ className }) => (
+    <svg 
+        viewBox="0 0 872 665" 
+        xmlns="http://www.w3.org/2000/svg" 
+        className={className}
+    >
+        <g id="Arial">
+            <text 
+                id="W" 
+                xmlSpace="preserve" 
+                x="-4.781914" 
+                y="666" 
+                fontFamily="Arial" 
+                fontSize="927.65376" 
+                fontWeight="700" 
+                fill="currentColor"
+            >
+                W
+            </text>
+            <path 
+                id="Rectangle" 
+                fill="currentColor" 
+                fillRule="evenodd" 
+                stroke="none" 
+                d="M 557.150574 358.452759 L 310.742523 358.452759 L 310.742523 494.339539 L 557.150574 494.339539 Z"
+            />
+        </g>
+    </svg>
+);
+
+
 const ServicesDropdown = ({ t, closeMenu }: { t: any, closeMenu?: () => void }) => {
     const [isOpen, setIsOpen] = useState(false);
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -176,9 +207,13 @@ const Header: React.FC = () => {
                     {/* Logo */}
                     <button
                         onClick={() => scrollToSection('top')}
-                        className="text-2xl font-bold text-accent hover:opacity-80 transition"
+                        className="text-2xl font-bold text-accent hover:opacity-80 transition flex items-center"
                     >
-                        SL
+                        {location.pathname === '/course' ? (
+                            <CourseLogo className="h-7 w-auto" />
+                        ) : (
+                            "SL"
+                        )}
                     </button>
 
                     {/* Desktop Navigation */}
@@ -251,9 +286,13 @@ const Header: React.FC = () => {
                                     scrollToSection('top');
                                     setIsMenuOpen(false);
                                 }}
-                                className="text-2xl font-bold text-accent hover:opacity-80 transition"
+                                className="text-2xl font-bold text-accent hover:opacity-80 transition flex items-center"
                             >
-                                SL
+                                {location.pathname === '/course' ? (
+                                    <CourseLogo className="h-7 w-auto" />
+                                ) : (
+                                    "SL"
+                                )}
                             </button>
                             <button
                                 className="p-2 text-muted-foreground focus:outline-none"
