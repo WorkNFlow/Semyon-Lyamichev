@@ -18,6 +18,7 @@ import { Card } from '../../components/ui/card';
 import DotGrid from '../../components/ui/dot-grid';
 import { Typewriter } from '../../components/ui/typewriter';
 import { ButtonColorful } from '../../components/ui/button-colorful';
+import { Features } from '../../components/ui/features-8';
 
 const CourseLanding: React.FC = () => {
     const { t } = useLanguage();
@@ -143,6 +144,9 @@ const CourseLanding: React.FC = () => {
                     </div>
                 </div>
             </section>
+
+            {/* --- SOLUTION SECTION --- */}
+            <Features />
 
             {/* --- AUDIENCE SECTION --- */}
             <section className="py-24 px-4">
