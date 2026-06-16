@@ -19,6 +19,7 @@ import { Typewriter } from '../../components/ui/typewriter';
 import { ButtonColorful } from '../../components/ui/button-colorful';
 import { Features } from '../../components/ui/features-8';
 import { WordHeroPage } from '../../components/ui/scroll-hero-section';
+import { CourseModulesSection } from '../../components/ui/course-modules-section';
 
 const CourseLanding: React.FC = () => {
     const { t } = useLanguage();
@@ -191,35 +192,7 @@ const CourseLanding: React.FC = () => {
             </section>
 
             {/* --- PROGRAM SECTION --- */}
-            <section className="py-24 px-4" id="program">
-                <div className="max-w-4xl mx-auto">
-                    <div className="text-center mb-16 space-y-4">
-                        <h2 className="text-3xl md:text-5xl font-bold">{courseT.programTitle}</h2>
-                    </div>
-
-                    <div className="space-y-4">
-                        {courseT.programList.map((item, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 10 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                className="p-6 md:p-8 rounded-3xl bg-secondary/20 border border-border/50 hover:bg-secondary/30 transition-colors"
-                            >
-                                <div className="flex items-start gap-6">
-                                    <div className="text-4xl font-black text-accent/20 select-none pt-3">
-                                        {String(index + 1).padStart(2, '0')}
-                                    </div>
-                                    <div className="space-y-2">
-                                        <h3 className="text-xl font-bold">{item.title}</h3>
-                                        <p className="text-muted-foreground leading-relaxed">{item.description}</p>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            <CourseModulesSection />
 
             {/* --- FORMAT SECTION --- */}
             <section className="py-24 px-4 bg-secondary/5">
