@@ -23,13 +23,16 @@ export function WordHeroPage({
 }: WordHeroPageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [phase, setPhase] = useState<'words' | 'tagline'>('words');
   const [taglineProgress, setTaglineProgress] = useState(0); // 0→1
 
-  // Each item gets 60vh of scroll space; tagline reveal takes 120vh
+  // Each item gets 60vh of scroll space; tagline reveal takes 150vh
   const VH_PER_ITEM = 60;
-  const TAGLINE_VH = 120;
-  const totalVh = items.length * VH_PER_ITEM + TAGLINE_VH;
+  const TAGLINE_VH = 150;
+  const wordZoneVh = items.length * VH_PER_ITEM;
+  
+  // Total container height must include +100vh offset so the tagline
+  // zone finishes animating BEFORE the container unsticks.
+  const totalVh = wordZoneVh + TAGLINE_VH + 100;
 
   useEffect(() => {
     const onScroll = () => {
@@ -38,11 +41,11 @@ export function WordHeroPage({
 
       const scrolledIn = -el.getBoundingClientRect().top;
       const vh = window.innerHeight;
-      const wordZonePx = items.length * (VH_PER_ITEM / 100) * vh;
+      const wordZonePx = wordZoneVh * (vh / 100);
+      const taglineZonePx = TAGLINE_VH * (vh / 100);
 
       if (scrolledIn <= 0) {
         setActiveIndex(0);
-        setPhase('words');
         setTaglineProgress(0);
         return;
       }
@@ -53,14 +56,11 @@ export function WordHeroPage({
           items.length - 1
         );
         setActiveIndex(idx);
-        setPhase('words');
         setTaglineProgress(0);
       } else {
         setActiveIndex(items.length - 1);
-        const p = Math.min((scrolledIn - wordZonePx) / (TAGLINE_VH / 100 * vh), 1);
+        const p = Math.min((scrolledIn - wordZonePx) / taglineZonePx, 1);
         setTaglineProgress(p);
-        if (p > 0.15) setPhase('tagline');
-        else setPhase('words');
       }
     };
 
@@ -69,9 +69,11 @@ export function WordHeroPage({
     return () => window.removeEventListener('scroll', onScroll);
   }, [items.length]);
 
-  // Cross-fade opacities
-  const wordsOpacity = phase === 'words' ? 1 : Math.max(0, 1 - taglineProgress * 4);
-  const tagOpacity = Math.min(1, Math.max(0, (taglineProgress - 0.25) * 4));
+  // Fade out words early in the tagline transition (from p = 0 to p = 0.3)
+  const wordsOpacity = Math.max(0, 1 - taglineProgress * 3.33);
+  // Fade in tagline (from p = 0.1 to p = 0.4), then hold fully visible (1) up to p = 1.0
+  const tagOpacity = Math.min(1, Math.max(0, (taglineProgress - 0.1) * 3.33));
+  const showTagline = taglineProgress > 0.3;
 
   return (
     <div
@@ -100,7 +102,7 @@ export function WordHeroPage({
           style={{
             opacity: wordsOpacity,
             transition: 'opacity 0.35s ease',
-            pointerEvents: phase === 'words' ? 'auto' : 'none',
+            pointerEvents: !showTagline ? 'auto' : 'none',
           }}
         >
           {/* Prefix */}
