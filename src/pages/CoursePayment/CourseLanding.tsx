@@ -4,7 +4,6 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import {
     ArrowRight,
-    CheckCircle2,
     AlertCircle,
     Layout,
     Users,
@@ -20,6 +19,8 @@ import { ButtonColorful } from '../../components/ui/button-colorful';
 import { Features } from '../../components/ui/features-8';
 import { WordHeroPage } from '../../components/ui/scroll-hero-section';
 import { CourseModulesSection } from '../../components/ui/course-modules-section';
+import { CinematicFooter } from '../../components/ui/motion-footer';
+
 
 const CourseLanding: React.FC = () => {
     const { t } = useLanguage();
@@ -194,6 +195,9 @@ const CourseLanding: React.FC = () => {
             {/* --- PROGRAM SECTION --- */}
             <CourseModulesSection />
 
+            {/* --- CINEMATIC FOOTER SECTION --- */}
+            <CinematicFooter />
+
             {/* --- FORMAT SECTION --- */}
             <section className="py-24 px-4 bg-secondary/5">
                 <div className="max-w-6xl mx-auto">
@@ -228,53 +232,7 @@ const CourseLanding: React.FC = () => {
                 </div>
             </section>
 
-            {/* --- PRICING SECTION --- */}
-            <section className="py-24 px-4">
-                <div className="max-w-4xl mx-auto">
-                    <div
-                        className="relative p-10 md:p-16 rounded-[40px] bg-card border border-border shadow-2xl overflow-hidden text-center isolate"
-                        style={{
-                            WebkitMaskImage: "-webkit-radial-gradient(white, black)",
-                            transform: "translateZ(0)"
-                        }}
-                    >
-                        {/* Glow effect */}
-                        <div className="absolute -top-24 -left-24 w-64 h-64 bg-accent/20 rounded-full blur-[64px]" style={{ transform: "translateZ(0)" }} />
-                        <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-blue-500/10 rounded-full blur-[64px]" style={{ transform: "translateZ(0)" }} />
 
-                        <div className="relative z-10 space-y-8">
-                            <h2 className="text-3xl md:text-5xl font-black">{courseT.priceTitle}</h2>
-
-                            <div className="flex items-center justify-center gap-4">
-                                <span className="text-5xl md:text-7xl font-black text-foreground">{courseT.priceAmount}</span>
-                                <span className="text-xl text-muted-foreground line-through opacity-50">{courseT.priceOld}</span>
-                            </div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto py-8">
-                                {courseT.priceFeatures.map((feature, i) => (
-                                    <div key={i} className="flex items-center gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0" />
-                                        <span className="font-medium">{feature}</span>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="space-y-4">
-                                <a
-                                    href={whopOauthUrl}
-                                    className="inline-flex items-center gap-3 px-12 py-5 bg-accent hover:bg-accent/90 text-white rounded-full font-black text-xl transition-all hover:scale-105 shadow-[0_10px_30px_rgba(var(--accent-rgb),0.3)] w-full sm:w-auto"
-                                >
-                                    {courseT.priceCTA}
-                                    <ArrowRight className="w-6 h-6" />
-                                </a>
-                                <p className="text-sm text-muted-foreground">
-                                    {courseT.priceSubtext}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
             {/* --- HOW TO SECTION --- */}
             <section className="py-24 px-4 bg-secondary/10">
