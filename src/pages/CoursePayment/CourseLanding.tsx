@@ -3,11 +3,7 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import {
-    ArrowRight,
     AlertCircle,
-    Layout,
-    Users,
-    MessageSquare,
     HelpCircle
 } from 'lucide-react';
 import Contact from '../../components/Contact';
@@ -39,7 +35,7 @@ const CourseLanding: React.FC = () => {
     return (
         <div className="min-h-screen bg-background text-foreground transition-colors duration-300 overflow-x-clip">
             {/* --- HERO SECTION --- */}
-            <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 pb-16 px-4 overflow-hidden">
+            <section className="relative min-h-screen flex flex-col items-center justify-center pt-20 pb-16 px-4 overflow-hidden">
                 {/* Background DotGrid */}
                 <div className="absolute inset-0 z-0 pointer-events-none opacity-60">
                     <DotGrid
@@ -110,8 +106,8 @@ const CourseLanding: React.FC = () => {
             </section>
 
             {/* --- PROBLEM SECTION --- */}
-            <section className="py-24 px-4 bg-secondary/10 relative overflow-hidden">
-                <div className="max-w-6xl mx-auto relative z-10">
+            <section className="min-h-screen flex flex-col justify-center py-24 px-4 bg-secondary/10 relative overflow-hidden">
+                <div className="max-w-6xl mx-auto relative z-10 w-full">
                     <div className="text-center mb-16 space-y-4">
                         <h2 className="text-3xl md:text-5xl font-bold">{courseT.problemTitle}</h2>
                         <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-relaxed">{courseT.problemSubtitle}</p>
@@ -153,113 +149,15 @@ const CourseLanding: React.FC = () => {
             {/* --- AUDIENCE SECTION --- */}
             <WordHeroPage />
 
-            {/* --- DIFFERENCES SECTION --- */}
-            <section className="py-24 px-4 bg-accent/5 relative overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
-
-                <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl md:text-5xl font-bold text-center mb-16">{courseT.diffTitle}</h2>
-
-                    <div className="space-y-6">
-                        {courseT.diffList.map((item, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                className="flex flex-col md:flex-row items-center gap-6 p-8 rounded-3xl bg-card border border-border"
-                            >
-                                <div className="space-y-4">
-                                    <div className="flex items-center gap-2 text-muted-foreground text-sm uppercase tracking-wider font-semibold">
-                                        <div className="w-2 h-2 rounded-full bg-red-500" />
-                                        Обычно
-                                    </div>
-                                    <p className="text-lg opacity-60">{item.usual}</p>
-                                </div>
-                                <div className="hidden md:flex items-center justify-center text-accent">
-                                    <ArrowRight className="w-8 h-8" />
-                                </div>
-                                <div className="flex-1 space-y-4 p-8 rounded-3xl border border-accent/20 bg-accent/5 self-stretch">
-                                    <div className="flex items-center gap-2 text-accent text-sm uppercase tracking-wider font-bold">
-                                        <div className="w-2 h-2 rounded-full bg-accent" />
-                                        На курсе
-                                    </div>
-                                    <p className="text-xl font-bold">{item.onCourse}</p>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             {/* --- PROGRAM SECTION --- */}
             <CourseModulesSection />
 
             {/* --- CINEMATIC FOOTER SECTION --- */}
             <CinematicFooter />
 
-            {/* --- FORMAT SECTION --- */}
-            <section className="py-24 px-4 bg-secondary/5">
-                <div className="max-w-6xl mx-auto">
-                    <h2 className="text-3xl md:text-5xl font-bold text-center mb-16">{courseT.formatTitle}</h2>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div className="p-8 rounded-3xl bg-card border border-border space-y-6">
-                            <div className="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
-                                <Layout className="w-8 h-8" />
-                            </div>
-                            <h3 className="text-2xl font-bold">{courseT.formatPlatform.title}</h3>
-                            <p className="text-muted-foreground">{courseT.formatPlatform.description}</p>
-                        </div>
-                        <div className="p-8 rounded-3xl bg-card border border-accent/30 bg-accent/5 space-y-6 relative overflow-hidden">
-                            <div className="absolute top-0 right-0 p-3 bg-accent text-white text-xs font-bold rounded-bl-2xl">
-                                Support
-                            </div>
-                            <div className="w-14 h-14 rounded-2xl bg-accent/10 text-accent flex items-center justify-center">
-                                <MessageSquare className="w-8 h-8" />
-                            </div>
-                            <h3 className="text-2xl font-bold">{courseT.formatSupport.title}</h3>
-                            <p className="text-muted-foreground">{courseT.formatSupport.description}</p>
-                        </div>
-                        <div className="p-8 rounded-3xl bg-card border border-border space-y-6">
-                            <div className="w-14 h-14 rounded-2xl bg-green-500/10 text-green-500 flex items-center justify-center">
-                                <Users className="w-8 h-8" />
-                            </div>
-                            <h3 className="text-2xl font-bold">{courseT.formatAccess.title}</h3>
-                            <p className="text-muted-foreground">{courseT.formatAccess.description}</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-
-
-            {/* --- HOW TO SECTION --- */}
-            <section className="py-24 px-4 bg-secondary/10">
-                <div className="max-w-6xl mx-auto">
-                    <h2 className="text-3xl md:text-5xl font-bold text-center mb-16">{courseT.howTitle}</h2>
-
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                        {courseT.howList.map((item, index) => (
-                            <div key={index} className="relative group">
-                                {index < courseT.howList.length - 1 && (
-                                    <div className="hidden md:block absolute top-10 left-1/2 w-[calc(100%+2rem)] h-px bg-border -z-0" />
-                                )}
-                                <div className="relative z-10 flex flex-col items-center text-center space-y-4">
-                                    <div className="w-20 h-20 rounded-full bg-card border-4 border-background flex items-center justify-center text-2xl font-bold group-hover:bg-accent group-hover:text-white transition-colors duration-300 shadow-xl">
-                                        {index + 1}
-                                    </div>
-                                    <h3 className="text-lg font-bold">{item}</h3>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             {/* --- FAQ SECTION --- */}
-            <section className="py-24 px-4">
-                <div className="max-w-4xl mx-auto">
+            <section className="min-h-screen flex flex-col justify-center py-24 px-4">
+                <div className="max-w-4xl mx-auto w-full">
                     <div className="hidden items-center gap-4 mb-12">
                         <div className="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center">
                             <HelpCircle className="w-6 h-6" />

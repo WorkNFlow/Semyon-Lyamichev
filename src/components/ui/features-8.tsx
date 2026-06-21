@@ -3,8 +3,8 @@ import { Brain, Target, Clock } from 'lucide-react'
 
 export function Features() {
     return (
-        <section className="bg-gray-50 py-16 md:py-32 dark:bg-transparent">
-            <div className="mx-auto max-w-6xl px-4">
+        <section className="min-h-screen flex flex-col justify-center bg-gray-50 py-16 md:py-24 dark:bg-transparent">
+            <div className="mx-auto max-w-6xl px-4 w-full">
                 <div className="relative">
                     {/* Header */}
                     <div className="text-center mb-12 space-y-4">

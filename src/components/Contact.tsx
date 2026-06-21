@@ -23,8 +23,8 @@ const Contact: React.FC = () => {
     ];
 
     return (
-        <section id="contact" className="py-24 bg-muted/20 transition-colors duration-300">
-            <div className="max-w-6xl mx-auto px-6 text-center">
+        <section id="contact" className="min-h-screen flex flex-col justify-center py-24 bg-muted/20 transition-colors duration-300">
+            <div className="max-w-6xl mx-auto px-6 text-center w-full">
                 <SectionReveal>
                     <motion.div
                         initial={{ opacity: 0, y: 15 }}

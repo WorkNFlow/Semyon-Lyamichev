@@ -629,16 +629,36 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             faqSubtitle: "Ответы на часто задаваемые вопросы",
             faqList: [
                 {
+                    q: "Как проходит обучение?",
+                    a: "После оплаты ты получаешь доступ к закрытому Telegram-каналу - это твой личный центр обучения. Внутри: пошаговые видеоуроки, готовые инструменты для работы с ИИ которые я постоянно обновляю, и живое сообщество. Всё собрано в одном месте - заходишь и сразу работаешь."
+                },
+                {
                     q: "Нужен ли опыт в программировании?",
-                    a: "Нет, курс рассчитан на обучение с нуля."
+                    a: "Нет. Курс рассчитан на полных новичков - даже если ты никогда не видел строчки кода, я объясню всё с нуля по ходу обучения."
+                },
+                {
+                    q: "Сколько времени займёт обучение?",
+                    a: "Курс состоит из 4 модулей. Каждый урок - до 10 минут, без воды. Проходить можно в своём темпе, никаких дедлайнов нет."
+                },
+                {
+                    q: "Что я смогу делать после курса?",
+                    a: "Ты получишь полный набор навыков для создания профессионального сайта под любой проект. Можешь запустить сайт для своего бизнеса, уйти во фриланс, или продолжить развиваться в веб-разработке - но уже с использованием самых современных инструментов."
                 },
                 {
                     q: "Какие инструменты понадобятся?",
-                    a: "Мы будем использовать современные AI-редакторы кода (Cursor/Windsurf)."
+                    a: "Cursor (редактор кода с ИИ), Node.js, Git и аккаунты на GitHub и Vercel. Всё бесплатно или с бесплатным планом. Я покажу как установить каждый инструмент в начале курса."
                 },
                 {
-                    q: "Сколько времени займет обучение?",
-                    a: "Вы можете пройти курс за пару вечеров или растянуть на неделю."
+                    q: "Материалы обновляются?",
+                    a: "Да. Инструменты для работы с ИИ меняются быстро - я регулярно обновляю материалы канала чтобы они всегда оставались актуальными. Все обновления включены в стоимость."
+                },
+                {
+                    q: "Как долго будет доступ к материалам?",
+                    a: "Бессрочно. Оплатил один раз - доступ навсегда, включая все будущие обновления."
+                },
+                {
+                    q: "Можно ли вернуть деньги?",
+                    a: "Да. Если в течение 14 дней после покупки курс тебе не подойдёт - верну деньги без вопросов. Просто напиши на semyonlyam.business@gmail.com."
                 }
             ]
         },
@@ -1051,16 +1071,36 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             faqSubtitle: "Frequently Asked Questions",
             faqList: [
                 {
+                    q: "How does the training go?",
+                    a: "After payment, you get access to a private Telegram channel - this is your personal learning center. Inside: step-by-step video lessons, ready-made AI tools that I constantly update, and a live community. Everything is in one place - you enter and start working immediately."
+                },
+                {
                     q: "Do I need coding experience?",
-                    a: "No. The course is built for people who have never written code. Basics are explained from scratch."
+                    a: "No. The course is designed for absolute beginners - even if you have never seen a line of code, I will explain everything from scratch as you learn."
                 },
                 {
-                    q: "Which tools are used?",
-                    a: "We teach an approach that works with any modern AI editor (Cursor, Bolt, etc.)."
+                    q: "How long will the training take?",
+                    a: "The course consists of 4 modules. Each lesson is up to 10 minutes, no fluff. You can study at your own pace, there are no deadlines."
                 },
                 {
-                    q: "How long is access?",
-                    a: "Access is lifetime, including all future updates."
+                    q: "What will I be able to do after the course?",
+                    a: "You will get a complete set of skills to create a professional website for any project. You can launch a website for your business, go freelance, or continue developing in web development - but already using the most modern tools."
+                },
+                {
+                    q: "What tools will be needed?",
+                    a: "Cursor (AI code editor), Node.js, Git, and GitHub & Vercel accounts. Everything is free or has a free tier. I will show you how to install each tool at the beginning of the course."
+                },
+                {
+                    q: "Are the materials updated?",
+                    a: "Yes. AI tools change fast - I regularly update the channel materials so that they always remain relevant. All updates are included in the price."
+                },
+                {
+                    q: "How long will I have access to the materials?",
+                    a: "Indefinitely. Pay once - access forever, including all future updates."
+                },
+                {
+                    q: "Can I get a refund?",
+                    a: "Yes. If within 14 days after purchase the course does not suit you - I will refund the money without questions. Just write to semyonlyam.business@gmail.com."
                 }
             ]
         },
