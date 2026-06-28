@@ -157,7 +157,7 @@ export function WordHeroPage({
 
         {/* ── TAGLINE layer ── */}
         <div
-          className="absolute inset-0 z-20 flex items-center justify-center px-6 bg-background"
+          className="absolute inset-0 z-20 flex items-center justify-center px-6"
           style={{
             opacity: tagOpacity,
             transition: 'opacity 0.35s ease',

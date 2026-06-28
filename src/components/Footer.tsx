@@ -13,7 +13,10 @@ const Footer: React.FC = () => {
     ];
 
     return (
-        <footer className="border-t border-border bg-background transition-colors duration-300">
+        <footer
+            style={{ scrollSnapAlign: 'end' }}
+            className="border-t border-border bg-background transition-colors duration-300"
+        >
             <div className="max-w-6xl mx-auto px-6 py-10">
                 {/* Main content: legal info + documents */}
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-8 mb-8">

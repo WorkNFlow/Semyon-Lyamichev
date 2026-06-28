@@ -368,7 +368,7 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
         },
         coursePayment: {
             hero: {
-                title: "Запусти свой первый сайт с помощью ИИ — без опыта в программировании",
+                title: "Запусти свой первый сайт с помощью ИИ — без опыта в программировании с Web AI",
                 subtitle: "Практический курс, который даёт систему: как думать, как ставить задачи ИИ и как довести проект до результата — даже если ты никогда не писал код",
                 cta: "Получить доступ к курсу"
             },
@@ -518,7 +518,7 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
         },
         landing: {
             heroBadge: "AI-Workflow Course",
-            heroTitle: "Запусти свой первый сайт с помощью ИИ — без опыта в программировании",
+            heroTitle: "Запусти свой первый сайт с помощью ИИ — без опыта в программировании с Web AI",
             heroSubtitle: "Практический курс, который даёт систему: как думать, как ставить задачи ИИ и как довести проект до результата — даже если ты никогда не писал код",
             heroCTA: "Получить доступ к курсу",
             heroSubtext: "Старт обучения сразу после оплаты. Доступ навсегда.",
@@ -802,7 +802,7 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
         },
         coursePayment: {
             hero: {
-                title: "Launch your first website with AI — no coding experience required",
+                title: "Launch your first website with AI — no coding experience required with Web AI",
                 subtitle: "A practical course that gives you a system: how to think, how to prompt AI, and how to bring a project to completion — even if you've never written code",
                 cta: "Get access to the course"
             },
@@ -952,7 +952,7 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
         },
         landing: {
             heroBadge: "New intake open",
-            heroTitle: "Launch your first website with AI — no coding experience required",
+            heroTitle: "Launch your first website with AI — no coding experience required with Web AI",
             heroSubtitle: "A practical course that gives you a system: how to think, how to prompt AI, and how to bring a project to completion",
             heroCTA: "Get access to the course",
             heroSubtext: "Payment via Robokassa • Instant access",

@@ -88,7 +88,7 @@ const CourseLanding: React.FC = () => {
                     />
                 </div>
 
-                <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6 md:space-y-8">
+                <div className="relative z-10 max-w-5xl lg:max-w-6xl mx-auto text-center space-y-6 md:space-y-8">
                     <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -112,16 +112,36 @@ const CourseLanding: React.FC = () => {
                         transition={{ duration: 0.8, ease: "easeOut" }}
                         className="text-[2rem] sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] break-words animate-fade-in"
                     >
-                        {courseT.heroTitle.split(' ').map((word, i) => (
-                            <React.Fragment key={i}>
-                                {word === "ИИ" || word === "AI" ? (
-                                    <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-500">
-                                        {word}
-                                    </span>
-                                ) : word}
-                                {i < courseT.heroTitle.split(' ').length - 1 && ' '}
-                            </React.Fragment>
-                        ))}
+                        {(() => {
+                            const words = courseT.heroTitle.split(' ');
+                            const elements: React.ReactNode[] = [];
+                            for (let i = 0; i < words.length; i++) {
+                                const word = words[i];
+                                const nextWord = words[i + 1];
+
+                                if (word === "Web" && nextWord === "AI") {
+                                    elements.push(
+                                        <span key={i} className="inline-block whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-500">
+                                            Web AI
+                                        </span>
+                                    );
+                                    i++; // skip the next word "AI"
+                                } else if (word === "ИИ" || word === "AI" || word === "Web") {
+                                    elements.push(
+                                        <span key={i} className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-500">
+                                            {word}
+                                        </span>
+                                    );
+                                } else {
+                                    elements.push(<span key={i} className="inline-block">{word}</span>);
+                                }
+
+                                if (i < words.length - 1) {
+                                    elements.push(<React.Fragment key={`space-${i}`}> </React.Fragment>);
+                                }
+                            }
+                            return elements;
+                        })()}
                     </motion.h1>
 
                     <motion.div
