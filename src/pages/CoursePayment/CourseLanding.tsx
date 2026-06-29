@@ -34,7 +34,7 @@ const snapSection: React.CSSProperties = {
 };
 
 const CourseLanding: React.FC = () => {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const { theme } = useTheme();
     const courseT = t.landing;
 
@@ -62,6 +62,7 @@ const CourseLanding: React.FC = () => {
     }, []);
 
     const whopOauthUrl = `/api/auth/whop-login`;
+    const ctaUrl = language === 'ru' ? 'https://t.me/semyon_webdev_bot?start=web-ai-course' : whopOauthUrl;
 
     const dotBaseColor = theme === 'dark' ? '#27272a' : '#e4e4e7';
     const dotActiveColor = theme === 'dark' ? '#00aaaa' : '#009090';
@@ -150,7 +151,7 @@ const CourseLanding: React.FC = () => {
                         transition={{ duration: 0.8, delay: 0.4 }}
                         className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
                     >
-                        <a href={whopOauthUrl} className="w-full sm:w-auto block">
+                        <a href={ctaUrl} className="w-full sm:w-auto block">
                             <ButtonColorful
                                 label={courseT.heroCTA}
                                 className="w-full sm:w-auto cursor-pointer"

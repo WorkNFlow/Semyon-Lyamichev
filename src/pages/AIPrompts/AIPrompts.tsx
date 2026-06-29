@@ -72,7 +72,7 @@ const AIPrompts: React.FC = () => {
                             {promptsT.pricing}
                         </h4>
                         <a
-                            href={language === 'ru' ? 'https://t.me/semyon_webdev_bot' : 'https://whop.com/web-ai-673e/ai-prompt-templates-16/'}
+                            href={language === 'ru' ? 'https://t.me/semyon_webdev_bot?start=ai-prompt-templates' : 'https://whop.com/web-ai-673e/ai-prompt-templates-16/'}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent/90 text-white rounded-full font-bold text-lg transition-transform hover:scale-105 shadow-lg shadow-accent/20"
