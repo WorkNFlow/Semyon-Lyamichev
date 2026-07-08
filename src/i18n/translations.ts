@@ -243,7 +243,7 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             themeDark: "Тёмная"
         },
         hero: {
-            greeting: "Привет, меня зовут",
+            greeting: "AI-Powered Разработка",
             name: "Семён Лямичев",
             title: "Frontend & Full-stack Разработчик",
             subtitle: "Создаю современные веб-приложения, ускоряя разработку с помощью AI-инструментов",
@@ -677,7 +677,7 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
             themeDark: "Dark"
         },
         hero: {
-            greeting: "Hi, I am",
+            greeting: "AI-Powered Development",
             name: "Semyon Lyamichev",
             title: "Frontend & Full-stack Developer",
             subtitle: "Building modern web applications using AI-powered workflows for speed and quality",
