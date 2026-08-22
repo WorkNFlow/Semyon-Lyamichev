@@ -2,14 +2,96 @@ export interface TranslationStructure {
     nav: {
         about: string;
         skills: string;
+        projects: string;
+        experience: string;
+        services: string;
         contact: string;
         languageLabel: string;
-        services: string;
         websiteCreation: string;
         aiPrompts: string;
         themeLabel: string;
         themeLight: string;
         themeDark: string;
+    };
+    awwwards: {
+        status: string;
+        location: string;
+        timezone: string;
+        heroTitleLine1: string;
+        heroTitleLine2: string;
+        heroPitch: string;
+        heroCta: string;
+        heroCtaSecondary: string;
+        marqueeItems: string[];
+        about: {
+            eyebrow: string;
+            title: string;
+            p1: string;
+            p2: string;
+            p3: string;
+            stats: {
+                n: string;
+                l: string;
+            }[];
+        };
+        skills: {
+            eyebrow: string;
+            title: string;
+            groups: {
+                name: string;
+                items: string[];
+            }[];
+        };
+        projects: {
+            eyebrow: string;
+            title: string;
+            items: {
+                name: string;
+                tag: string;
+                year: string;
+                desc: string;
+                stack: string[];
+                link: string;
+            }[];
+        };
+        experience: {
+            eyebrow: string;
+            title: string;
+            items: {
+                year: string;
+                title: string;
+                desc: string;
+            }[];
+        };
+        services: {
+            eyebrow: string;
+            title: string;
+            items: {
+                name: string;
+                desc: string;
+                tags: string[];
+            }[];
+        };
+        testimonials: {
+            eyebrow: string;
+            title: string;
+            items: {
+                text: string;
+                author: string;
+                role: string;
+            }[];
+        };
+        contact: {
+            eyebrow: string;
+            title: string;
+            subtitle: string;
+            cta: string;
+            channels: {
+                label: string;
+                value: string;
+                href: string;
+            }[];
+        };
     };
     hero: {
         greeting: string;
@@ -232,15 +314,99 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
     ru: {
         nav: {
             about: "Обо мне",
-            skills: "Навыки",
+            skills: "Стек",
+            projects: "Проекты",
+            experience: "Опыт",
+            services: "Услуги",
             contact: "Контакты",
             languageLabel: "Язык",
-            services: "Услуги",
             websiteCreation: "Создание сайтов",
             aiPrompts: "AI Промпты",
             themeLabel: "Тема",
             themeLight: "Светлая",
             themeDark: "Тёмная"
+        },
+        awwwards: {
+            status: "Открыт для новых проектов",
+            location: "Калининград",
+            timezone: "GMT+2",
+            heroTitleLine1: "Frontend",
+            heroTitleLine2: "& Full-stack",
+            heroPitch: "Создаю современные веб-приложения, ускоряя разработку с помощью AI-инструментов — быстро и без потери качества",
+            heroCta: "Заказать сайт",
+            heroCtaSecondary: "Смотреть проекты",
+            marqueeItems: ["React", "TypeScript", "Next.js", "Node.js", "Python", "PostgreSQL", "REST API", "Tailwind", "AI Tools"],
+            about: {
+                eyebrow: "Обо мне",
+                title: "Инженер & партнёр",
+                p1: "Я Семён. Начинал с Python и ботов в 2023-м — сегодня пишу коммерческие продукты на React, TypeScript, Node.js и работаю с базами данных. Путь от backend-скриптов до full-stack разработчика прошёл за 3 года.",
+                p2: "Использую AI-инструменты как часть процесса, а не замену мышлению. Это ускоряет прототипирование, ревью и рутину — но архитектура, UX и стиль кода остаются за мной.",
+                p3: "Живу в Калининграде, работаю с клиентами по всему миру. Пишу код, который приятно читать и легко поддерживать.",
+                stats: [
+                    { n: "3+", l: "года в разработке" },
+                    { n: "10+", l: "коммерческих проектов" },
+                    { n: "<24h", l: "время ответа" },
+                    { n: "GMT+2", l: "Калининград, Россия" },
+                ],
+            },
+            skills: {
+                eyebrow: "Стек",
+                title: "Технологии",
+                groups: [
+                    { name: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Vite", "Framer Motion"] },
+                    { name: "Backend", items: ["Node.js", "Python", "PostgreSQL", "REST API", "GraphQL", "Prisma"] },
+                    { name: "Инструменты", items: ["Git / GitHub", "Figma", "Docker", "Vercel", "AI Copilots", "CI / CD"] },
+                ],
+            },
+            projects: {
+                eyebrow: "Избранные работы",
+                title: "Портфолио",
+                items: [
+                    { name: "Picturesque", tag: "Портфолио", year: "2024", desc: "Портфолио фотографа — минималистичный дизайн, галерея работ с плавными переходами и авторским стилем.", stack: ["React", "Vite", "CSS Animations"], link: "https://picturesque-worknflow.netlify.app/" },
+                    { name: "Simon Limon", tag: "3D Portfolio", year: "2024", desc: "Портфолио 3D-дизайнера с интерактивными сценами и иммерсивным визуальным повествованием.", stack: ["React", "Three.js", "GSAP"], link: "https://simon-limon.netlify.app/" },
+                    { name: "Metaversus", tag: "Landing", year: "2024", desc: "Концептуальный лендинг метавселенной с кинематографичными анимациями и параллакс-эффектами.", stack: ["React", "Framer Motion", "Tailwind"], link: "https://madness-versus.netlify.app/" },
+                ],
+            },
+            experience: {
+                eyebrow: "Таймлайн",
+                title: "Мой путь",
+                items: [
+                    { year: "2023", title: "Python & Backend", desc: "Освоил Python до профессионального уровня: разработка Telegram-ботов, автоматизация процессов, первые шаги в backend на Django. Фундамент серверного мышления." },
+                    { year: "2024", title: "Frontend-сертификация", desc: "Сертифицированный frontend-разработчик: HTML, CSS, JavaScript, React. Глубокое погружение в экосистему — TypeScript, библиотеки анимаций, 3D с Three.js." },
+                    { year: "2025", title: "Коммерческие проекты", desc: "Погружение в backend-разработку и работу с базами данных. Создание первых коммерческих продуктов — от проектирования до деплоя." },
+                    { year: "2026", title: "AI-driven разработка", desc: "Внедрение AI в каждый этап разработки. Освоение новых технологий для ускорения процесса и создания продуктов нового уровня." },
+                ],
+            },
+            services: {
+                eyebrow: "Услуги",
+                title: "Разработка сайтов",
+                items: [
+                    { name: "Сайт-визитка", desc: "1–3 страницы для представления себя или компании. Адаптивная вёрстка, базовые анимации. Срок: 5–10 рабочих дней.", tags: ["Визитка", "Лендинг", "Адаптив"] },
+                    { name: "Лендинг", desc: "Продающая страница с продвинутыми анимациями, Mobile First и базовой SEO-разметкой. Срок: 7–14 рабочих дней.", tags: ["Landing", "UI/UX", "SEO"] },
+                    { name: "Корпоративный сайт", desc: "5–10 страниц с индивидуальным дизайном, сложным UI и витриной товаров. Срок: 14–25 рабочих дней.", tags: ["Многостраничный", "Корпоратив", "Витрина"] },
+                ],
+            },
+            testimonials: {
+                eyebrow: "Отзывы",
+                title: "Что говорят клиенты",
+                items: [
+                    { text: "Семён быстро вник в бизнес-задачу и предложил решение, до которого мы сами не додумались. Сделал раньше срока.", author: "CEO, SaaS стартап", role: "Alpha Ventures" },
+                    { text: "Работать одно удовольствие: понимает дизайн, пишет чистый код и не боится задавать неудобные вопросы. Рекомендую.", author: "Product Manager", role: "Beta Digital" },
+                    { text: "Полностью закрыл техническую сторону запуска MVP. Через 6 недель у нас были платящие пользователи.", author: "Founder", role: "Gamma AI" },
+                ],
+            },
+            contact: {
+                eyebrow: "Свяжитесь со мной",
+                title: "Обсудим ваш проект",
+                subtitle: "Открыт для интересных задач и коллабораций. Отвечаю в течение суток.",
+                cta: "Заказать сайт",
+                channels: [
+                    { label: "Telegram", value: "@semyon_lyamichev", href: "https://t.me/WorkNFlow" },
+                    { label: "Email", value: "semyonlyam.business@gmail.com", href: "mailto:semyonlyam.business@gmail.com" },
+                    { label: "LinkedIn", value: "semyon-lyamichev", href: "https://www.linkedin.com/in/semyon-lyamichev" },
+                    { label: "Instagram", value: "@semyon.webdev", href: "https://www.instagram.com/semyon.webdev?igsh=MTFkbm0yeWNiZzJlNw%3D%3D&utm_source=qr" },
+                ],
+            },
         },
         hero: {
             greeting: "AI-Powered Разработка",
@@ -666,15 +832,99 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
     en: {
         nav: {
             about: "About",
-            skills: "Skills",
+            skills: "Stack",
+            projects: "Projects",
+            experience: "Experience",
+            services: "Services",
             contact: "Contact",
             languageLabel: "Language",
-            services: "Services",
             websiteCreation: "Website Creation",
             aiPrompts: "AI Prompt Templates",
             themeLabel: "Theme",
             themeLight: "Light",
             themeDark: "Dark"
+        },
+        awwwards: {
+            status: "Open for new projects",
+            location: "Kaliningrad",
+            timezone: "GMT+2",
+            heroTitleLine1: "Frontend",
+            heroTitleLine2: "& Full-stack",
+            heroPitch: "Building modern web applications with AI-powered workflows — for speed without compromising quality",
+            heroCta: "Order a website",
+            heroCtaSecondary: "See projects",
+            marqueeItems: ["React", "TypeScript", "Next.js", "Node.js", "Python", "PostgreSQL", "REST API", "Tailwind", "AI Tools"],
+            about: {
+                eyebrow: "About",
+                title: "Engineer & Partner",
+                p1: "I'm Semyon. Started with Python and bots in 2023 — today I ship commercial products in React, TypeScript, Node.js and work with databases. Full-stack in 3 years.",
+                p2: "I use AI tools as part of the process, not a replacement for thinking. It speeds up prototyping, review, and busywork — but architecture, UX and code style stay with me.",
+                p3: "Based in Kaliningrad, working with clients around the world. I write code that's pleasant to read and easy to maintain.",
+                stats: [
+                    { n: "3+", l: "years in development" },
+                    { n: "10+", l: "commercial projects" },
+                    { n: "<24h", l: "response time" },
+                    { n: "GMT+2", l: "Kaliningrad, EU" },
+                ],
+            },
+            skills: {
+                eyebrow: "Stack",
+                title: "Technologies",
+                groups: [
+                    { name: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Vite", "Framer Motion"] },
+                    { name: "Backend", items: ["Node.js", "Python", "PostgreSQL", "REST API", "GraphQL", "Prisma"] },
+                    { name: "Tools", items: ["Git / GitHub", "Figma", "Docker", "Vercel", "AI Copilots", "CI / CD"] },
+                ],
+            },
+            projects: {
+                eyebrow: "Selected Work",
+                title: "Portfolio",
+                items: [
+                    { name: "Picturesque", tag: "Portfolio", year: "2024", desc: "Photographer portfolio — minimalist design, curated gallery with smooth transitions and a distinct visual identity.", stack: ["React", "Vite", "CSS Animations"], link: "https://picturesque-worknflow.netlify.app/" },
+                    { name: "Simon Limon", tag: "3D Portfolio", year: "2024", desc: "3D designer portfolio with interactive scenes and immersive visual storytelling.", stack: ["React", "Three.js", "GSAP"], link: "https://simon-limon.netlify.app/" },
+                    { name: "Metaversus", tag: "Landing", year: "2024", desc: "Cinematic metaverse landing page with parallax effects and scroll-driven animations.", stack: ["React", "Framer Motion", "Tailwind"], link: "https://madness-versus.netlify.app/" },
+                ],
+            },
+            experience: {
+                eyebrow: "Timeline",
+                title: "The Journey",
+                items: [
+                    { year: "2023", title: "Python & Backend", desc: "Mastered Python to a professional level: Telegram bots, process automation, first backend steps with Django. Built the foundation of server-side thinking." },
+                    { year: "2024", title: "Frontend Certification", desc: "Certified frontend developer: HTML, CSS, JavaScript, React. Deep dive into the ecosystem — TypeScript, animation libraries, 3D with Three.js." },
+                    { year: "2025", title: "Commercial Projects", desc: "Expanded into backend development and databases. Delivered first commercial products end-to-end — from architecture to deployment." },
+                    { year: "2026", title: "AI-driven Development", desc: "Integrating AI at every stage of the workflow. Mastering new technologies to accelerate delivery and build products at a new level of quality." },
+                ],
+            },
+            services: {
+                eyebrow: "Services",
+                title: "Website Development",
+                items: [
+                    { name: "Business Card Site", desc: "1–3 pages to present yourself or your business. Responsive, clean, and ready to go. Delivery: 5–10 business days.", tags: ["Business Card", "Landing", "Responsive"] },
+                    { name: "Landing Page", desc: "Conversion-focused page with advanced animations, Mobile First approach and SEO markup. Delivery: 7–14 business days.", tags: ["Landing", "UI/UX", "SEO"] },
+                    { name: "Corporate Website", desc: "5–10 pages with custom design, complex UI, and a product showcase. Delivery: 14–25 business days.", tags: ["Multipage", "Corporate", "Showcase"] },
+                ],
+            },
+            testimonials: {
+                eyebrow: "Testimonials",
+                title: "What clients say",
+                items: [
+                    { text: "Semyon quickly grasped the business problem and proposed a solution we hadn't thought of ourselves. Shipped ahead of schedule.", author: "CEO, SaaS startup", role: "Alpha Ventures" },
+                    { text: "A pleasure to work with: understands design, writes clean code, and isn't afraid to ask uncomfortable questions. Highly recommend.", author: "Product Manager", role: "Beta Digital" },
+                    { text: "Fully owned the technical side of our MVP launch. Six weeks later we had paying users.", author: "Founder", role: "Gamma AI" },
+                ],
+            },
+            contact: {
+                eyebrow: "Get in touch",
+                title: "Let's talk about your project",
+                subtitle: "Open for exciting work and collaborations. I respond within 24 hours.",
+                cta: "Order a website",
+                channels: [
+                    { label: "Telegram", value: "@semyon_lyamichev", href: "https://t.me/WorkNFlow" },
+                    { label: "Email", value: "semyonlyam.business@gmail.com", href: "mailto:semyonlyam.business@gmail.com" },
+                    { label: "LinkedIn", value: "semyon-lyamichev", href: "https://www.linkedin.com/in/semyon-lyamichev" },
+                    { label: "Instagram", value: "@semyon_webdev", href: "https://www.instagram.com/semyon_webdev?igsh=dDYxb3NoZGN4bnYw&utm_source=qr" },
+                ],
+            },
         },
         hero: {
             greeting: "AI-Powered Development",

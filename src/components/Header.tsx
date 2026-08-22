@@ -8,6 +8,8 @@ import clsx from 'clsx';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useRef } from 'react';
 
+import { type TranslationStructure } from '../i18n/translations';
+
 const CourseLogo: React.FC<{ className?: string }> = ({ className }) => (
     <svg 
         viewBox="0 0 872 665" 
@@ -39,7 +41,7 @@ const CourseLogo: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 
-const ServicesDropdown = ({ t, closeMenu }: { t: any, closeMenu?: () => void }) => {
+const ServicesDropdown = ({ t, closeMenu }: { t: TranslationStructure, closeMenu?: () => void }) => {
     const [isOpen, setIsOpen] = useState(false);
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -128,15 +130,11 @@ const Header: React.FC = () => {
 
     // Active Section Observer
     useEffect(() => {
-        if (!isHomePage) {
-            setActiveSection('');
-            return;
-        }
+        if (!isHomePage) return;
 
         let observer: IntersectionObserver;
         let sections: NodeListOf<Element>;
 
-        // Slight delay to ensure DOM sections are rendered
         const timeoutId = setTimeout(() => {
             observer = new IntersectionObserver(
                 (entries) => {
@@ -146,7 +144,7 @@ const Header: React.FC = () => {
                         }
                     });
                 },
-                { threshold: 0.4 } // Slight adjustment for easier triggering
+                { threshold: 0.3 }
             );
 
             sections = document.querySelectorAll('section[id]');
@@ -189,6 +187,9 @@ const Header: React.FC = () => {
     const navLinks = [
         { id: 'about', label: t.nav.about },
         { id: 'skills', label: t.nav.skills },
+        { id: 'projects', label: t.nav.projects },
+        { id: 'experience', label: t.nav.experience },
+        { id: 'services', label: t.nav.services },
         { id: 'contact', label: t.nav.contact },
     ];
 

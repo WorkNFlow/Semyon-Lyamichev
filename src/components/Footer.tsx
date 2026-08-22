@@ -15,17 +15,17 @@ const Footer: React.FC = () => {
     return (
         <footer
             style={{ scrollSnapAlign: 'end' }}
-            className="border-t border-border bg-background transition-colors duration-300"
+            className="border-t border-border bg-background/80 backdrop-blur-md transition-colors duration-300 relative z-20"
         >
-            <div className="max-w-6xl mx-auto px-6 py-10">
+            <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-12">
                 {/* Main content: legal info + documents */}
-                <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-8 mb-8">
+                <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-8 mb-10">
                     {/* Legal information */}
-                    <div className="space-y-1.5">
-                        <p className="text-sm font-medium text-foreground">
+                    <div className="space-y-2">
+                        <p className="text-sm font-semibold text-foreground">
                             {footerT.legalName}
                         </p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted-foreground font-mono">
                             {footerT.inn}
                         </p>
                         <p className="text-sm text-muted-foreground">
@@ -34,15 +34,15 @@ const Footer: React.FC = () => {
                     </div>
 
                     {/* Document links */}
-                    <div className="flex flex-col items-start md:items-end gap-2">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                    <div className="flex flex-col items-start md:items-end gap-2.5">
+                        <p className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                             {footerT.documents}
                         </p>
                         {documentLinks.map((link) => (
                             <Link
                                 key={link.to}
                                 to={link.to}
-                                className="text-sm text-muted-foreground hover:text-accent transition-colors duration-200"
+                                className="text-sm text-muted-foreground hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                             >
                                 {link.label}
                             </Link>
@@ -51,8 +51,8 @@ const Footer: React.FC = () => {
                 </div>
 
                 {/* Bottom bar: copyright + built with */}
-                <div className="border-t border-border pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-                    <p className="text-xs text-muted-foreground">
+                <div className="border-t border-border pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
                         {footerT.copyright}
                     </p>
                     <p className="text-xs text-muted-foreground">

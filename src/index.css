@@ -132,4 +132,428 @@ body {
   color: var(--foreground);
   font-family: var(--font-aktifo);
   transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* ============ Awwwards Design System Tokens & Animations ============ */
+
+/* Ambient background: floating teal orbs */
+.aw-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aw-bg::before,
+.aw-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.28;
+}
+
+.aw-bg::before {
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, var(--accent), transparent 70%);
+  top: -20vw;
+  left: -20vw;
+  animation: orb-drift 24s ease-in-out infinite;
+}
+
+.aw-bg::after {
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, #00ffdd, transparent 70%);
+  bottom: -25vw;
+  right: -15vw;
+  opacity: 0.12;
+  animation: orb-drift 30s ease-in-out infinite reverse;
+}
+
+:root:not(.dark) .aw-bg::before {
+  opacity: 0.14;
+}
+
+:root:not(.dark) .aw-bg::after {
+  opacity: 0.06;
+}
+
+@keyframes orb-drift {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(80px, 40px);
+  }
+}
+
+/* Scroll reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal[data-delay="1"] {
+  transition-delay: 0.08s;
+}
+
+.reveal[data-delay="2"] {
+  transition-delay: 0.16s;
+}
+
+.reveal[data-delay="3"] {
+  transition-delay: 0.24s;
+}
+
+.reveal[data-delay="4"] {
+  transition-delay: 0.32s;
+}
+
+.reveal[data-delay="5"] {
+  transition-delay: 0.4s;
+}
+
+/* Hero Typography Animation */
+.aw-title {
+  overflow: visible;
+}
+
+.aw-title .row {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  padding-right: 0.25em;
+  margin-right: -0.25em;
+}
+
+.aw-title .row span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: aw-title-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  padding-right: 0.15em;
+}
+
+.aw-title .row:nth-child(2) span {
+  animation-delay: 0.12s;
+}
+
+@keyframes aw-title-in {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Hero scroll hint */
+.aw-scroll-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+}
+
+.aw-scroll-hint::after {
+  content: "";
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--muted-foreground), transparent);
+  animation: aw-scroll-line 2s ease-in-out infinite;
+}
+
+@keyframes aw-scroll-line {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(0.6);
+    transform-origin: top;
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* Marquee Section */
+.aw-marquee {
+  padding: 50px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(40px, 7vw, 100px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.aw-marquee .dot {
+  width: 0.18em;
+  height: 0.18em;
+  background-color: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.aw-marquee .stroke {
+  -webkit-text-stroke: 1.5px var(--muted-foreground);
+  color: transparent;
+}
+
+@keyframes aw-marquee-x {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 48px);
+  flex-shrink: 0;
+  animation: aw-marquee-x 35s linear infinite;
+  padding-right: clamp(24px, 3.5vw, 48px);
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Magnetic Buttons */
+.mag-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+  will-change: transform;
+}
+
+.mag-btn.primary {
+  background: var(--accent);
+  color: #000000;
+}
+
+.mag-btn.primary:hover {
+  box-shadow: 0 0 35px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+
+.mag-btn.secondary {
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mag-btn.secondary:hover {
+  background: var(--card);
+  border-color: var(--accent);
+}
+
+.mag-btn svg {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mag-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Section Headings */
+.aw-section-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aw-section-num::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Projects List & Follower Preview Card */
+.aw-project {
+  display: grid;
+  grid-template-columns: 60px 1fr auto auto 44px;
+  gap: 24px;
+  padding: 36px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw-project::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw-project:hover::before {
+  transform: scaleY(1);
+}
+
+.aw-project:hover {
+  padding-left: 32px;
+  background: color-mix(in oklab, var(--card) 50%, transparent);
+}
+
+.aw-project:hover .aw-project-name {
+  color: var(--accent);
+}
+
+.aw-project-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--muted-foreground);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw-project:hover .aw-project-arrow {
+  background: var(--accent);
+  color: #000000;
+  border-color: var(--accent);
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  .aw-project {
+    grid-template-columns: 40px 1fr auto;
+    gap: 12px;
+    padding: 24px 8px;
+  }
+}
+
+.aw-preview-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 190px;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 500;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.aw-preview-card.on {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Service Card Spotlight Effect */
+.aw-service {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw-service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--accent) 18%, transparent), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.aw-service:hover::before {
+  opacity: 1;
+}
+
+.aw-service:hover {
+  border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  transform: translateY(-4px);
+}
+
+/* Accessibility: respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+  .aw-bg::before,
+  .aw-bg::after,
+  .marquee-track,
+  .aw-scroll-hint::after,
+  .aw-title .row span {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
