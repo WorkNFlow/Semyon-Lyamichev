@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
 import AwHero from './awwwards/AwHero';
 import AwMarquee from './awwwards/AwMarquee';
 import AwAbout from './awwwards/AwAbout';
@@ -9,6 +10,8 @@ import AwServices from './awwwards/AwServices';
 import AwContact from './awwwards/AwContact';
 
 const LandingPage: React.FC = () => {
+    const { language } = useLanguage();
+
     useEffect(() => {
         // Intersection observer for .reveal elements
         const observer = new IntersectionObserver(
@@ -27,7 +30,7 @@ const LandingPage: React.FC = () => {
         elements.forEach((el) => observer.observe(el));
 
         return () => observer.disconnect();
-    }, []);
+    }, [language]);
 
     return (
         <div className="relative min-h-screen bg-background text-foreground transition-colors duration-300">
