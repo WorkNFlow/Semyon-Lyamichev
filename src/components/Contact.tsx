@@ -15,7 +15,7 @@ const Contact: React.FC = () => {
         {
             label: contactT.instagram,
             href: language === 'ru'
-                ? "https://www.instagram.com/semyon.webdev?igsh=MTFkbm0yeWNiZzJlNw%3D%3D&utm_source=qr"
+                ? "https://www.instagram.com/semyon.dev/"
                 : "https://www.instagram.com/semyon_webdev?igsh=dDYxb3NoZGN4bnYw&utm_source=qr"
         },
         { label: contactT.linkedin, href: "https://www.linkedin.com/in/semyon-lyamichev" },

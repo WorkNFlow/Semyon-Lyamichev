@@ -404,7 +404,7 @@ export const translations: { ru: TranslationStructure; en: TranslationStructure 
                     { label: "Telegram", value: "@semyon_lyamichev", href: "https://t.me/WorkNFlow" },
                     { label: "Email", value: "semyonlyam.business@gmail.com", href: "mailto:semyonlyam.business@gmail.com" },
                     { label: "LinkedIn", value: "semyon-lyamichev", href: "https://www.linkedin.com/in/semyon-lyamichev" },
-                    { label: "Instagram", value: "@semyon.webdev", href: "https://www.instagram.com/semyon.webdev?igsh=MTFkbm0yeWNiZzJlNw%3D%3D&utm_source=qr" },
+                    { label: "Instagram", value: "@semyon.dev", href: "https://www.instagram.com/semyon.dev/" },
                 ],
             },
         },
