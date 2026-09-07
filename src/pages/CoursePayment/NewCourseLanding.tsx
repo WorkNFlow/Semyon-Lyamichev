@@ -58,6 +58,13 @@ export const NewCourseLanding: React.FC = () => {
     );
   };
 
+  const handleProblemMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
   const telegramCourseUrl = "https://t.me/semyon_webdev_bot?start=web-ai-course";
 
   const contactLinks = [
@@ -173,7 +180,11 @@ export const NewCourseLanding: React.FC = () => {
 
             <div className="course-problem-grid">
               {t.problem.cards.map((card, idx) => (
-                <div key={idx} className="course-problem-cell">
+                <div
+                  key={idx}
+                  className="course-problem-cell"
+                  onMouseMove={handleProblemMouseMove}
+                >
                   <div className="course-problem-num">{card.num}</div>
                   <h3 className="course-h3">{card.title}</h3>
                   <p>{card.description}</p>
@@ -306,7 +317,10 @@ export const NewCourseLanding: React.FC = () => {
                       className="course-prog-header"
                       aria-expanded={isOpen}
                     >
-                      <div className="course-prog-num">{mod.num}</div>
+                      <div className="course-prog-num">
+                        <span className="hidden sm:inline">{mod.num}</span>
+                        <span className="sm:hidden">{`0${idx + 1}`}</span>
+                      </div>
                       <div className="course-prog-title">{mod.title}</div>
                       <div className="course-prog-indicator">
                         <span>{isOpen ? t.program.collapseHint : t.program.expandHint}</span>

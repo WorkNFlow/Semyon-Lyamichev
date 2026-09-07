@@ -80,8 +80,15 @@
 }
 
 @keyframes course-orb-drift {
-  0%, 100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-46%, 6vh); }
+
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-46%, 6vh);
+  }
 }
 
 /* ── Layout Wrap ─────────────────────────────────────────── */
@@ -165,6 +172,7 @@
   .course-sec-head {
     grid-template-columns: 1fr;
   }
+
   .course-sec-head .course-lede {
     justify-self: start;
   }
@@ -172,7 +180,9 @@
 
 /* ── HERO ────────────────────────────────────────────────── */
 .course-hero {
-  min-height: calc(100dvh - 80px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -185,7 +195,6 @@
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
   font-family: var(--course-mono);
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -232,7 +241,9 @@
 }
 
 @keyframes course-caret-blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 .course-typewriter-line {
@@ -355,8 +366,17 @@
 }
 
 @keyframes course-scroll-line {
-  0%, 100% { transform: scaleY(0.4); opacity: 0.3; }
-  50% { transform: scaleY(1); opacity: 1; }
+
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
 }
 
 /* ── 01 PROBLEM CARDS ────────────────────────────────────── */
@@ -377,17 +397,40 @@
 }
 
 .course-problem-cell {
+  position: relative;
+  overflow: hidden;
   background: var(--course-bg);
   padding: clamp(28px, 3.5vw, 48px);
   display: flex;
   flex-direction: column;
   gap: 20px;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, border-color 0.3s;
   min-height: 300px;
+}
+
+.course-problem-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--course-accent) 18%, transparent),
+      transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.course-problem-cell:hover::before {
+  opacity: 1;
 }
 
 .course-problem-cell:hover {
   background: var(--course-bg-2);
+}
+
+.course-problem-cell>* {
+  position: relative;
+  z-index: 1;
 }
 
 .course-problem-num {
@@ -559,8 +602,13 @@
 }
 
 @keyframes course-marquee-anim {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* ── 03 PROGRAM ACCORDION ────────────────────────────────── */
@@ -617,8 +665,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 20px 6px;
+    gap: 14px;
+    padding: 18px 12px 18px 20px;
+  }
+}
+
+#pricing {
+  scroll-snap-align: start;
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 768px) {
+  #pricing {
+    scroll-margin-top: 64px;
   }
 }
 
@@ -667,6 +726,7 @@
     padding: 7px;
     border-radius: 50%;
   }
+
   .course-prog-indicator span {
     display: none;
   }
@@ -883,7 +943,12 @@
 }
 
 @keyframes course-ping {
-  75%, 100% { transform: scale(2.2); opacity: 0; }
+
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
 }
 
 .course-status-divider {
@@ -898,6 +963,7 @@
     gap: 8px;
     padding: 16px 20px;
   }
+
   .course-status-divider {
     display: none;
   }
@@ -908,6 +974,7 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
