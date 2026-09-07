@@ -10,6 +10,7 @@ const LandingPage = lazy(() => import('./components/LandingPage'));
 const WebsiteCreation = lazy(() => import('./pages/WebsiteCreation'));
 const AIPrompts = lazy(() => import('./pages/AIPrompts'));
 const CoursePayment = lazy(() => import('./pages/CoursePayment/CoursePayment'));
+const CourseLandingOld = lazy(() => import('./pages/CoursePayment/CourseLanding'));
 const SuccessPayment = lazy(() => import('./pages/CoursePayment/Success'));
 const FailPayment = lazy(() => import('./pages/CoursePayment/Fail'));
 const TelegramSuccess = lazy(() => import('./pages/TelegramPayment/Success'));
@@ -36,6 +37,8 @@ function App() {
                 <Route path="/website-creation" element={<WebsiteCreation />} />
                 <Route path="/ai-prompts" element={<AIPrompts />} />
                 <Route path="/course" element={<CoursePayment />} />
+                <Route path="/course/old" element={<CourseLandingOld />} />
+                <Route path="/course-old" element={<CourseLandingOld />} />
                 <Route path="/course/success" element={<SuccessPayment />} />
                 <Route path="/course/fail" element={<FailPayment />} />
                 <Route path="/telegram/success" element={<TelegramSuccess />} />

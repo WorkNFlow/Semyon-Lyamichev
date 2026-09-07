@@ -1,8 +1,8 @@
 import React from 'react';
-import CourseLanding from './CourseLanding';
+import NewCourseLanding from './NewCourseLanding';
 
 const CoursePayment: React.FC = () => {
-    return <CourseLanding />;
+    return <NewCourseLanding />;
 };
 
 export default CoursePayment;

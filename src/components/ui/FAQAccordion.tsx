@@ -29,21 +29,27 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
   };
 
   return (
-    <div className={`w-full max-w-4xl mx-auto py-16 px-4 ${className}`}>
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-12"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-          {title}
-        </h2>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          {subtitle}
-        </p>
-      </motion.div>
+    <div className={`w-full max-w-4xl mx-auto ${className || "py-16 px-4"}`}>
+      {(title || subtitle) && (
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
+        >
+          {title && (
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+              {title}
+            </h2>
+          )}
+          {subtitle && (
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              {subtitle}
+            </p>
+          )}
+        </motion.div>
+      )}
 
       <div className="space-y-3 max-w-3xl mx-auto">
         {items.map((item, index) => (
