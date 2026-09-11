@@ -170,7 +170,7 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
           after: 'Атомарные промпты, контекстные правила (Rules) и авто-исправление с ИИ',
         },
         {
-          before: 'Случайные попытки сшить код и неуверенность в безопасности',
+          before: 'Случайные попытки собрать код и неуверенность в безопасности',
           after: 'Четкие чеклисты: Security Review, проверка зависимостей и архитектуры',
         },
         {
@@ -181,8 +181,8 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
     },
     program: {
       label: 'Программа',
-      title: '4 модуля, от нуля до деплоя.',
-      lede: 'Каждый урок — до 10 минут, без воды. Проходишь в своём темпе, всё в закрытом Telegram-канале с постоянными обновлениями.',
+      title: '4 модуля, с нуля до деплоя.',
+      lede: 'Каждый урок — до 10 минут, без воды. Проходишь в своём темпе, всё на отдельном сайте с постоянными обновлениями материалов.',
       expandHint: 'Смотреть модули',
       collapseHint: 'Свернуть',
       modules: [
@@ -252,7 +252,7 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         {
           num: '01',
           title: 'Собственный сайт за недели',
-          description: 'Не годы обучения. Ты запустишь рабочий сайт, а не бесконечный туториал.',
+          description: 'Не годы обучения. Ты запустишь рабочий сайт, а не просто получишь знания.',
         },
         {
           num: '02',
@@ -278,12 +278,12 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
       tag: 'Полный курс',
       name: 'Web · AI · Launch',
       sub: 'Бессрочный доступ',
-      amount: '14 900',
-      oldPrice: '29 900',
+      amount: '2500',
+      oldPrice: '4900',
       currency: '₽',
       includes: [
         'Все 4 модуля курса от нуля до деплоя',
-        'Доступ к закрытому Telegram-каналу с видеоуроками',
+        'Доступ к закрытой обучающей платформе с видеоуроками',
         'Готовые инструменты, Rules и промпты для работы с ИИ',
         'Регулярные обновления материалов и базы знаний',
         '14 дней на возврат средств — без вопросов',
@@ -294,11 +294,11 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
     faq: {
       label: 'FAQ',
       title: 'Частые вопросы',
-      lede: 'Если после чтения что-то останется неясным — просто напиши в Telegram, отвечу лично.',
+      lede: 'Если после чтения что-то останется неясным — просто напиши мне, отвечу лично.',
       items: [
         {
           q: 'Как проходит обучение?',
-          a: 'После оплаты ты получаешь доступ к закрытому Telegram-каналу — это твой личный центр обучения. Внутри: пошаговые видеоуроки, готовые инструменты для работы с ИИ, которые я постоянно обновляю, и живое сообщество. Всё собрано в одном месте — заходишь и сразу работаешь.',
+          a: 'После оплаты ты получаешь доступ к обучающей платформе — это твой личный центр обучения. Внутри: пошаговые видеоуроки, готовые инструменты для работы с ИИ, которые я постоянно обновляю. Всё собрано в одном месте — заходишь и сразу работаешь.',
         },
         {
           q: 'Нужен ли опыт в программировании?',
@@ -314,11 +314,11 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         },
         {
           q: 'Какие инструменты понадобятся?',
-          a: 'Cursor (редактор кода с ИИ), Node.js, Git и аккаунты на GitHub и Vercel. Всё бесплатно или с бесплатным планом. Я покажу как установить каждый инструмент в начале курса.',
+          a: 'Cursor (или любой другой редактор кода с ИИ), Node.js, Git и аккаунты на GitHub и Vercel. Всё бесплатно или с бесплатным планом. Я покажу как установить каждый инструмент в начале соответстующего урока.',
         },
         {
           q: 'Материалы обновляются?',
-          a: 'Да. Инструменты для работы с ИИ меняются быстро — я регулярно обновляю материалы канала, чтобы они всегда оставались актуальными. Все обновления включены в стоимость.',
+          a: 'Да. Инструменты для работы с ИИ меняются быстро — я регулярно обновляю материалы курса, чтобы они всегда оставались актуальными. Все обновления включены в стоимость.',
         },
         {
           q: 'Как долго будет доступ к материалам?',
@@ -326,7 +326,7 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         },
         {
           q: 'Можно ли вернуть деньги?',
-          a: 'Да. Если в течение 14 дней после покупки курс тебе не подойдёт — верну деньги без вопросов. Просто напиши на semyonlyam.business@gmail.com.',
+          a: 'Да. Если в течение 14 дней после покупки курс тебе не подойдёт — верну деньги без вопросов. Просто напиши мне лично.',
         },
       ],
     },
@@ -410,7 +410,7 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
     program: {
       label: 'Program',
       title: '4 modules, zero to deploy.',
-      lede: 'Each lesson is under 10 minutes, no fluff. Your own pace, everything in a private Telegram channel with ongoing updates.',
+      lede: 'Each lesson is under 10 minutes, no fluff. Your own pace, everything on a dedicated website with continuous updates to materials.',
       expandHint: 'View lessons',
       collapseHint: 'Collapse',
       modules: [
@@ -480,7 +480,7 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         {
           num: '01',
           title: 'Your own site in weeks',
-          description: 'Not years of tutorials. You ship a real site, not an endless roadmap.',
+          description: 'Not years of tutorials. You ship a real site, not just gain theory.',
         },
         {
           num: '02',
@@ -506,12 +506,12 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
       tag: 'Full course',
       name: 'Web · AI · Launch',
       sub: 'Lifetime access',
-      amount: '14 900',
-      oldPrice: '29 900',
+      amount: '2500',
+      oldPrice: '4900',
       currency: '₽',
       includes: [
         'All 4 course modules from foundations to launch',
-        'Private Telegram channel access with video lessons',
+        'Access to a private learning platform with video lessons',
         'Battle-tested AI prompts, Rules, and tooling blueprints',
         'Continuous material updates & expanding knowledge base',
         '14-day 100% money-back guarantee — no questions asked',
@@ -522,11 +522,11 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
     faq: {
       label: 'FAQ',
       title: 'Frequently asked',
-      lede: 'If anything is unclear after reading — just message me on Telegram, I reply personally.',
+      lede: 'If anything is unclear after reading — just message me, I reply personally.',
       items: [
         {
           q: 'How does the course work?',
-          a: "After payment you get access to a private Telegram channel — your personal learning hub. Inside: step-by-step video lessons, ready-to-use AI tools that I keep updated, and a live community. It's all in one place — you sign in and start working right away.",
+          a: "After payment you get access to the learning platform — your personal learning hub. Inside: step-by-step video lessons, ready-to-use AI tools that I keep updated. It's all in one place — you sign in and start working right away.",
         },
         {
           q: 'Do I need programming experience?',
@@ -542,11 +542,11 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         },
         {
           q: 'What tools do I need?',
-          a: 'Cursor (AI code editor), Node.js, Git, and accounts on GitHub and Vercel. All free or free-tier. I show how to install each tool at the start.',
+          a: 'Cursor (or any other AI code editor), Node.js, Git, and accounts on GitHub and Vercel. All free or free-tier. I show how to install each tool at the start of the respective lesson.',
         },
         {
           q: 'Are materials updated?',
-          a: 'Yes. AI tools change fast — I keep the channel materials updated so they stay current. All updates are included in the price.',
+          a: 'Yes. AI tools change fast — I keep the course materials updated so they stay current. All updates are included in the price.',
         },
         {
           q: 'How long is access?',
@@ -554,7 +554,7 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         },
         {
           q: 'Can I get a refund?',
-          a: 'Yes. If the course is not a fit within 14 days of purchase — full refund, no questions. Just email semyonlyam.business@gmail.com.',
+          a: 'Yes. If the course is not a fit within 14 days of purchase — full refund, no questions. Just message me directly.',
         },
       ],
     },

@@ -9,12 +9,11 @@ import { LanguageProvider } from './contexts/LanguageContext';
 const LandingPage = lazy(() => import('./components/LandingPage'));
 const WebsiteCreation = lazy(() => import('./pages/WebsiteCreation'));
 const AIPrompts = lazy(() => import('./pages/AIPrompts'));
-const CoursePayment = lazy(() => import('./pages/CoursePayment/CoursePayment'));
-const CourseLandingOld = lazy(() => import('./pages/CoursePayment/CourseLanding'));
-const SuccessPayment = lazy(() => import('./pages/CoursePayment/Success'));
-const FailPayment = lazy(() => import('./pages/CoursePayment/Fail'));
-const TelegramSuccess = lazy(() => import('./pages/TelegramPayment/Success'));
-const TelegramFail = lazy(() => import('./pages/TelegramPayment/Fail'));
+const CoursePayment = lazy(() => import('./pages/CoursePayment'));
+const SuccessPayment = lazy(() => import('./pages/CoursePayment').then(m => ({ default: m.SuccessPayment })));
+const FailPayment = lazy(() => import('./pages/CoursePayment').then(m => ({ default: m.FailPayment })));
+const TelegramSuccess = lazy(() => import('./pages/TelegramPayment').then(m => ({ default: m.TelegramSuccess })));
+const TelegramFail = lazy(() => import('./pages/TelegramPayment').then(m => ({ default: m.TelegramFail })));
 const LegalPage = lazy(() => import('./routes/legal'));
 
 // Loading component
@@ -37,8 +36,6 @@ function App() {
                 <Route path="/website-creation" element={<WebsiteCreation />} />
                 <Route path="/ai-prompts" element={<AIPrompts />} />
                 <Route path="/course" element={<CoursePayment />} />
-                <Route path="/course/old" element={<CourseLandingOld />} />
-                <Route path="/course-old" element={<CourseLandingOld />} />
                 <Route path="/course/success" element={<SuccessPayment />} />
                 <Route path="/course/fail" element={<FailPayment />} />
                 <Route path="/telegram/success" element={<TelegramSuccess />} />

@@ -1,0 +1,37 @@
+export const common = {
+        nav: {
+            about: "About",
+            skills: "Stack",
+            projects: "Projects",
+            experience: "Experience",
+            services: "Services",
+            contact: "Contact",
+            languageLabel: "Language",
+            websiteCreation: "Website Creation",
+            aiPrompts: "AI Prompt Templates",
+            themeLabel: "Theme",
+            themeLight: "Light",
+            themeDark: "Dark"
+        },
+        contact: {
+            title: "Get in Touch",
+            subtitle: "Open for exciting projects and collaboration",
+            telegram: "Telegram",
+            instagram: "Instagram",
+            linkedin: "LinkedIn",
+            email: "Email",
+            responseTime: "Usually respond within 24 hours",
+            timezone: "Timezone: GMT+2 (Kaliningrad)",
+        },
+        footer: {
+            builtWith: "Built with React, Tailwind CSS, and AI",
+            legalName: "Self-employed Lyamichev Semyon Yakovlevich",
+            inn: "TIN: 421719475841",
+            city: "Kaliningrad, Russia",
+            documents: "Documents",
+            userAgreement: "User Agreement",
+            deliveryAndReturns: "Delivery & Returns",
+            privacyPolicy: "Privacy Policy",
+            copyright: `© ${new Date().getFullYear()} Lyamichev S.Y. All rights reserved.`,
+        },
+};

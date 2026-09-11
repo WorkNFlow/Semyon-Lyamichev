@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useMemo } from "react"
 import { motion, type Variants } from "framer-motion"
 
 import { cn } from "@/lib/utils"
@@ -51,10 +51,10 @@ const Typewriter = ({
   const [isDeleting, setIsDeleting] = useState(false)
   const [currentTextIndex, setCurrentTextIndex] = useState(0)
 
-  const texts = Array.isArray(text) ? text : [text]
+  const texts = useMemo(() => (Array.isArray(text) ? text : [text]), [text])
 
   useEffect(() => {
-    let timeout: any
+    let timeout: ReturnType<typeof setTimeout> | undefined
 
     const currentText = texts[currentTextIndex]
 
@@ -94,7 +94,9 @@ const Typewriter = ({
       startTyping()
     }
 
-    return () => clearTimeout(timeout)
+    return () => {
+      if (timeout) clearTimeout(timeout)
+    }
   }, [
     currentIndex,
     displayText,
@@ -105,6 +107,7 @@ const Typewriter = ({
     texts,
     currentTextIndex,
     loop,
+    initialDelay,
   ])
 
   return (

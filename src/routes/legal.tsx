@@ -10,23 +10,31 @@ const LegalPage: React.FC = () => {
     const { slug } = useParams<{ slug: string }>();
     const navigate = useNavigate();
     const { language } = useLanguage();
-    const [content, setContent] = useState<string>('');
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(false);
+    const [fetchState, setFetchState] = useState<{
+        loadedKey: string;
+        content: string;
+        loading: boolean;
+        error: boolean;
+    }>({
+        loadedKey: '',
+        content: '',
+        loading: false,
+        error: false,
+    });
 
     useEffect(() => {
         window.scrollTo(0, 0);
     }, [slug]);
 
+    const isValidSlug = Boolean(slug && VALID_SLUGS.includes(slug as LegalSlug));
+    const currentKey = `${language}:${slug}`;
+
     useEffect(() => {
-        if (!slug || !VALID_SLUGS.includes(slug as LegalSlug)) {
-            setError(true);
-            setLoading(false);
+        if (!isValidSlug || !slug) {
             return;
         }
 
-        setLoading(true);
-        setError(false);
+        let isMounted = true;
 
         fetch(`/legal/${language}/${slug}.md`)
             .then((res) => {
@@ -34,14 +42,34 @@ const LegalPage: React.FC = () => {
                 return res.text();
             })
             .then((text) => {
-                setContent(text);
-                setLoading(false);
+                if (isMounted) {
+                    setFetchState({
+                        loadedKey: currentKey,
+                        content: text,
+                        loading: false,
+                        error: false,
+                    });
+                }
             })
             .catch(() => {
-                setError(true);
-                setLoading(false);
+                if (isMounted) {
+                    setFetchState({
+                        loadedKey: currentKey,
+                        content: '',
+                        loading: false,
+                        error: true,
+                    });
+                }
             });
-    }, [slug, language]);
+
+        return () => {
+            isMounted = false;
+        };
+    }, [slug, language, isValidSlug, currentKey]);
+
+    const isPageError = !isValidSlug || (fetchState.loadedKey === currentKey && fetchState.error);
+    const isPageLoading = isValidSlug && fetchState.loadedKey !== currentKey;
+    const content = fetchState.content;
 
     const handleBack = () => {
         if (window.history.length > 1) {
@@ -80,13 +108,13 @@ const LegalPage: React.FC = () => {
 
             {/* Content */}
             <div className="max-w-4xl mx-auto px-6 pb-20">
-                {loading && (
+                {isPageLoading && (
                     <div className="flex items-center justify-center py-20">
                         <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
                     </div>
                 )}
 
-                {error && (
+                {isPageError && (
                     <div className="text-center py-20">
                         <p className="text-muted-foreground text-lg">
                             {language === 'ru' ? 'Документ не найден' : 'Document not found'}
@@ -100,7 +128,7 @@ const LegalPage: React.FC = () => {
                     </div>
                 )}
 
-                {!loading && !error && (
+                {!isPageLoading && !isPageError && (
                     <article className="prose prose-neutral dark:prose-invert max-w-none
                         prose-headings:font-aktifo prose-headings:text-foreground
                         prose-h1:text-3xl prose-h1:md:text-4xl prose-h1:font-bold prose-h1:mb-8 prose-h1:text-accent

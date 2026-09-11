@@ -52,7 +52,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 }
 
-async function handleSitePayment(body: any, res: VercelResponse) {
+async function handleSitePayment(body: Record<string, unknown>, res: VercelResponse) {
     const {
         OutSum,
         InvId,

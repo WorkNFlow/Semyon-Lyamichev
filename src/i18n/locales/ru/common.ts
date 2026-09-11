@@ -1,0 +1,37 @@
+export const common = {
+        nav: {
+            about: "Обо мне",
+            skills: "Стек",
+            projects: "Проекты",
+            experience: "Опыт",
+            services: "Услуги",
+            contact: "Контакты",
+            languageLabel: "Язык",
+            websiteCreation: "Создание сайтов",
+            aiPrompts: "AI Промпты",
+            themeLabel: "Тема",
+            themeLight: "Светлая",
+            themeDark: "Тёмная"
+        },
+        contact: {
+            title: "Связаться со мной",
+            subtitle: "Открыт для интересных проектов и сотрудничества",
+            telegram: "Telegram",
+            instagram: "Instagram",
+            linkedin: "LinkedIn",
+            email: "Email",
+            responseTime: "Обычно отвечаю в течение 24 часов",
+            timezone: "Временная зона: GMT+2 (Калининград)",
+        },
+        footer: {
+            builtWith: "Сделано с использованием React, Tailwind CSS и AI",
+            legalName: "Самозанятый Лямичев Семён Яковлевич",
+            inn: "ИНН: 421719475841",
+            city: "г. Калининград",
+            documents: "Документы",
+            userAgreement: "Пользовательское соглашение",
+            deliveryAndReturns: "Доставка и возврат",
+            privacyPolicy: "Политика обработки персональных данных",
+            copyright: `© ${new Date().getFullYear()} Лямичев С.Я. Все права защищены.`,
+        },
+};
