@@ -124,6 +124,7 @@ export const NewCourseLanding: React.FC = () => {
             <br />
             <span className="course-typewriter-line text-accent">
               <Typewriter
+                key={language}
                 text={t.hero.typewriterList}
                 speed={70}
                 deleteSpeed={35}
@@ -413,10 +414,10 @@ export const NewCourseLanding: React.FC = () => {
               <p className="text-xl sm:text-2xl md:text-3xl font-light mb-3 flex flex-wrap items-baseline gap-x-2" style={{ color: 'var(--course-muted)' }}>
                 <span>
                   {language === "ru"
-                    ? "Этот курс для тебя, если ты"
+                    ? "Web AI для тебя, если ты"
                     : "This course is for you if you are"}
                 </span>
-                <span className="inline-flex overflow-hidden align-baseline">
+                <span className="inline-flex align-baseline">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={activePersonaIdx}
@@ -432,21 +433,22 @@ export const NewCourseLanding: React.FC = () => {
                 </span>
               </p>
 
-              {/* Sub-phrase: slides in from below as word changes */}
-              <div className="min-h-[2.8rem] sm:min-h-[2rem] flex items-center overflow-hidden mt-3">
+              {/* Sub-phrase: fades in from below as word changes */}
+              <div className="min-h-[2.8rem] sm:min-h-[2rem] flex items-center mt-3">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={activePersonaIdx}
-                    initial={{ y: 16, opacity: 0 }}
+                    initial={{ y: 12, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -16, opacity: 0 }}
+                    exit={{ y: -12, opacity: 0 }}
                     transition={{
-                      duration: 0.28,
+                      duration: 0.32,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="text-base sm:text-xl text-foreground/85 font-normal leading-relaxed"
+                    className="text-base sm:text-xl text-foreground/85 font-normal leading-relaxed flex items-center gap-2"
                   >
-                    → {t.whom.personas[activePersonaIdx]?.desc}
+                    <span className="text-accent font-bold shrink-0">✓</span>
+                    {t.whom.personas[activePersonaIdx]?.desc}
                   </motion.p>
                 </AnimatePresence>
               </div>

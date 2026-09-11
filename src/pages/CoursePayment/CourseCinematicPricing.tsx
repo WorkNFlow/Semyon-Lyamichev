@@ -40,11 +40,14 @@ export const CourseCinematicPricing: React.FC = () => {
   useEffect(() => {
     const calculateTime = () => {
       const now = new Date();
-      // Target is 7 days from start of today at 00:00:00
+      // Offset depends on the current day of the week:
+      // Mon(1)→+8, Tue(2)→+7, Wed(3)→+6, Thu(4)→+5, Fri(5)→+4, Sat(6)→+3, Sun(0)→+2
+      const dayOffsets: Record<number, number> = { 1: 8, 2: 7, 3: 6, 4: 5, 5: 4, 6: 3, 0: 2 };
+      const daysToAdd = dayOffsets[now.getDay()];
       const target = new Date(
         now.getFullYear(),
         now.getMonth(),
-        now.getDate() + 7,
+        now.getDate() + daysToAdd,
         0,
         0,
         0,
