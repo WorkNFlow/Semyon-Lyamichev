@@ -121,7 +121,7 @@ export const CourseCinematicPricing: React.FC = () => {
         "Быстрый запуск и тест гипотез",
         "Экономия на создании команды",
         "Системный подход к AI-разработке",
-        "Реальный продукт в портфолио",
+        "Практические знания уже сейчас",
         "Мышление на шаг впереди рынка",
       ]
       : [
@@ -130,7 +130,7 @@ export const CourseCinematicPricing: React.FC = () => {
         "Rapid Launch & Validation",
         "Saving on Team Budgets",
         "Systemic AI-Powered Approach",
-        "Real Product in Portfolio",
+        "Practical Knowledge Right Now",
         "Thinking One Step Ahead",
       ];
 

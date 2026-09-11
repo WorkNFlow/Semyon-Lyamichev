@@ -356,21 +356,28 @@ export const NewCourseLanding: React.FC = () => {
 
                               {/* Lesson checklist */}
                               <div className="course-prog-lessons">
-                                {mod.lessons.map((lesson, lIdx) => (
-                                  <div key={lIdx} className="course-prog-lesson-item">
-                                    <span className="course-prog-lesson-dot" />
-                                    <span>{lesson}</span>
-                                  </div>
-                                ))}
-                              </div>
-
-                              {/* Stack tags */}
-                              <div className="course-prog-tags">
-                                {mod.tags.map((tag, tIdx) => (
-                                  <span key={tIdx} className="course-prog-tag">
-                                    {tag}
-                                  </span>
-                                ))}
+                                {mod.lessons.map((lesson, lIdx) => {
+                                  const colonIdx = lesson.indexOf(":");
+                                  if (colonIdx !== -1) {
+                                    const prefix = lesson.slice(0, colonIdx);
+                                    const rest = lesson.slice(colonIdx);
+                                    return (
+                                      <div key={lIdx} className="course-prog-lesson-item">
+                                        <span className="course-prog-lesson-dot" />
+                                        <span>
+                                          <strong className="font-semibold text-foreground">{prefix}</strong>
+                                          {rest}
+                                        </span>
+                                      </div>
+                                    );
+                                  }
+                                  return (
+                                    <div key={lIdx} className="course-prog-lesson-item">
+                                      <span className="course-prog-lesson-dot" />
+                                      <span>{lesson}</span>
+                                    </div>
+                                  );
+                                })}
                               </div>
                             </div>
                           </div>
