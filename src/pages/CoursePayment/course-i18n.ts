@@ -278,7 +278,7 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
       tag: 'Полный курс',
       name: 'Курс Web AI',
       sub: 'Бессрочный доступ',
-      amount: '2500',
+      amount: '2900',
       oldPrice: '4900',
       currency: '₽',
       includes: [
@@ -506,7 +506,7 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
       tag: 'Full course',
       name: 'Web AI Course',
       sub: 'Lifetime access',
-      amount: '2500',
+      amount: '2900',
       oldPrice: '4900',
       currency: '₽',
       includes: [
