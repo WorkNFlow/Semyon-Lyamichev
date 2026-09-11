@@ -116,23 +116,23 @@ export const CourseCinematicPricing: React.FC = () => {
   const marqueePhrases =
     language === "ru"
       ? [
-          "Работа с новейшими технологиями",
-          "Полная независимость от разработчиков",
-          "Быстрый запуск и тест гипотез",
-          "Экономия на создании команды",
-          "Системный подход к AI-разработке",
-          "Реальный продукт в портфолио",
-          "Мышление на шаг впереди рынка",
-        ]
+        "Работа с новейшими технологиями",
+        "Полная независимость от разработчиков",
+        "Быстрый запуск и тест гипотез",
+        "Экономия на создании команды",
+        "Системный подход к AI-разработке",
+        "Реальный продукт в портфолио",
+        "Мышление на шаг впереди рынка",
+      ]
       : [
-          "Working with Cutting-Edge Tech",
-          "Independence from Developers",
-          "Rapid Launch & Validation",
-          "Saving on Team Budgets",
-          "Systemic AI-Powered Approach",
-          "Real Product in Portfolio",
-          "Thinking One Step Ahead",
-        ];
+        "Working with Cutting-Edge Tech",
+        "Independence from Developers",
+        "Rapid Launch & Validation",
+        "Saving on Team Budgets",
+        "Systemic AI-Powered Approach",
+        "Real Product in Portfolio",
+        "Thinking One Step Ahead",
+      ];
 
   const whopOauthUrl = `/api/auth/whop-login`;
   const ctaUrl =
@@ -158,10 +158,11 @@ export const CourseCinematicPricing: React.FC = () => {
       {/* Giant background typography (hidden on mobile to prevent cut-off awkwardness) */}
       <div
         ref={giantTextRef}
-        className="hidden md:block absolute -bottom-[4vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-0 pointer-events-none select-none font-black tracking-tighter"
+        className="hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap z-0 pointer-events-none select-none font-black tracking-tighter"
         style={{
           fontSize: "25vw",
-          lineHeight: 0.75,
+          lineHeight: 0.95,
+          paddingTop: "0.15em",
           color: "transparent",
           WebkitTextStroke:
             "1px color-mix(in srgb, var(--foreground) 6%, transparent)",
@@ -191,7 +192,7 @@ export const CourseCinematicPricing: React.FC = () => {
         <div className="w-full p-1.5 sm:p-3 rounded-[24px] sm:rounded-[32px] bg-black/5 dark:bg-white/5 border border-border/60 backdrop-blur-xl shadow-2xl transition-all duration-700">
           {/* Inner Enclosure */}
           <div className="p-4 sm:p-8 md:p-12 rounded-[18px] sm:rounded-[24px] bg-card border border-border">
-            
+
             {/* Desktop Layout (lg and above): Editorial Left Column + Elevated Right Card */}
             <div className="hidden lg:flex gap-14 justify-between items-stretch">
               {/* Left Column: Editorial Headline, Lede, and Benefits List */}
