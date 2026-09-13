@@ -99,7 +99,7 @@ export const NewCourseLanding: React.FC = () => {
   );
 
   return (
-    <div className="course-page-new">
+    <div className="course-page-new notranslate" translate="no">
       {/* Ambient background glow orb */}
       <div className="course-orb" aria-hidden="true" />
 
@@ -477,7 +477,7 @@ export const NewCourseLanding: React.FC = () => {
         {/* ══════════════════════════════════════════════════════
             06 · FAQ SECTION (Preserved Smooth Component + New Aesthetics)
             ══════════════════════════════════════════════════════ */}
-        <section id="faq" className="course-section">
+        <section id="faq" className="course-section" key={language}>
           <div className="course-wrap">
             <div className="course-sec-head">
               <div>
@@ -493,6 +493,7 @@ export const NewCourseLanding: React.FC = () => {
             {/* Using the Framer Motion FAQAccordion component as requested */}
             <div className="max-w-4xl mx-auto w-full">
               <FAQAccordion
+                key={language}
                 title=""
                 subtitle=""
                 className="py-0 px-0 max-w-full"
