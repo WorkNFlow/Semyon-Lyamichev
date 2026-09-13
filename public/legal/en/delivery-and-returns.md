@@ -1,50 +1,52 @@
-# Access Delivery and Refund Policy
+# Terms of Access Provision and Refund Policy
 
-## 1. Delivery of Goods
+## 1. Procedure for Granting Access to Materials
 
-**1.1.** For the purposes of this Policy, "Goods" refers to digital products and materials in electronic form, as well as access to internet services and subscriptions thereto.
+**1.1.** The subject of these rules is the provision of access to digital educational materials for the Buyer — modular video lessons, skills database, prompts, MCP guides, and other materials hosted on the Notion platform (hereinafter — "Materials"), as well as access to the accompanying Telegram group used as a technical means for granting access and communication channel (hereinafter collectively — "Access").
 
-**1.2.** Access to the Goods is granted to the Buyer exclusively after full payment of the order has been confirmed.
+**1.2.** Access is granted to the Buyer exclusively after full payment for the order has been completed.
 
-**1.3.** The method and timeframe for granting access are specified individually for each product in its description on the Website. In most cases, access is granted automatically within a few minutes of payment confirmation and delivered to the email address provided by the Buyer at checkout.
+**1.3.** Access is granted automatically, typically within a few minutes after payment confirmation, by sending a personal one-time invitation link to the Telegram group to the contact specified by the Buyer when placing the order.
 
-**1.4.** If access to a product is limited to a specific period (subscription, time-limited course access, etc.), the duration is stated in the product description on the Website.
+**1.4.** If access to the Materials is limited to a specific period (in case subscription or temporary tiers are introduced), the validity period is specified in the description of the corresponding tier on the Website.
 
-**1.5.** If the Buyer has not received access within 24 hours of payment, please contact support at **semyon.lyam@gmail.com** or by phone: **+7 911 482-43-36**.
+**1.5.** If the Buyer has not received access within 24 hours after payment, it is necessary to contact customer support: e-mail **semyon.lyam@gmail.com** or phone **+7 911 482-43-36**.
 
 ---
 
-## 2. Cancellations and Refunds
+## 2. Contract Cancellation and Refunds
 
-**2.1.** In accordance with Clause 4, Article 26.1 of the RF Law "On Consumer Rights Protection" and Clause 41 of RF Government Decree No. 2463 of 31.12.2020, **digital Goods of proper quality are non-refundable** once access has been granted, as such Goods have individually defined properties and can only be used by the purchasing Buyer.
+**2.1.** In accordance with Article 32 of the RF Law of 07.02.1992 No. 2300-1 "On Consumer Rights Protection", the Buyer has the right to withdraw from the contract at any time, subject to payment to the Seller of actual expenses incurred by the Seller in connection with fulfilling obligations under the contract.
 
-**2.2.** If the Buyer has paid for the Goods but has not yet received access and wishes to cancel, they may contact the Seller at **semyon.lyam@gmail.com**. Such requests will be reviewed on a case-by-case basis.
+**2.2.** If the Buyer withdraws from the contract before the invitation link is sent to them, the Seller refunds the paid amount in full minus actual expenses incurred — payment system fees for receiving and refunding the payment.
 
-**2.3.** If the Buyer has already received access to the Goods (i.e., has begun using the digital product, materials, or service), the Seller is entitled to retain the amount corresponding to the services actually rendered or access already provided.
+**2.3.** If the Buyer withdraws from the contract after Access has been granted, the Seller issues a refund of the paid amount minus document-proven actual expenses incurred, which include:
+- payment gateway fee (Robokassa) for processing and refunding the payment;
+- hosting and technical support costs for the Materials (Notion Sites hosting, access provision bot maintenance), calculated proportionally per Buyer for the period starting from when access was granted;
+- administrative order processing and access provisioning expenses.
 
-**2.4.** If the Buyer believes that the Goods are of improper quality (do not match the description, are inaccessible, or contain material errors), they are entitled to contact support at **semyon.lyam@gmail.com**. The issue will be reviewed and resolved individually.
+The calculation of the retained amount is provided to the Buyer upon request.
+
+**2.4.** These terms do not limit the Buyer's right to a full refund if Access was not provided, is inaccessible due to the fault of the Seller, or if the Materials do not match the description on the Website (inadequate quality). In this case, the provisions of Articles 18–24 of the RF Law "On Consumer Rights Protection" apply.
+
+**2.5.** To request a refund, the Buyer must send an application to e-mail **semyon.lyam@gmail.com** specifying:
+- Buyer's full name;
+- date and amount of payment;
+- name of the tier/product;
+- reason for cancellation.
 
 ---
 
 ## 3. Refund Procedure
 
-**3.1.** To request a refund, the Buyer must send an email to **semyon.lyam@gmail.com** including:
+**3.1.** The refund is executed within no more than **10 (ten) business days** from the receipt of the Buyer's application.
 
-- full name;
-- date and amount of payment;
-- name of the product purchased;
-- reason for the refund request.
-
-**3.2.** Refunds are processed within **10 (ten) business days** of the Seller's decision to approve the request.
-
-**3.3.** Refunds are issued using the same payment method used for the original purchase, or to the details specified by the Buyer in the refund request.
+**3.2.** The refund is issued using the same payment method used for the initial payment, or to the account details specified by the Buyer in the application.
 
 ---
 
-## 4. Contact
-
-For all questions related to access delivery and refunds, please contact:
+## 4. Contacts
 
 - **E-mail:** semyon.lyam@gmail.com
 - **Phone:** +7 911 482-43-36
-- **Website:** [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app)
+- **Website:** [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app/)

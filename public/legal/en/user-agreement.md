@@ -83,13 +83,13 @@ This list is not exhaustive; any other actions that clearly express a person's i
 
 ---
 
-## 5. Returns and Refunds
+## 5. Contract Cancellation and Returns
 
-**5.1.** In accordance with Clause 4, Article 26.1 of the RF Law No. 2300-1 of 07.02.1992 "On Consumer Rights Protection" and Clause 41 of the Rules approved by RF Government Decree No. 2463 of 31.12.2020, **the return of digital Goods of proper quality is not permitted** if the Goods have individually defined properties and can only be used by the Buyer who purchased them.
+**5.1.** In accordance with Article 32 of the RF Law No. 2300-1 of 07.02.1992 "On Consumer Rights Protection", the Buyer has the right to withdraw from the performance of this Agreement at any time, subject to payment to the Seller of actual expenses incurred by the Seller in connection with the performance of obligations under the Agreement. The composition of actual expenses incurred, the procedure for their calculation, as well as the procedure and timeframes for refunding funds are determined by the Terms of Access Provision and Refund Policy published on the Seller's Website and constituting an integral part of this Offer.
 
-**5.2.** If the Buyer discovers that the Goods are of improper quality (do not match the description, are inaccessible, or contain material defects), the Buyer is entitled to contact the Seller's support service at **semyon.lyam@gmail.com**. The issue will be reviewed and resolved on an individual basis.
+**5.2.** In case of delivery of Goods of improper quality, the Buyer has the right to present claims provided for by Article 18 of the RF Law "On Consumer Rights Protection" within the periods established by applicable law.
 
-**5.3.** A Buyer's claim for return shall be considered if supported by proof of purchase from the Seller.
+**5.3.** A Buyer's claim for exchange or return of the Goods shall be satisfied if supported by proof of purchase from the Seller.
 
 ---
 
