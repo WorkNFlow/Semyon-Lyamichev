@@ -1001,7 +1001,6 @@
 
 .course-page-new .marquee-track {
   gap: clamp(16px, 2.8vw, 36px) !important;
-  padding-right: clamp(16px, 2.8vw, 36px) !important;
 }
 
 /* ── Reduced motion ──────────────────────────────────────── */
