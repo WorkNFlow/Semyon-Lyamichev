@@ -286,10 +286,10 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         'Доступ к закрытой обучающей платформе с видеоуроками',
         'Готовые инструменты, Rules и промпты для работы с ИИ',
         'Регулярные обновления материалов и базы знаний',
-        '14 дней на возврат средств — без вопросов',
+        'Поддержка и ответы на вопросы по ходу обучения',
       ],
       cta: 'Записаться на курс',
-      guarantee: '14 дней возврата · Оплата в Telegram',
+      guarantee: 'Бессрочный доступ · Оплата в Telegram',
     },
     faq: {
       label: 'FAQ',
@@ -323,10 +323,6 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         {
           q: 'Как долго будет доступ к материалам?',
           a: 'Бессрочно. Оплатил один раз — доступ навсегда, включая все будущие обновления.',
-        },
-        {
-          q: 'Можно ли вернуть деньги?',
-          a: 'Да. Если в течение 14 дней после покупки курс тебе не подойдёт — верну деньги без вопросов. Просто напиши мне лично.',
         },
       ],
     },
@@ -514,10 +510,10 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         'Access to a private learning platform with video lessons',
         'Battle-tested AI prompts, Rules, and tooling blueprints',
         'Continuous material updates & expanding knowledge base',
-        '14-day 100% money-back guarantee — no questions asked',
+        'Direct personal support and guidance throughout the course',
       ],
       cta: 'Enroll now',
-      guarantee: '14-day refund · Pay via Telegram',
+      guarantee: 'Lifetime access · Pay via Telegram',
     },
     faq: {
       label: 'FAQ',
@@ -551,10 +547,6 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
         {
           q: 'How long is access?',
           a: 'Lifetime. Pay once — access forever, including all future updates.',
-        },
-        {
-          q: 'Can I get a refund?',
-          a: 'Yes. If the course is not a fit within 14 days of purchase — full refund, no questions. Just message me directly.',
         },
       ],
     },
