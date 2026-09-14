@@ -194,10 +194,12 @@
 .course-hero-meta {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
+  gap: 10px 20px;
   font-family: var(--course-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: clamp(10px, 2.5vw, 11px);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--course-muted);
   margin-bottom: clamp(32px, 5vw, 56px);
@@ -207,6 +209,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
 }
 
 .course-hero-meta .course-dot {

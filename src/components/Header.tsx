@@ -9,6 +9,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { useRef } from 'react';
 
 import { type TranslationStructure } from '../i18n/translations';
+import { COURSE_TRANSLATIONS } from '../pages/CoursePayment/course-i18n';
 
 const CourseLogo: React.FC<{ className?: string }> = ({ className }) => (
     <svg 
@@ -105,6 +106,8 @@ const Header: React.FC = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const isHomePage = location.pathname === '/';
+    const isCoursePage = location.pathname === '/course';
+
 
     // Scroll handler for header styling
     useEffect(() => {
@@ -163,25 +166,38 @@ const Header: React.FC = () => {
     const scrollToSection = (sectionId: string) => {
         setIsMenuOpen(false);
 
-        if (!isHomePage) {
-            navigate('/');
-            setTimeout(() => {
+        // On course page — scroll in-place (never redirect to home)
+        if (isCoursePage) {
+            if (sectionId === 'top') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
                 const element = document.getElementById(sectionId);
-                if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                } else if (sectionId === 'top') {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            }, 100);
+                element?.scrollIntoView({ behavior: 'smooth' });
+            }
             return;
         }
 
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        } else if (sectionId === 'top') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        // On home page — scroll directly
+        if (isHomePage) {
+            if (sectionId === 'top') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const element = document.getElementById(sectionId);
+                element?.scrollIntoView({ behavior: 'smooth' });
+            }
+            return;
         }
+
+        // Any other page — navigate to home first, then scroll
+        navigate('/');
+        setTimeout(() => {
+            if (sectionId === 'top') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const element = document.getElementById(sectionId);
+                element?.scrollIntoView({ behavior: 'smooth' });
+            }
+        }, 100);
     };
 
     const navLinks = [
@@ -189,9 +205,20 @@ const Header: React.FC = () => {
         { id: 'skills', label: t.nav.skills },
         { id: 'projects', label: t.nav.projects },
         { id: 'experience', label: t.nav.experience },
-        { id: 'services', label: t.nav.services },
         { id: 'contact', label: t.nav.contact },
     ];
+
+    const courseT = COURSE_TRANSLATIONS[language as 'ru' | 'en'];
+    const courseNavLinks = [
+        { id: 'problem',  label: courseT.nav.problem },
+        { id: 'program',  label: courseT.nav.program },
+        { id: 'whom',     label: courseT.nav.whom },
+        { id: 'pricing',  label: courseT.nav.pricing },
+        { id: 'faq',      label: courseT.nav.faq },
+        { id: 'contact',  label: courseT.nav.contact },
+    ];
+
+    const activeLinks = isCoursePage ? courseNavLinks : navLinks;
 
     return (
         <>
@@ -219,7 +246,7 @@ const Header: React.FC = () => {
 
                     {/* Desktop Navigation */}
                     <nav className="hidden md:flex items-center gap-8">
-                        {navLinks.map((link) => (
+                        {activeLinks.map((link) => (
                             <button
                                 key={link.id}
                                 onClick={() => scrollToSection(link.id)}
@@ -233,7 +260,7 @@ const Header: React.FC = () => {
                                 {link.label}
                             </button>
                         ))}
-                        <ServicesDropdown t={t} />
+                        {!isCoursePage && <ServicesDropdown t={t} />}
                     </nav>
 
                     {/* Desktop Controls */}
@@ -306,7 +333,7 @@ const Header: React.FC = () => {
 
                         <div className="flex-1 overflow-y-auto px-10 py-8 flex flex-col">
                             <MenuVertical
-                                menuItems={navLinks}
+                                menuItems={activeLinks}
                                 onItemClick={(id) => {
                                     scrollToSection(id);
                                     setIsMenuOpen(false);
@@ -315,6 +342,7 @@ const Header: React.FC = () => {
                                 className="mb-8"
                             />
 
+                            {!isCoursePage && (
                             <div className="flex flex-col gap-3 mb-12">
                                 <div className="text-center text-sm font-bold text-muted-foreground uppercase tracking-widest mb-2">
                                     {t.nav.services || "Услуги"}
@@ -334,6 +362,7 @@ const Header: React.FC = () => {
                                     {t.nav.aiPrompts}
                                 </Link>
                             </div>
+                            )}
 
                             <div className="mt-auto pb-10">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

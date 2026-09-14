@@ -106,6 +106,14 @@ export interface CourseI18nData {
     response: string;
     timezone: string;
   };
+  nav: {
+    problem: string;
+    program: string;
+    whom: string;
+    pricing: string;
+    faq: string;
+    contact: string;
+  };
 }
 
 export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
@@ -332,6 +340,14 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
       response: 'Отвечаю в течение 24 часов',
       timezone: 'GMT+2 · Калининград',
     },
+    nav: {
+      problem: 'Проблема',
+      program: 'Программа',
+      whom: 'Кому подойдёт',
+      pricing: 'Цена',
+      faq: 'Вопросы',
+      contact: 'Контакты',
+    },
   },
   en: {
     meta: {
@@ -555,6 +571,14 @@ export const COURSE_TRANSLATIONS: Record<'ru' | 'en', CourseI18nData> = {
       subtitle: 'Open for exciting projects and collaboration.',
       response: 'Usually respond within 24 hours',
       timezone: 'GMT+2 · Kaliningrad',
+    },
+    nav: {
+      problem: 'Problem',
+      program: 'Program',
+      whom: 'For Whom',
+      pricing: 'Pricing',
+      faq: 'FAQ',
+      contact: 'Contact',
     },
   },
 };
