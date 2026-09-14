@@ -147,10 +147,10 @@ export const CourseCinematicPricing: React.FC = () => {
     <div
       id="pricing"
       ref={wrapperRef}
-      className="relative h-screen w-full"
+      className="relative h-[100dvh] w-full"
       style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
     >
-      <div className="fixed bottom-0 left-0 h-screen w-full flex flex-col justify-center py-12 sm:py-24 bg-background text-foreground">
+      <div className="fixed bottom-0 left-0 h-[100dvh] w-full flex flex-col justify-center py-8 sm:py-24 bg-background text-foreground">
         {/* Subtle radial aurora glow */}
         <div
           className="absolute left-1/2 top-1/2 h-[70vh] w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px] pointer-events-none z-0 opacity-20 dark:opacity-30"
@@ -170,7 +170,7 @@ export const CourseCinematicPricing: React.FC = () => {
         </div>
 
         {/* Diagonal Sleek Animated Marquee (Top) */}
-        <div className="absolute top-[10%] left-0 w-full overflow-hidden border-y border-border/50 bg-background/70 backdrop-blur-md py-2.5 sm:py-3.5 z-10 -rotate-1 sm:-rotate-2 scale-105 select-none">
+        <div className="absolute top-16 sm:top-[10%] left-0 w-full overflow-hidden border-y border-border/50 bg-background/70 backdrop-blur-md py-2.5 sm:py-3.5 z-10 -rotate-1 sm:-rotate-2 scale-105 select-none">
           <div className="animate-footer-scroll-marquee text-xs font-mono font-semibold tracking-[0.25em] text-muted-foreground uppercase">
             <MarqueePhrases phrases={marqueePhrases} />
             <MarqueePhrases phrases={marqueePhrases} />
@@ -180,7 +180,7 @@ export const CourseCinematicPricing: React.FC = () => {
         {/* Main Center: High-End Integrated Pricing Card Composition */}
         <div
           ref={contentRef}
-          className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 sm:px-6 mt-12 sm:mt-16 w-full max-w-6xl mx-auto"
+          className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 sm:px-6 mt-0 sm:mt-16 w-full max-w-6xl mx-auto"
         >
           {/* Double-Bezel Card Outer Shell */}
           <div className="w-full p-1.5 sm:p-3 rounded-[24px] sm:rounded-[32px] bg-black/5 dark:bg-white/5 border border-border/60 backdrop-blur-xl shadow-2xl transition-all duration-700">
