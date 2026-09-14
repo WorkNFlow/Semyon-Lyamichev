@@ -9,6 +9,7 @@ export interface TranslationStructure {
         languageLabel: string;
         websiteCreation: string;
         aiPrompts: string;
+        webAiCourse: string;
         themeLabel: string;
         themeLight: string;
         themeDark: string;

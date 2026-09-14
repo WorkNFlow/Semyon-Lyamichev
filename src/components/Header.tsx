@@ -89,6 +89,13 @@ const ServicesDropdown = ({ t, closeMenu }: { t: TranslationStructure, closeMenu
                             >
                                 {t.nav.aiPrompts}
                             </Link>
+                            <Link 
+                                to="/web-ai" 
+                                onClick={() => { setIsOpen(false); closeMenu?.(); }}
+                                className="block px-4 py-3 text-sm font-medium text-foreground hover:bg-muted rounded-xl transition-colors"
+                            >
+                                {t.nav.webAiCourse}
+                            </Link>
                         </div>
                     </motion.div>
                 )}
@@ -106,7 +113,7 @@ const Header: React.FC = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const isHomePage = location.pathname === '/';
-    const isCoursePage = location.pathname === '/course';
+    const isCoursePage = location.pathname === '/web-ai';
 
 
     // Scroll handler for header styling
@@ -237,7 +244,7 @@ const Header: React.FC = () => {
                         onClick={() => scrollToSection('top')}
                         className="text-2xl font-bold text-accent hover:opacity-80 transition flex items-center"
                     >
-                        {location.pathname === '/course' ? (
+                        {location.pathname === '/web-ai' ? (
                             <CourseLogo className="h-7 w-auto" />
                         ) : (
                             "SL"
@@ -316,7 +323,7 @@ const Header: React.FC = () => {
                                 }}
                                 className="text-2xl font-bold text-accent hover:opacity-80 transition flex items-center"
                             >
-                                {location.pathname === '/course' ? (
+                                {location.pathname === '/web-ai' ? (
                                     <CourseLogo className="h-7 w-auto" />
                                 ) : (
                                     "SL"
@@ -357,9 +364,16 @@ const Header: React.FC = () => {
                                 <Link
                                     to="/ai-prompts"
                                     onClick={() => setIsMenuOpen(false)}
-                                    className="w-full text-center bg-accent text-white px-6 py-4 rounded-xl text-lg font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-accent/20"
+                                    className="w-full text-center bg-muted border border-border text-foreground px-6 py-4 rounded-xl text-lg font-semibold hover:border-accent transition-all"
                                 >
                                     {t.nav.aiPrompts}
+                                </Link>
+                                <Link
+                                    to="/web-ai"
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="w-full text-center bg-accent text-white px-6 py-4 rounded-xl text-lg font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-accent/20"
+                                >
+                                    {t.nav.webAiCourse}
                                 </Link>
                             </div>
                             )}

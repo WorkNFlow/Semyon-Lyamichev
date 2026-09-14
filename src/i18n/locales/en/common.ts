@@ -9,6 +9,7 @@ export const common = {
             languageLabel: "Language",
             websiteCreation: "Website Creation",
             aiPrompts: "AI Prompt Templates",
+            webAiCourse: "Web AI Course",
             themeLabel: "Theme",
             themeLight: "Light",
             themeDark: "Dark"

@@ -46,7 +46,7 @@ const CourseFail: React.FC = () => {
                 
                 <div className="space-y-4">
                     <Link
-                        to="/course"
+                        to="/web-ai"
                         className="flex items-center justify-center gap-2 w-full py-5 bg-accent hover:bg-accent/90 text-white rounded-2xl font-bold text-xl transition-all hover:scale-[1.02] active:scale-[0.98]"
                     >
                         <RefreshCcw className="w-6 h-6" />

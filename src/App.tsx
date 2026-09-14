@@ -35,9 +35,9 @@ function App() {
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/website-creation" element={<WebsiteCreation />} />
                 <Route path="/ai-prompts" element={<AIPrompts />} />
-                <Route path="/course" element={<CoursePayment />} />
-                <Route path="/course/success" element={<SuccessPayment />} />
-                <Route path="/course/fail" element={<FailPayment />} />
+                <Route path="/web-ai" element={<CoursePayment />} />
+                <Route path="/web-ai/success" element={<SuccessPayment />} />
+                <Route path="/web-ai/fail" element={<FailPayment />} />
                 <Route path="/telegram/success" element={<TelegramSuccess />} />
                 <Route path="/telegram/fail" element={<TelegramFail />} />
                 <Route path="/legal/:slug" element={<LegalPage />} />
