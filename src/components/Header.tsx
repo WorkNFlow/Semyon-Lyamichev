@@ -9,7 +9,30 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { useRef } from 'react';
 
 import { type TranslationStructure } from '../i18n/translations';
-import { COURSE_TRANSLATIONS } from '../pages/CoursePayment/course-i18n';
+
+// Lightweight course nav labels to avoid bundling the entire course curriculum into Header
+const COURSE_NAV_LABELS = {
+    ru: {
+        problem: 'Проблема',
+        program: 'Программа',
+        whom: 'Кому подойдёт',
+        pricing: 'Цена',
+        faq: 'Вопросы',
+        contact: 'Контакты',
+    },
+    en: {
+        problem: 'Problem',
+        program: 'Program',
+        whom: 'For Whom',
+        pricing: 'Pricing',
+        faq: 'FAQ',
+        contact: 'Contact',
+    },
+} as const;
+
+const prefetchCoursePage = () => {
+    import('../pages/CoursePayment/CoursePayment');
+};
 
 const CourseLogo: React.FC<{ className?: string }> = ({ className }) => (
     <svg 
@@ -91,6 +114,8 @@ const ServicesDropdown = ({ t, closeMenu }: { t: TranslationStructure, closeMenu
                             </Link>
                             <Link 
                                 to="/web-ai" 
+                                onMouseEnter={prefetchCoursePage}
+                                onFocus={prefetchCoursePage}
                                 onClick={() => { setIsOpen(false); closeMenu?.(); }}
                                 className="block px-4 py-3 text-sm font-medium text-foreground hover:bg-muted rounded-xl transition-colors"
                             >
@@ -215,14 +240,14 @@ const Header: React.FC = () => {
         { id: 'contact', label: t.nav.contact },
     ];
 
-    const courseT = COURSE_TRANSLATIONS[language as 'ru' | 'en'];
+    const courseLabels = COURSE_NAV_LABELS[language as 'ru' | 'en'] || COURSE_NAV_LABELS.ru;
     const courseNavLinks = [
-        { id: 'problem',  label: courseT.nav.problem },
-        { id: 'program',  label: courseT.nav.program },
-        { id: 'whom',     label: courseT.nav.whom },
-        { id: 'pricing',  label: courseT.nav.pricing },
-        { id: 'faq',      label: courseT.nav.faq },
-        { id: 'contact',  label: courseT.nav.contact },
+        { id: 'problem',  label: courseLabels.problem },
+        { id: 'program',  label: courseLabels.program },
+        { id: 'whom',     label: courseLabels.whom },
+        { id: 'pricing',  label: courseLabels.pricing },
+        { id: 'faq',      label: courseLabels.faq },
+        { id: 'contact',  label: courseLabels.contact },
     ];
 
     const activeLinks = isCoursePage ? courseNavLinks : navLinks;
@@ -370,6 +395,8 @@ const Header: React.FC = () => {
                                 </Link>
                                 <Link
                                     to="/web-ai"
+                                    onMouseEnter={prefetchCoursePage}
+                                    onFocus={prefetchCoursePage}
                                     onClick={() => setIsMenuOpen(false)}
                                     className="w-full text-center bg-accent text-white px-6 py-4 rounded-xl text-lg font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-accent/20"
                                 >

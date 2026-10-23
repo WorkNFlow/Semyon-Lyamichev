@@ -40,16 +40,9 @@ export const NewCourseLanding: React.FC = () => {
     return () => clearInterval(timer);
   }, [t.whom.personas.length]);
 
-  // Scroll to top on mount & set scroll snap proximity for clean pricing locking
+  // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
-
-    const html = document.documentElement;
-    const prev = html.style.scrollSnapType;
-    html.style.scrollSnapType = "y proximity";
-    return () => {
-      html.style.scrollSnapType = prev;
-    };
   }, []);
 
   const toggleModule = (idx: number) => {

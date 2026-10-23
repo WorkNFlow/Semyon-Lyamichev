@@ -61,13 +61,14 @@ const Typewriter = ({
     const startTyping = () => {
       if (isDeleting) {
         if (displayText === "") {
-          setIsDeleting(false)
-          if (currentTextIndex === texts.length - 1 && !loop) {
-            return
-          }
-          setCurrentTextIndex((prev) => (prev + 1) % texts.length)
-          setCurrentIndex(0)
-          timeout = setTimeout(() => {}, waitTime)
+          timeout = setTimeout(() => {
+            setIsDeleting(false)
+            if (currentTextIndex === texts.length - 1 && !loop) {
+              return
+            }
+            setCurrentTextIndex((prev) => (prev + 1) % texts.length)
+            setCurrentIndex(0)
+          }, 250)
         } else {
           timeout = setTimeout(() => {
             setDisplayText((prev) => prev.slice(0, -1))
