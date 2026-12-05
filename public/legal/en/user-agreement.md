@@ -16,7 +16,7 @@ The Sales Agreement is deemed concluded and takes effect from the moment the Par
 
 **Conclusive actions** — conduct expressing consent to the counterparty's proposal to enter into, amend, or terminate an agreement, consisting in full or partial performance of the conditions proposed by the counterparty.
 
-**Seller's Website** — a set of computer programs and other information contained in an information system, accessible via the Internet at: [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app)
+**Seller's Website** — a set of computer programs and other information contained in an information system, accessible via the Internet at: [{{SITE_ORIGIN}}]({{SITE_ORIGIN}})
 
 **Parties** — the Seller and the Buyer collectively.
 
@@ -28,7 +28,7 @@ The Sales Agreement is deemed concluded and takes effect from the moment the Par
 
 **2.1.** Under this Agreement, the Seller undertakes to deliver the Goods (provide access to the Goods) to the Buyer, and the Buyer undertakes to accept the Goods and pay the agreed price.
 
-**2.2.** The name, description, price, and delivery terms of the Goods are determined based on the information provided on the Seller's Website: [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app)
+**2.2.** The name, description, price, and delivery terms of the Goods are determined based on the information provided on the Seller's Website: [{{SITE_ORIGIN}}]({{SITE_ORIGIN}})
 
 **2.3.** Acceptance of this Offer is expressed through conclusive actions, including:
 
@@ -77,7 +77,7 @@ This list is not exhaustive; any other actions that clearly express a person's i
 
 ## 4. Price and Payment
 
-**4.1.** The price and payment terms for the Goods are determined based on the information published on the Seller's Website: [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app)
+**4.1.** The price and payment terms for the Goods are determined based on the information published on the Seller's Website: [{{SITE_ORIGIN}}]({{SITE_ORIGIN}})
 
 **4.2.** All payments under the Agreement are made by non-cash transfer.
 
@@ -158,6 +158,6 @@ This list is not exhaustive; any other actions that clearly express a person's i
 **Seller:** Semyon Yakovlevich Lyamichev  
 **Status:** Individual (self-employed)  
 **TIN (INN):** 421719475841  
-**Website:** [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app)  
+**Website:** [{{SITE_ORIGIN}}]({{SITE_ORIGIN}})  
 **Phone:** +7 911 482-43-36  
 **E-mail:** semyon.lyam@gmail.com  

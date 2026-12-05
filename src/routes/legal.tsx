@@ -43,9 +43,10 @@ const LegalPage: React.FC = () => {
             })
             .then((text) => {
                 if (isMounted) {
+                    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://semyon.runs-on.dev';
                     setFetchState({
                         loadedKey: currentKey,
-                        content: text,
+                        content: text.replace(/\{\{SITE_ORIGIN\}\}/g, origin),
                         loading: false,
                         error: false,
                     });

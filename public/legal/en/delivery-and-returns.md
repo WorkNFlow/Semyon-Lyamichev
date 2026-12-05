@@ -49,4 +49,4 @@ The calculation of the retained amount is provided to the Buyer upon request.
 
 - **E-mail:** semyon.lyam@gmail.com
 - **Phone:** +7 911 482-43-36
-- **Website:** [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app/)
+- **Website:** [{{SITE_ORIGIN}}]({{SITE_ORIGIN}})

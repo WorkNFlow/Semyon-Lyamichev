@@ -90,7 +90,8 @@ export const CourseCinematicPricing: React.FC = () => {
         "Thinking One Step Ahead",
       ];
 
-  const whopOauthUrl = `/api/auth/whop-login`;
+  const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+  const whopOauthUrl = `${apiBaseUrl}/api/auth/whop-login`;
   const ctaUrl =
     language === "ru"
       ? "https://t.me/semyon_webdev_bot?start=web-ai-course"

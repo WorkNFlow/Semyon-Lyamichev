@@ -49,4 +49,4 @@
 
 - **E-mail:** semyon.lyam@gmail.com
 - **Телефон:** +7 911 482-43-36
-- **Сайт:** [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app)
+- **Сайт:** [{{SITE_ORIGIN}}]({{SITE_ORIGIN}})

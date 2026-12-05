@@ -10,7 +10,7 @@
 
 **1.2.** The data controller is: **Semyon Yakovlevich Lyamichev** (self-employed individual, TIN/INN: 421719475841), hereinafter — the "Operator".
 
-**1.3.** This Policy applies to all personal data processed by the Operator in connection with the Website located at: [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app)
+**1.3.** This Policy applies to all personal data processed by the Operator in connection with the Website located at: [{{SITE_ORIGIN}}]({{SITE_ORIGIN}})
 
 **1.4.** The Operator processes personal data solely for the purposes set out in this Policy, in accordance with the principles of lawfulness, fairness, and transparency.
 
@@ -111,6 +111,6 @@ To exercise any of the above rights, please contact the Operator at: **semyon.ly
 **Operator:** Semyon Yakovlevich Lyamichev  
 **Status:** Individual (self-employed)      
 **TIN (INN):** 421719475841  
-**Website:** [https://semyon-lyamichev.vercel.app](https://semyon-lyamichev.vercel.app)  
+**Website:** [{{SITE_ORIGIN}}]({{SITE_ORIGIN}})  
 **Phone:** +7 911 482-43-36  
 **E-mail:** semyon.lyam@gmail.com  
