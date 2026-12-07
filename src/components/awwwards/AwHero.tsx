@@ -31,7 +31,7 @@ export const AwHero: React.FC = () => {
                     </span>
                     <span className="row">
                         <span>
-                            & <span className="text-accent italic font-black inline-block pr-6 md:pr-10">{aw.heroTitleLine2.replace(/^&\s*/, '')}</span>
+                            <span className="text-accent italic font-black inline-block pr-6 md:pr-10">{aw.heroTitleLine2.replace(/^&\s*/, '')}</span>
                         </span>
                     </span>
                 </h1>
