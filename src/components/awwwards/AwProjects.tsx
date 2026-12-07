@@ -17,6 +17,8 @@ export const AwProjects: React.FC = () => {
     };
 
     const projectImages = [
+        '/projects/cofoundr.jpeg',
+        '/projects/dj-songs-waitlist.jpeg',
         '/projects/picturesque.jpeg',
         '/projects/simon-limon.jpeg',
         '/projects/metaversus.jpeg',
@@ -46,6 +48,8 @@ export const AwProjects: React.FC = () => {
                     <a
                         key={p.name}
                         href={p.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         role="listitem"
                         className="aw-project reveal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         data-delay={String(i)}

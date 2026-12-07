@@ -34,6 +34,8 @@ export const awwwards = {
                 eyebrow: "Selected Work",
                 title: "Portfolio",
                 items: [
+                    { name: "Cofoundr", tag: "Web App", year: "2026", desc: "Full-stack web application for finding co-founders for your projects, featuring Tinder-like matching logic.", stack: ["React", "Go", "PostgreSQL", "WebSocket"], link: "https://cofoundr-frontend.vercel.app" },
+                    { name: "DJ Waitlist", tag: "Web App", year: "2026", desc: "Full-stack real-time web application where a DJ creates a room and participants join to suggest songs.", stack: ["React", "Go", "PostgreSQL", "WebSocket"], link: "https://worknflow.github.io/DJ-Waitlist/" },
                     { name: "Picturesque", tag: "Portfolio", year: "2024", desc: "Photographer portfolio — minimalist design, curated gallery with smooth transitions and a distinct visual identity.", stack: ["React", "Vite", "CSS Animations"], link: "https://picturesque-worknflow.netlify.app/" },
                     { name: "Simon Limon", tag: "3D Portfolio", year: "2024", desc: "3D designer portfolio with interactive scenes and immersive visual storytelling.", stack: ["React", "Three.js", "GSAP"], link: "https://simon-limon.netlify.app/" },
                     { name: "Metaversus", tag: "Landing", year: "2024", desc: "Cinematic metaverse landing page with parallax effects and scroll-driven animations.", stack: ["React", "Framer Motion", "Tailwind"], link: "https://madness-versus.netlify.app/" },
