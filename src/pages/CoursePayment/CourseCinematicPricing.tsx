@@ -149,9 +149,9 @@ export const CourseCinematicPricing: React.FC = () => {
         className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 sm:px-6 w-full max-w-6xl mx-auto"
       >
         {/* Double-Bezel Card Outer Shell */}
-        <div className="w-full p-1.5 sm:p-3 rounded-[24px] sm:rounded-[32px] bg-black/5 dark:bg-white/5 border border-border/60 backdrop-blur-xl shadow-2xl transition-all duration-700">
+        <div className="w-full p-1.5 sm:p-3 rounded-3xl sm:rounded-4xl bg-black/5 dark:bg-white/5 border border-border/60 backdrop-blur-xl shadow-2xl transition-all duration-700">
           {/* Inner Enclosure */}
-          <div className="p-4 sm:p-8 md:p-12 rounded-[18px] sm:rounded-[24px] bg-card border border-border">
+          <div className="p-4 sm:p-8 md:p-12 rounded-[18px] sm:rounded-3xl bg-card border border-border">
 
             {/* Desktop Layout (lg and above): Editorial Left Column + Elevated Right Card */}
             <div className="hidden lg:flex gap-14 justify-between items-stretch">
@@ -159,7 +159,7 @@ export const CourseCinematicPricing: React.FC = () => {
               <div className="flex-1 flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground mb-4">
-                    <span className="w-6 h-[1px] bg-accent" />
+                    <span className="w-6 h-px bg-accent" />
                     <span className="text-accent font-bold">05</span>
                     <span>{priceT.label}</span>
                   </div>
@@ -191,14 +191,14 @@ export const CourseCinematicPricing: React.FC = () => {
 
               {/* Right Column: Elevated Price Card */}
               <div
-                className="w-[400px] p-8 rounded-[20px] bg-background/80 dark:bg-card/90 border border-border flex flex-col justify-between relative overflow-hidden"
+                className="w-100 p-8 rounded-[20px] bg-background/80 dark:bg-card/90 border border-border flex flex-col justify-between relative overflow-hidden"
                 style={{
                   boxShadow:
                     "0 24px 60px -25px color-mix(in srgb, var(--accent, #009090) 35%, transparent), 0 1px 0 rgba(255,255,255,0.1) inset",
                 }}
               >
                 <div
-                  className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none"
+                  className="absolute top-0 left-0 right-0 h-0.5 pointer-events-none"
                   style={{
                     background:
                       "linear-gradient(90deg, transparent, var(--accent, #009090) 50%, transparent)",
@@ -264,7 +264,7 @@ export const CourseCinematicPricing: React.FC = () => {
               {/* Top Header */}
               <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3">
                 <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                  <span className="w-4 h-[1px] bg-accent" />
+                  <span className="w-4 h-px bg-accent" />
                   <span className="text-accent font-bold">05</span>
                   <span>{priceT.label}</span>
                 </div>
@@ -284,9 +284,9 @@ export const CourseCinematicPricing: React.FC = () => {
               </div>
 
               {/* Compact Pricing Box */}
-              <div className="p-4 rounded-[16px] bg-background/90 dark:bg-card/90 border border-border relative overflow-hidden shadow-md">
+              <div className="p-4 rounded-2xl bg-background/90 dark:bg-card/90 border border-border relative overflow-hidden shadow-md">
                 <div
-                  className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none"
+                  className="absolute top-0 left-0 right-0 h-0.5 pointer-events-none"
                   style={{
                     background:
                       "linear-gradient(90deg, transparent, var(--accent, #009090) 50%, transparent)",

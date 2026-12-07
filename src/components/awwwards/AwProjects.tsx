@@ -29,7 +29,7 @@ export const AwProjects: React.FC = () => {
         <section
             id="projects"
             aria-labelledby="projects-heading"
-            className="py-28 md:py-36 max-w-[1440px] mx-auto px-6 md:px-12 relative"
+            className="py-28 md:py-36 max-w-360 mx-auto px-6 md:px-12 relative"
             onMouseMove={handleMouseMove}
         >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16 items-end mb-16 md:mb-20">

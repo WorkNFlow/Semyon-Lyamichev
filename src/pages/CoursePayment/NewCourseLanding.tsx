@@ -79,9 +79,8 @@ export const NewCourseLanding: React.FC = () => {
       {MARQUEE_ITEMS.map((item, index) => (
         <React.Fragment key={`${keyPrefix}-${item}-${index}`}>
           <span
-            className={`whitespace-nowrap ${
-              index % 2 === 0 ? "stroke font-light" : "font-light"
-            }`}
+            className={`whitespace-nowrap ${index % 2 === 0 ? "stroke font-light" : "font-light"
+              }`}
           >
             {item}
           </span>
@@ -427,7 +426,7 @@ export const NewCourseLanding: React.FC = () => {
               </p>
 
               {/* Sub-phrase: fades in from below as word changes */}
-              <div className="min-h-[2.8rem] sm:min-h-[2rem] flex items-center mt-3">
+              <div className="min-h-[2.8rem] sm:min-h-8 flex items-center mt-3">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={activePersonaIdx}

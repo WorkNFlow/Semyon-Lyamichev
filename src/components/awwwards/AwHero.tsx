@@ -13,7 +13,7 @@ export const AwHero: React.FC = () => {
             className="min-h-[min(100vh,920px)] flex flex-col justify-center px-6 md:px-12 pt-28 pb-16 relative"
         >
             {/* Top metadata status and location */}
-            <div className="max-w-[1440px] mx-auto w-full flex flex-wrap justify-between items-center gap-4 mb-10 reveal">
+            <div className="max-w-360 mx-auto w-full flex flex-wrap justify-between items-center gap-4 mb-10 reveal">
                 <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-semibold text-foreground">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
                     <span className="mt-1">{aw.status}</span>
@@ -24,7 +24,7 @@ export const AwHero: React.FC = () => {
             </div>
 
             {/* Main large typography */}
-            <div className="max-w-[1440px] mx-auto w-full">
+            <div className="max-w-360 mx-auto w-full">
                 <h1 id="hero-title" className="aw-title text-[clamp(56px,13vw,190px)] font-black tracking-tighter leading-[0.88] text-foreground overflow-visible">
                     <span className="row">
                         <span>{aw.heroTitleLine1}</span>

@@ -35,29 +35,29 @@ const prefetchCoursePage = () => {
 };
 
 const CourseLogo: React.FC<{ className?: string }> = ({ className }) => (
-    <svg 
-        viewBox="0 0 872 665" 
-        xmlns="http://www.w3.org/2000/svg" 
+    <svg
+        viewBox="0 0 872 665"
+        xmlns="http://www.w3.org/2000/svg"
         className={className}
     >
         <g id="Arial">
-            <text 
-                id="W" 
-                xmlSpace="preserve" 
-                x="-4.781914" 
-                y="666" 
-                fontFamily="Arial" 
-                fontSize="927.65376" 
-                fontWeight="700" 
+            <text
+                id="W"
+                xmlSpace="preserve"
+                x="-4.781914"
+                y="666"
+                fontFamily="Arial"
+                fontSize="927.65376"
+                fontWeight="700"
                 fill="currentColor"
             >
                 W
             </text>
-            <path 
-                id="Rectangle" 
-                fill="currentColor" 
-                fillRule="evenodd" 
-                stroke="none" 
+            <path
+                id="Rectangle"
+                fill="currentColor"
+                fillRule="evenodd"
+                stroke="none"
                 d="M 557.150574 358.452759 L 310.742523 358.452759 L 310.742523 494.339539 L 557.150574 494.339539 Z"
             />
         </g>
@@ -79,7 +79,7 @@ const ServicesDropdown = ({ t, closeMenu }: { t: TranslationStructure, closeMenu
     };
 
     return (
-        <div 
+        <div
             className="relative"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
@@ -98,22 +98,22 @@ const ServicesDropdown = ({ t, closeMenu }: { t: TranslationStructure, closeMenu
                         className="absolute top-full right-0 mt-2 w-56 bg-card border border-border rounded-2xl shadow-xl overflow-hidden"
                     >
                         <div className="p-2 flex flex-col gap-1">
-                            <Link 
-                                to="/website-creation" 
+                            <Link
+                                to="/website-creation"
                                 onClick={() => { setIsOpen(false); closeMenu?.(); }}
                                 className="block px-4 py-3 text-sm font-medium text-foreground hover:bg-muted rounded-xl transition-colors"
                             >
                                 {t.nav.websiteCreation}
                             </Link>
-                            <Link 
-                                to="/ai-prompts" 
+                            <Link
+                                to="/ai-prompts"
                                 onClick={() => { setIsOpen(false); closeMenu?.(); }}
                                 className="block px-4 py-3 text-sm font-medium text-foreground hover:bg-muted rounded-xl transition-colors"
                             >
                                 {t.nav.aiPrompts}
                             </Link>
-                            <Link 
-                                to="/web-ai" 
+                            <Link
+                                to="/web-ai"
                                 onMouseEnter={prefetchCoursePage}
                                 onFocus={prefetchCoursePage}
                                 onClick={() => { setIsOpen(false); closeMenu?.(); }}
@@ -242,12 +242,12 @@ const Header: React.FC = () => {
 
     const courseLabels = COURSE_NAV_LABELS[language as 'ru' | 'en'] || COURSE_NAV_LABELS.ru;
     const courseNavLinks = [
-        { id: 'problem',  label: courseLabels.problem },
-        { id: 'program',  label: courseLabels.program },
-        { id: 'whom',     label: courseLabels.whom },
-        { id: 'pricing',  label: courseLabels.pricing },
-        { id: 'faq',      label: courseLabels.faq },
-        { id: 'contact',  label: courseLabels.contact },
+        { id: 'problem', label: courseLabels.problem },
+        { id: 'program', label: courseLabels.program },
+        { id: 'whom', label: courseLabels.whom },
+        { id: 'pricing', label: courseLabels.pricing },
+        { id: 'faq', label: courseLabels.faq },
+        { id: 'contact', label: courseLabels.contact },
     ];
 
     const activeLinks = isCoursePage ? courseNavLinks : navLinks;
@@ -332,7 +332,7 @@ const Header: React.FC = () => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="md:hidden fixed inset-0 z-[9999] flex flex-col h-screen w-screen bg-background overflow-hidden"
+                        className="md:hidden fixed inset-0 z-9999 flex flex-col h-screen w-screen bg-background overflow-hidden"
                     >
                         {/* Redundant Solid Background */}
                         <div className="absolute inset-0 bg-background -z-10" />
@@ -375,34 +375,34 @@ const Header: React.FC = () => {
                             />
 
                             {!isCoursePage && (
-                            <div className="flex flex-col gap-3 mb-12">
-                                <div className="text-center text-sm font-bold text-muted-foreground uppercase tracking-widest mb-2">
-                                    {t.nav.services || "Услуги"}
+                                <div className="flex flex-col gap-3 mb-12">
+                                    <div className="text-center text-sm font-bold text-muted-foreground uppercase tracking-widest mb-2">
+                                        {t.nav.services || "Услуги"}
+                                    </div>
+                                    <Link
+                                        to="/website-creation"
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className="w-full text-center bg-muted border border-border text-foreground px-6 py-4 rounded-xl text-lg font-semibold hover:border-accent transition-all"
+                                    >
+                                        {t.nav.websiteCreation}
+                                    </Link>
+                                    <Link
+                                        to="/ai-prompts"
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className="w-full text-center bg-muted border border-border text-foreground px-6 py-4 rounded-xl text-lg font-semibold hover:border-accent transition-all"
+                                    >
+                                        {t.nav.aiPrompts}
+                                    </Link>
+                                    <Link
+                                        to="/web-ai"
+                                        onMouseEnter={prefetchCoursePage}
+                                        onFocus={prefetchCoursePage}
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className="w-full text-center bg-accent text-white px-6 py-4 rounded-xl text-lg font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-accent/20"
+                                    >
+                                        {t.nav.webAiCourse}
+                                    </Link>
                                 </div>
-                                <Link
-                                    to="/website-creation"
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="w-full text-center bg-muted border border-border text-foreground px-6 py-4 rounded-xl text-lg font-semibold hover:border-accent transition-all"
-                                >
-                                    {t.nav.websiteCreation}
-                                </Link>
-                                <Link
-                                    to="/ai-prompts"
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="w-full text-center bg-muted border border-border text-foreground px-6 py-4 rounded-xl text-lg font-semibold hover:border-accent transition-all"
-                                >
-                                    {t.nav.aiPrompts}
-                                </Link>
-                                <Link
-                                    to="/web-ai"
-                                    onMouseEnter={prefetchCoursePage}
-                                    onFocus={prefetchCoursePage}
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="w-full text-center bg-accent text-white px-6 py-4 rounded-xl text-lg font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-accent/20"
-                                >
-                                    {t.nav.webAiCourse}
-                                </Link>
-                            </div>
                             )}
 
                             <div className="mt-auto pb-10">
