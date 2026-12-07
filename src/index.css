@@ -361,6 +361,14 @@ body {
   animation-play-state: paused;
 }
 
+.marquee.marquee--smooth .marquee-track {
+  animation: none;
+}
+
+.marquee.marquee--smooth:hover .marquee-track {
+  animation-play-state: running;
+}
+
 /* Magnetic Buttons */
 .mag-btn {
   position: relative;
